@@ -1,7 +1,8 @@
 import type { MedusaResponse } from "@medusajs/framework/http"
 import { MedusaError, Modules } from "@medusajs/framework/utils"
 import { withAdminAuth } from "../../../../utils/admin-auth"
-import type { UpdateMemberPromotionRequest } from "../schemas"
+import { UpdateMemberPromotionSchema, type UpdateMemberPromotionRequest } from "../schemas"
+import { parseBody } from "../../../../utils/parse-body"
 
 /**
  * POST /admin/member-promotions/:id
@@ -9,7 +10,7 @@ import type { UpdateMemberPromotionRequest } from "../schemas"
  * Requires admin authentication
  */
 export const POST = withAdminAuth<UpdateMemberPromotionRequest>(async (req, res) => {
-  const { code, type, value, is_active } = req.validatedBody
+  const { code, type, value, is_active } = parseBody<UpdateMemberPromotionRequest>(UpdateMemberPromotionSchema, req.body)
   const promotionId = req.params.id
 
   const promotionModuleService = req.scope.resolve(Modules.PROMOTION)

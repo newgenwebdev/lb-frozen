@@ -1,6 +1,8 @@
 import type { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
 import { Modules, MedusaError } from "@medusajs/framework/utils"
 import { withAdminAuth } from "../../../../utils/admin-auth"
+import { MEMBERSHIP_MODULE } from "../../../../modules/membership"
+import { POINTS_MODULE } from "../../../../modules/points"
 
 /**
  * DELETE /admin/customers/:id
@@ -42,6 +44,20 @@ export const DELETE = withAdminAuth(async (
   } catch (error) {
     logger.warn(`[ADMIN] Failed to delete auth identities for customer ${id}: ${error}`)
     // Continue with customer deletion even if auth identity deletion fails
+  }
+
+  // Remove membership + points so no orphaned "Unknown" member remains
+  try {
+    const pointsService = req.scope.resolve(POINTS_MODULE) as any
+    await pointsService.deleteBalance(id)
+  } catch (error) {
+    logger.warn(`[ADMIN] Failed to delete points for customer ${id}: ${error}`)
+  }
+  try {
+    const membershipService = req.scope.resolve(MEMBERSHIP_MODULE) as any
+    await membershipService.deleteMembership(id)
+  } catch (error) {
+    logger.warn(`[ADMIN] Failed to delete membership for customer ${id}: ${error}`)
   }
 
   // Delete the customer

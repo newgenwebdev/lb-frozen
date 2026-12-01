@@ -129,9 +129,12 @@ export const DELETE = withAdminAuth(async (
   // Remove from all pricing groups
   await rolesService.removeFromAllPricingGroups(customerId, req.scope)
 
-  // Update metadata
+  // Update metadata (merge — metadata is replaced on update and also holds
+  // stripe_customer_id, email verification and newsletter flags)
+  const current = await customerModuleService.retrieveCustomer(customerId)
   await customerModuleService.updateCustomers(customerId, {
     metadata: {
+      ...(current.metadata || {}),
       pricing_role: CUSTOMER_ROLES.RETAIL,
     },
   })

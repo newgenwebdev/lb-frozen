@@ -148,6 +148,19 @@ export const PUT = async (
     updateData.email = data.email;
   }
 
+  // Keep the login identity's email in sync, otherwise the user can no
+  // longer log in after an email change
+  if (data.email && data.email !== user.email) {
+    const authModuleService = req.scope.resolve(Modules.AUTH) as any;
+    const identities = await authModuleService.listProviderIdentities({
+      entity_id: user.email,
+      provider: "emailpass",
+    });
+    for (const pi of identities) {
+      await authModuleService.updateProviderIdentities({ id: pi.id, entity_id: data.email });
+    }
+  }
+
   // Update metadata for role and status (stored in metadata)
   const metadataUpdates: any = {
     ...(user.metadata || {}),
@@ -241,6 +254,19 @@ export const DELETE = async (
 
   // Delete user (deleteUsers expects an array of IDs)
   await userModuleService.deleteUsers([id]);
+
+  // Remove the login identity too, otherwise the email can't be reused
+  try {
+    const authModuleService = req.scope.resolve(Modules.AUTH) as any;
+    const identities = await authModuleService.listProviderIdentities({
+      entity_id: userToDelete.email,
+      provider: "emailpass",
+    });
+    const authIds = identities.map((p: any) => p.auth_identity_id).filter(Boolean);
+    if (authIds.length) await authModuleService.deleteAuthIdentities(authIds);
+  } catch (e: any) {
+    req.scope.resolve("logger").warn(`[USERS] Failed to delete auth identity for ${userToDelete.email}: ${e.message}`);
+  }
 
   // Audit log: user deletion
   const logger = req.scope.resolve("logger");

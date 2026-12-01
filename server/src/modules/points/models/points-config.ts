@@ -14,7 +14,7 @@ const PointsConfig = model.define("points_config", {
   include_shipping_in_earning: model.boolean().default(false),
 
   // Redemption Settings
-  redemption_rate: model.number().default(0.01),     // Points value (e.g., 0.01 = 100 points = $1)
+  redemption_rate: model.float().default(0.01),     // Points value (e.g., 0.01 = 100 points = $1)
   min_points_to_redeem: model.number().default(100), // Minimum points required for redemption
   max_redemption_percentage: model.number().default(50), // Max % of order payable by points
 

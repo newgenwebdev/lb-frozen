@@ -4,6 +4,7 @@ import { ORDER_EXTENSION_MODULE } from "../../../../../modules/order-extension";
 import { POINTS_MODULE } from "../../../../../modules/points";
 import { withAdminAuth } from "../../../../../utils/admin-auth";
 import { formatOrderResponse } from "../../../../../utils/format-order";
+import { releaseOrderReservations } from "../../../../../utils/order-inventory";
 import Stripe from "stripe";
 
 /**
@@ -88,6 +89,14 @@ export const POST = withAdminAuth(async (req, res) => {
   ]);
 
   const updatedOrder = updatedOrders[0];
+
+  // Release reserved stock so the items become sellable again
+  try {
+    const released = await releaseOrderReservations(req.scope, id);
+    if (released) logger.info(`[CANCEL] Released ${released} reservation(s) for order ${id}`);
+  } catch (invError: any) {
+    logger.error(`[CANCEL] Failed to release reservations for order ${id}: ${invError.message}`);
+  }
 
   // Process Stripe refund if the order was paid
   let refundResult: { refunded: boolean; stripe_refund_id?: string; error?: string } = { refunded: false };

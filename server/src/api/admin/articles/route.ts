@@ -2,6 +2,7 @@ import type { MedusaRequest, MedusaResponse } from "@medusajs/framework/http";
 import { MedusaError } from "@medusajs/framework/utils";
 import { ARTICLE_MODULE } from "../../../modules/article";
 import type ArticleModuleService from "../../../modules/article/services/article";
+import { serializeArticle } from "./serialize";
 import { CreateArticleSchema, ListArticleQuerySchema } from "./schemas";
 
 /**
@@ -38,7 +39,7 @@ export const GET = async (
   });
 
   res.json({
-    articles,
+    articles: articles.map((a: any) => serializeArticle(a)),
     count,
     limit: query.limit,
     offset: query.offset,
@@ -91,10 +92,11 @@ export const POST = async (
     author: data.author,
     status: data.status,
     featured: data.featured,
-    published_at: data.published_at,
+    // Publishing without an explicit date stamps the publish time
+    published_at: data.published_at ?? (data.status === "published" ? new Date() : undefined),
   });
 
-  res.status(201).json({ article });
+  res.status(201).json({ article: serializeArticle(article) });
 };
 
 /**

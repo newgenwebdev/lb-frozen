@@ -31,8 +31,11 @@ export const GET = async (req: MedusaRequest, res: MedusaResponse): Promise<void
   const is_active = req.query.is_active === "true" ? true : req.query.is_active === "false" ? false : undefined
 
   // Get brands
+  const search = ((req.query.search ?? req.query.q) as string | undefined)?.trim() || undefined
+
   const [brands, count] = await brandService.listAllBrands({
     is_active,
+    search,
     limit,
     offset,
   })

@@ -20,16 +20,22 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
         email: email 
       }, { take: 1 });
       
+      // Always answer the same way so the endpoint can't be used to check
+      // which emails are registered.
+      const genericResponse = {
+        message: "If an account exists for this email, a reset link has been sent",
+      };
       if (!customer) {
-        // Return 404 or 200 to prevent enumeration (usually 200 is safer but 404 is requested/implied)
-        return res.status(404).json({ message: "Customer not found" });
+        return res.json(genericResponse);
       }
 
       const resetToken = crypto.randomBytes(32).toString("hex");
       const resetTokenExpire = Date.now() + 3600000; // 1 hour
 
       await customerModuleService.updateCustomers(customer.id, {
+        // Merge: metadata is replaced on update, and it holds pricing_role etc.
         metadata: {
+          ...(customer.metadata || {}),
           reset_token: resetToken,
           reset_token_expire: resetTokenExpire,
         },
@@ -45,7 +51,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
         }
       }]);
 
-      return res.json({ message: "Reset email sent" });
+      return res.json(genericResponse);
     } else if (token && password) {
       // Reset password: verify token and update
       
@@ -132,7 +138,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
 
       // Clear reset token
       await customerModuleService.updateCustomers(customer.id, {
-        metadata: { reset_token: null, reset_token_expire: null },
+        metadata: { ...(customer.metadata || {}), reset_token: null, reset_token_expire: null },
       });
 
       return res.json({ message: "Password reset successfully" });

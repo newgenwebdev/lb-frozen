@@ -4,10 +4,9 @@ import type { Logger } from "@medusajs/framework/types"
 import { PROMO_MODULE } from "../modules/promo"
 import {
   calculateCartValueExcludingPWP,
-  getApplicableBulkTier,
-  getBasePrice,
   type CartItem,
 } from "../utils/cart-validation"
+import { resolveUnitPrices, applyPriceMetadata, priceKey } from "../utils/role-pricing"
 import { getCustomerPricingGroupId } from "../utils/store-auth"
 
 interface CartUpdatedData {
@@ -37,8 +36,6 @@ export default async function cartUpdatedHandler({
   const logger = container.resolve<Logger>("logger")
   const cartModuleService = container.resolve(Modules.CART)
   const productModuleService = container.resolve(Modules.PRODUCT)
-  const pricingModule = container.resolve(Modules.PRICING)
-  const query = container.resolve(ContainerRegistrationKeys.QUERY)
   const promoService = container.resolve(PROMO_MODULE) as any
 
   const cartId = data.id
@@ -72,7 +69,7 @@ export default async function cartUpdatedHandler({
 
     const items = cart.items as CartItem[]
     const itemsToRemove: string[] = []
-    const itemsToUpdate: Array<{ id: string; unit_price: number; metadata: any }> = []
+    const itemsToUpdate: Array<{ id: string; unit_price: number; is_custom_price?: boolean; metadata: any }> = []
 
     // Calculate cart value excluding PWP items
     const cartValueExcludingPWP = calculateCartValueExcludingPWP(items)
@@ -156,201 +153,45 @@ export default async function cartUpdatedHandler({
     }
 
     // ========================================
-    // 2. Validate & Adjust Bulk Priced Items
+    // 2. Apply Role Pricing, Metadata Discount & Wholesale Tiers
     // ========================================
-    for (const item of items) {
-      if (!item.metadata?.is_bulk_price) continue
-      if (item.metadata?.is_pwp_item) continue
-      if (itemsToRemove.includes(item.id)) continue
-      if (!item.variant_id) continue
-
-      const currentQty = item.quantity || 0
-      const currentMinQty = item.metadata.bulk_min_quantity || 1
-
-      // Fetch current price tiers
-      try {
-        const { data: variantPriceSets } = await query.graph({
-          entity: "product_variant_price_set",
-          fields: ["variant_id", "price_set_id"],
-          filters: { variant_id: item.variant_id },
-        })
-
-        if (!variantPriceSets.length || !variantPriceSets[0].price_set_id) continue
-
-        const prices = await pricingModule.listPrices(
-          { price_set_id: [variantPriceSets[0].price_set_id] },
-          { select: ["amount", "currency_code", "min_quantity", "max_quantity"] }
-        )
-
-        const currencyCode = cart.currency_code || "myr"
-        const applicableTier = getApplicableBulkTier(currentQty, prices as any, currencyCode)
-        const basePrice = getBasePrice(prices as any, currencyCode)
-
-        if (applicableTier) {
-          // Has applicable tier - check if price needs adjustment
-          if (applicableTier.amount !== item.unit_price || applicableTier.min_quantity !== currentMinQty) {
-            itemsToUpdate.push({
-              id: item.id,
-              unit_price: applicableTier.amount,
-              metadata: {
-                ...item.metadata,
-                is_bulk_price: true,
-                bulk_min_quantity: applicableTier.min_quantity,
-                bulk_tier_price: applicableTier.amount,
-              },
-            })
-            logger.info(
-              `[CART-UPDATED] Adjusting bulk price for item ${item.id}: ` +
-              `${item.unit_price} -> ${applicableTier.amount} (min qty: ${applicableTier.min_quantity})`
-            )
-          }
-        } else if (basePrice !== null && item.metadata.is_bulk_price) {
-          // No applicable tier - revert to base price
-          itemsToUpdate.push({
-            id: item.id,
-            unit_price: basePrice,
-            metadata: {
-              ...item.metadata,
-              is_bulk_price: false,
-              bulk_min_quantity: undefined,
-              bulk_tier_price: undefined,
-            },
-          })
-          logger.info(
-            `[CART-UPDATED] Reverting bulk price for item ${item.id}: ` +
-            `${item.unit_price} -> ${basePrice} (qty below threshold)`
-          )
-        }
-      } catch (err) {
-        logger.warn(`[CART-UPDATED] Failed to validate bulk pricing for item ${item.id}: ${err}`)
-      }
-    }
-
-    // ========================================
-    // 3. Apply Role Pricing + Metadata Discount
-    // ========================================
-    // Recompute unit_price for every regular line item based on:
-    //   1. Customer's role (VIP/Supplier/Bulk via customer_group_id) — Medusa
-    //      doesn't always re-resolve role pricing when a guest cart is later
-    //      associated with a logged-in customer, so we always force it here.
-    //   2. Variant/product metadata discount — a percentage of the DEFAULT
-    //      price, applied as a flat amount across all roles. e.g. default
-    //      RM 100 + 10% → RM 10 off → retail pays 90, VIP (base 90) pays 80,
-    //      supplier (base 80) pays 70.
-    //
-    // Idempotent: `desired = rolePrice - discountAmount`, only updates when
-    // it differs from current `item.unit_price`.
-
+    // Medusa's own line-item pricing matches customer-group price lists even
+    // when the cart has no customer group, so guests / retail customers could
+    // get the supplier price. Always recompute every regular line item with
+    // the shared resolver (role price → metadata discount → cheaper wholesale
+    // tier). Idempotent: only updates when price or flags differ.
     const repriceCandidates = items.filter(
-      (item) =>
-        !item.metadata?.is_pwp_item &&
-        !item.metadata?.is_bulk_price &&
-        !itemsToRemove.includes(item.id) &&
-        !itemsToUpdate.some((u) => u.id === item.id) &&
-        Boolean(item.variant_id)
+      (item) => !item.metadata?.is_pwp_item && !itemsToRemove.includes(item.id) && Boolean(item.variant_id)
     )
 
     if (repriceCandidates.length > 0) {
       try {
-        const variantIdsForReprice = repriceCandidates.map(
-          (i) => i.variant_id as string
-        )
-
-        // Fetch variants (with product) to read discount metadata
-        const variants = await productModuleService.listProductVariants(
-          { id: variantIdsForReprice },
-          { relations: ["product"], take: variantIdsForReprice.length }
-        )
-
-        const discountByVariant = new Map<string, number>()
-        for (const v of variants as Array<any>) {
-          const variantPct = Number(v.metadata?.discount || 0)
-          const productPct = Number(v.product?.metadata?.discount || 0)
-          const pct = variantPct || productPct
-          if (pct > 0) discountByVariant.set(v.id, pct)
-        }
-
-        const { data: variantPriceSets } = await query.graph({
-          entity: "product_variant_price_set",
-          fields: ["variant_id", "price_set_id"],
-          filters: { variant_id: variantIdsForReprice },
+        const customerGroupId = await getCustomerPricingGroupId(container, cart.customer_id)
+        const resolved = await resolveUnitPrices(container, {
+          items: repriceCandidates.map((i) => ({ variant_id: i.variant_id as string, quantity: Number(i.quantity) || 0 })),
+          currency_code: cart.currency_code || "myr",
+          customer_group_id: customerGroupId,
         })
 
-        const variantToPriceSet = new Map<string, string>()
-        for (const vps of variantPriceSets as Array<any>) {
-          if (vps.variant_id && vps.price_set_id) {
-            variantToPriceSet.set(vps.variant_id, vps.price_set_id)
-          }
-        }
+        for (const item of repriceCandidates) {
+          const r = resolved.get(priceKey(item.variant_id as string, Number(item.quantity) || 0))
+          if (!r) continue
+          const metadata = applyPriceMetadata(item.metadata as any, r)
+          const flagsChanged =
+            Boolean(item.metadata?.is_bulk_price) !== r.is_bulk_price ||
+            Boolean(item.metadata?.is_variant_discount) !== Boolean(metadata.is_variant_discount) ||
+            Number(item.metadata?.original_unit_price) !== r.role_amount
+          if (Number(item.unit_price) === r.unit_price && !flagsChanged) continue
 
-        const priceSetIds = Array.from(new Set(variantToPriceSet.values()))
-        if (priceSetIds.length > 0) {
-          const customerGroupId = await getCustomerPricingGroupId(
-            container,
-            cart.customer_id
+          itemsToUpdate.push({ id: item.id, unit_price: r.unit_price, is_custom_price: true, metadata })
+          logger.info(
+            `[CART-UPDATED] Repricing item ${item.id}: ${item.unit_price} -> ${r.unit_price} ` +
+              `(role: ${r.role_amount}, default: ${r.default_amount}, bulk: ${r.is_bulk_price}` +
+              `${customerGroupId ? `, group: ${customerGroupId}` : ", retail"})`
           )
-
-          const calculated = await pricingModule.calculatePrices(
-            { id: priceSetIds },
-            {
-              context: {
-                currency_code: cart.currency_code || "myr",
-                ...(customerGroupId
-                  ? { customer_group_id: customerGroupId }
-                  : {}),
-              },
-            }
-          )
-
-          const priceSetAmounts = new Map<
-            string,
-            { role: number; defaultAmt: number }
-          >()
-          for (const p of calculated as Array<any>) {
-            if (p.calculated_amount == null) continue
-            priceSetAmounts.set(p.id, {
-              role: Number(p.calculated_amount),
-              defaultAmt: Number(p.original_amount ?? p.calculated_amount),
-            })
-          }
-
-          for (const item of repriceCandidates) {
-            const psId = variantToPriceSet.get(item.variant_id as string)
-            if (!psId) continue
-            const amts = priceSetAmounts.get(psId)
-            if (!amts) continue
-
-            const discountPct =
-              discountByVariant.get(item.variant_id as string) || 0
-            const discountAmount =
-              discountPct > 0
-                ? Math.round((amts.defaultAmt * discountPct) / 100)
-                : 0
-            const desiredUnitPrice = Math.max(0, amts.role - discountAmount)
-
-            if (item.unit_price === desiredUnitPrice) continue
-
-            itemsToUpdate.push({
-              id: item.id,
-              unit_price: desiredUnitPrice,
-              metadata: {
-                ...item.metadata,
-                applied_metadata_discount_percent: discountPct || undefined,
-                applied_metadata_discount_amount:
-                  discountAmount || undefined,
-              },
-            })
-            logger.info(
-              `[CART-UPDATED] Repricing item ${item.id}: ` +
-                `${item.unit_price} -> ${desiredUnitPrice} ` +
-                `(role: ${amts.role}, default: ${amts.defaultAmt}, ${discountPct}% off${customerGroupId ? `, group: ${customerGroupId}` : ", retail"})`
-            )
-          }
         }
       } catch (err) {
-        logger.warn(
-          `[CART-UPDATED] Failed to reprice line items: ${err}`
-        )
+        logger.warn(`[CART-UPDATED] Failed to reprice line items: ${err}`)
       }
     }
 

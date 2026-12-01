@@ -1,6 +1,6 @@
 import { Migration } from "@mikro-orm/migrations"
 
-export class Migration20250115000000 extends Migration {
+export class Migration20250115000001 extends Migration {
   async up(): Promise<void> {
     this.addSql(`
       create table if not exists "wishlist" (

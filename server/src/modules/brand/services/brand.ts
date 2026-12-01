@@ -102,25 +102,29 @@ class BrandModuleService extends MedusaService({
     is_active?: boolean
     limit?: number
     offset?: number
+    search?: string
   }): Promise<readonly [BrandType[], number]> {
     const queryFilters: Record<string, unknown> = {}
 
     if (filters?.is_active !== undefined) {
       queryFilters.is_active = filters.is_active
     }
+    if (filters?.search) {
+      queryFilters.name = { $ilike: `%${filters.search}%` }
+    }
 
-    // Use type assertion for auto-generated method
-    const brands = await (this as any).listBrands(
+    // Use type assertion for auto-generated method. Return the TOTAL count
+    // (not the page length) so the admin can paginate.
+    const [brands, count] = await (this as any).listAndCountBrands(
       queryFilters,
       {
         take: filters?.limit ?? 50,
         skip: filters?.offset ?? 0,
         order: { rank: "ASC", name: "ASC" },
       }
-    ) as BrandType[]
+    ) as [BrandType[], number]
 
-    // Return as tuple [brands, count] to maintain compatibility
-    return [brands, brands.length] as const
+    return [brands, count] as const
   }
 
   /**

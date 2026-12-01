@@ -2,6 +2,7 @@ import type { MedusaResponse } from "@medusajs/framework/http";
 import { MedusaError } from "@medusajs/framework/utils";
 import { ORDER_EXTENSION_MODULE } from "../../../../modules/order-extension";
 import { withAdminAuth } from "../../../../utils/admin-auth";
+import { consumeOrderInventory } from "../../../../utils/order-inventory";
 
 type BulkShipBody = {
   order_ids: string[];
@@ -46,6 +47,9 @@ export const POST = withAdminAuth(async (req, res) => {
           courier: body.courier,
           tracking_number: trackingNumber,
         });
+        await consumeOrderInventory(req.scope, orderId).catch((e: any) =>
+          req.scope.resolve("logger").error(`[BULK-SHIP] Inventory update failed for ${orderId}: ${e.message}`)
+        );
 
         return {
           order_id: orderId,

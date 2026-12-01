@@ -180,30 +180,45 @@ export const POST = async (
   const firstName = nameParts[0] || "";
   const lastName = nameParts.slice(1).join(" ") || "";
 
-  // Hash password
-  if (!bcrypt) {
+  // Create the login identity in the auth module (emailpass). Medusa v2
+  // authenticates against auth identities, not user.password_hash, so
+  // without this the new admin could never log in.
+  const authModuleService = req.scope.resolve(Modules.AUTH) as any;
+  const reg = await authModuleService.register("emailpass", {
+    body: { email: data.email, password: data.password },
+  });
+  if (!reg?.success || !reg.authIdentity) {
     throw new MedusaError(
-      MedusaError.Types.UNEXPECTED_STATE,
-      "Password hashing library not available. Please install bcryptjs: pnpm add bcryptjs @types/bcryptjs"
+      MedusaError.Types.INVALID_DATA,
+      reg?.error || "Failed to create login credentials for this user"
     );
   }
-  const saltRounds = 10;
-  const hashedPassword = await bcrypt.hash(data.password, saltRounds);
 
-  // Create user directly
+  // Create user
   // Note: role is stored in metadata since UserDTO doesn't have a role property
-  const [user] = await userModuleService.createUsers([
-    {
-      email: data.email,
-      first_name: firstName,
-      last_name: lastName,
-      password_hash: hashedPassword,
-      metadata: {
-        role: data.role,
-        status: data.status,
+  let user: any;
+  try {
+    [user] = await userModuleService.createUsers([
+      {
+        email: data.email,
+        first_name: firstName,
+        last_name: lastName,
+        metadata: {
+          role: data.role,
+          status: data.status,
+        },
       },
-    } as any,
-  ]);
+    ]);
+  } catch (e) {
+    await authModuleService.deleteAuthIdentities([reg.authIdentity.id]).catch(() => {});
+    throw e;
+  }
+
+  // Link the auth identity to the user so /auth/user/emailpass issues a user token
+  await authModuleService.updateAuthIdentities({
+    id: reg.authIdentity.id,
+    app_metadata: { ...(reg.authIdentity.app_metadata || {}), user_id: user.id },
+  });
 
   // Audit log: user creation
   const logger = req.scope.resolve("logger");

@@ -2,6 +2,7 @@ import type { MedusaResponse } from "@medusajs/framework/http";
 import { MedusaError } from "@medusajs/framework/utils";
 import { ORDER_EXTENSION_MODULE } from "../../../../modules/order-extension";
 import { withAdminAuth } from "../../../../utils/admin-auth";
+import { consumeOrderInventory } from "../../../../utils/order-inventory";
 
 type BulkDeliverBody = {
   order_ids: string[];
@@ -29,6 +30,9 @@ export const POST = withAdminAuth(async (req, res) => {
     body.order_ids.map(async (orderId) => {
       try {
         const extension = await orderExtensionService.markAsDelivered(orderId);
+        await consumeOrderInventory(req.scope, orderId).catch((e: any) =>
+          req.scope.resolve("logger").error(`[BULK-DELIVER] Inventory update failed for ${orderId}: ${e.message}`)
+        );
 
         return {
           order_id: orderId,

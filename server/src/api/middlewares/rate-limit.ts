@@ -67,6 +67,17 @@ class InMemoryRateLimiter {
   }
 
   /**
+   * Remove the most recent recorded attempt for a key (used to "refund"
+   * successful logins so only failed attempts count toward the limit).
+   */
+  refund(ip: string): void {
+    const timestamps = this.requests.get(ip)
+    if (!timestamps?.length) return
+    timestamps.pop()
+    if (timestamps.length === 0) this.requests.delete(ip)
+  }
+
+  /**
    * Clean up old entries to prevent memory leaks
    */
   private cleanup(): void {
@@ -110,12 +121,15 @@ const webhookRateLimiter = new InMemoryRateLimiter({
   blockDurationMs: 15 * 60 * 1000, // 15 minutes
 })
 
-// Strict rate limiter for authentication endpoints (login)
-// 5 attempts per 15 minutes, block for 30 minutes if exceeded
+// Rate limiter for authentication endpoints (login / reset password)
+// Only FAILED attempts count (successful ones are refunded), tracked per
+// IP + endpoint so admin and customer logins don't share a budget.
+// 10 failed attempts per 15 minutes, block for 15 minutes if exceeded
+const AUTH_MAX_FAILED_ATTEMPTS = 10
 const authRateLimiter = new InMemoryRateLimiter({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  maxRequests: 5,
-  blockDurationMs: 30 * 60 * 1000, // 30 minutes
+  maxRequests: AUTH_MAX_FAILED_ATTEMPTS,
+  blockDurationMs: 15 * 60 * 1000, // 15 minutes
 })
 
 // Rate limiter for registration endpoints
@@ -228,27 +242,34 @@ export const rateLimitAuth = (
   next: MedusaNextFunction
 ) => {
   const ip = getClientIP(req)
+  const path = (req.originalUrl || req.url || "").split("?")[0]
+  const key = `${ip}|${path}`
 
-  const { allowed, retryAfter } = authRateLimiter.checkLimit(ip)
+  const { allowed, retryAfter } = authRateLimiter.checkLimit(key)
 
   if (!allowed) {
     const logger = req.scope.resolve("logger")
     logger.warn(
-      `[SECURITY] Auth rate limit exceeded for IP ${ip}. Blocked for ${retryAfter} seconds`
+      `[SECURITY] Auth rate limit exceeded for IP ${ip} on ${path}. Blocked for ${retryAfter} seconds`
     )
 
-    res.setHeader('Retry-After', retryAfter || 1800)
-    res.setHeader('X-RateLimit-Limit', '5')
+    res.setHeader('Retry-After', retryAfter || 900)
+    res.setHeader('X-RateLimit-Limit', String(AUTH_MAX_FAILED_ATTEMPTS))
     res.setHeader('X-RateLimit-Remaining', '0')
-    res.setHeader('X-RateLimit-Reset', Date.now() + (retryAfter || 1800) * 1000)
+    res.setHeader('X-RateLimit-Reset', Date.now() + (retryAfter || 900) * 1000)
 
     throw new MedusaError(
       MedusaError.Types.NOT_ALLOWED,
-      `Too many login attempts. Please try again in ${Math.ceil((retryAfter || 1800) / 60)} minutes.`
+      `Too many login attempts. Please try again in ${Math.ceil((retryAfter || 900) / 60)} minutes.`
     )
   }
 
-  res.setHeader('X-RateLimit-Limit', '5')
+  // Successful attempts don't count toward the limit
+  res.on("finish", () => {
+    if (res.statusCode < 400) authRateLimiter.refund(key)
+  })
+
+  res.setHeader('X-RateLimit-Limit', String(AUTH_MAX_FAILED_ATTEMPTS))
   next()
 }
 

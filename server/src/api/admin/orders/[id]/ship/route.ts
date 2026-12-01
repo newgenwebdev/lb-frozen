@@ -2,6 +2,7 @@ import type { MedusaResponse } from "@medusajs/framework/http";
 import { MedusaError } from "@medusajs/framework/utils";
 import { ORDER_EXTENSION_MODULE } from "../../../../../modules/order-extension";
 import { withAdminAuth } from "../../../../../utils/admin-auth";
+import { consumeOrderInventory } from "../../../../../utils/order-inventory";
 
 type ShipOrderBody = {
   courier: string;
@@ -40,6 +41,13 @@ export const POST = withAdminAuth(async (req, res) => {
     tracking_number: body.tracking_number,
     estimated_delivery: body.estimated_delivery ? new Date(body.estimated_delivery) : undefined,
   });
+
+  // Stock physically leaves the warehouse: consume the reservation
+  try {
+    await consumeOrderInventory(req.scope, id);
+  } catch (e: any) {
+    req.scope.resolve("logger").error(`[SHIP] Failed to update inventory for order ${id}: ${e.message}`);
+  }
 
   res.json({
     success: true,

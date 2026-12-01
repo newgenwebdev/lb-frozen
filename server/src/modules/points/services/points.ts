@@ -528,6 +528,77 @@ class PointsModuleService extends MedusaService({
   }
 
   /**
+   * Reverse the points effects of a previous cancellation when an order is
+   * restored: re-award points that were deducted and re-deduct points that
+   * were restored. Uses the net of cancel_* transactions minus earlier
+   * restore adjustments so repeated cancel/restore cycles stay consistent.
+   */
+  async handleRestoreOrderPoints(data: { customer_id: string; order_id: string }): Promise<{
+    points_readded: number
+    points_rededucted: number
+    new_balance: number
+  }> {
+    const txs: any[] = await this.listPointsTransactions(
+      { customer_id: data.customer_id, order_id: data.order_id },
+      { take: 1000 }
+    )
+    const TAG = "[order-restore]"
+    const sum = (pred: (t: any) => boolean) =>
+      txs.filter(pred).reduce((s: number, t: any) => s + Math.abs(Number(t.amount)), 0)
+
+    const toReadd =
+      sum((t) => t.type === "cancel_deducted") -
+      sum((t) => t.type === "admin_added" && String(t.reason || "").startsWith(TAG))
+    const toRededuct =
+      sum((t) => t.type === "cancel_restored") -
+      sum((t) => t.type === "admin_removed" && String(t.reason || "").startsWith(TAG))
+
+    let balance: any = await this.getBalance(data.customer_id)
+    if (!balance) balance = await this.initializeBalance(data.customer_id)
+    let current = Number(balance.balance)
+    let readded = 0
+    let rededucted = 0
+
+    if (toReadd > 0) {
+      current += toReadd
+      readded = toReadd
+      await this.createPointsTransactions({
+        customer_id: data.customer_id,
+        type: "admin_added",
+        amount: toReadd,
+        order_id: data.order_id,
+        reason: `${TAG} Points re-applied for restored order ${data.order_id}`,
+        balance_after: current,
+      })
+    }
+    if (toRededuct > 0) {
+      const actual = Math.min(toRededuct, current)
+      if (actual > 0) {
+        current -= actual
+        rededucted = actual
+        await this.createPointsTransactions({
+          customer_id: data.customer_id,
+          type: "admin_removed",
+          amount: -actual,
+          order_id: data.order_id,
+          reason: `${TAG} Redeemed points re-applied for restored order ${data.order_id}`,
+          balance_after: current,
+        })
+      }
+    }
+
+    if (readded || rededucted) {
+      await this.updatePointsBalances({
+        id: balance.id,
+        balance: current,
+        total_redeemed: Number(balance.total_redeemed) + rededucted,
+      })
+    }
+
+    return { points_readded: readded, points_rededucted: rededucted, new_balance: current }
+  }
+
+  /**
    * Get points earned from a specific order
    * Used to calculate how many points to deduct on return
    */

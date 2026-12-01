@@ -4,15 +4,6 @@ import { Modules } from "@medusajs/framework/utils";
 import type { IUserModuleService } from "@medusajs/framework/types";
 import { ChangePasswordSchema } from "../../schemas";
 
-// Try to import bcryptjs, fallback to crypto if not available
-let bcrypt: any;
-try {
-  bcrypt = require("bcryptjs");
-} catch {
-  // bcryptjs not installed - will need to use alternative method
-  bcrypt = null;
-}
-
 /**
  * PUT /admin/users-management/me/password
  * Change current user's password
@@ -49,44 +40,30 @@ export const PUT = async (
     throw new MedusaError(MedusaError.Types.NOT_FOUND, "User not found");
   }
 
-  // Verify current password
-  if (!user.password_hash) {
-    throw new MedusaError(
-      MedusaError.Types.INVALID_DATA,
-      "User password not set"
-    );
-  }
+  // Passwords live in the auth module (emailpass provider) in Medusa v2,
+  // not on the user record.
+  const authModuleService = req.scope.resolve(Modules.AUTH) as any;
 
-  // Verify current password using bcrypt
-  if (!bcrypt) {
-    throw new MedusaError(
-      MedusaError.Types.UNEXPECTED_STATE,
-      "Password hashing library not available. Please install bcryptjs: pnpm add bcryptjs @types/bcryptjs"
-    );
-  }
-
-  const isPasswordValid = await bcrypt.compare(
-    current_password,
-    user.password_hash
-  );
-
-  if (!isPasswordValid) {
+  const verify = await authModuleService.authenticate("emailpass", {
+    body: { email: user.email, password: current_password },
+  });
+  if (!verify?.success) {
     throw new MedusaError(
       MedusaError.Types.INVALID_DATA,
       "Current password is incorrect"
     );
   }
 
-  // Hash new password
-  const saltRounds = 10;
-  const hashedPassword = await bcrypt.hash(new_password, saltRounds);
-
-  // Update password
-  // Note: password_hash is not in UpdateUserDTO type, but it's a valid field in the database
-  await userModuleService.updateUsers({
-    id: authContext.actor_id,
-    password_hash: hashedPassword,
-  } as any);
+  const updated = await authModuleService.updateProvider("emailpass", {
+    entity_id: user.email,
+    password: new_password,
+  });
+  if (updated && updated.success === false) {
+    throw new MedusaError(
+      MedusaError.Types.UNEXPECTED_STATE,
+      updated.error || "Failed to update password"
+    );
+  }
 
   res.json({
     success: true,

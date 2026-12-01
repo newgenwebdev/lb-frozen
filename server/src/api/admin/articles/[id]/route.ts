@@ -3,6 +3,7 @@ import { MedusaError } from "@medusajs/framework/utils";
 import { ARTICLE_MODULE } from "../../../../modules/article";
 import type ArticleModuleService from "../../../../modules/article/services/article";
 import { UpdateArticleSchema } from "../schemas";
+import { serializeArticle } from "../serialize";
 
 /**
  * GET /admin/articles/:id
@@ -24,7 +25,7 @@ export const GET = async (
 
   try {
     const article = await articleService.getArticleById(id);
-    res.json({ article });
+    res.json({ article: serializeArticle(article) });
   } catch (error) {
     throw new MedusaError(
       MedusaError.Types.NOT_FOUND,
@@ -63,8 +64,9 @@ export const PUT = async (
   const data = validationResult.data;
 
   // Check if article exists
+  let existing: any;
   try {
-    await articleService.getArticleById(id);
+    existing = await articleService.getArticleById(id);
   } catch {
     throw new MedusaError(
       MedusaError.Types.NOT_FOUND,
@@ -97,10 +99,15 @@ export const PUT = async (
   if (data.featured !== undefined) updateData.featured = data.featured;
   if (data.published_at !== undefined) updateData.published_at = data.published_at;
 
+  // Publishing an article that has no publish date yet stamps the current time
+  if (data.status === "published" && !updateData.published_at && !existing?.published_at) {
+    updateData.published_at = new Date();
+  }
+
   // Update article
   const updatedArticle = await articleService.updateArticle(updateData);
 
-  res.json({ article: updatedArticle });
+  res.json({ article: serializeArticle(updatedArticle) });
 };
 
 /**
@@ -122,8 +129,9 @@ export const DELETE = async (
   const articleService = req.scope.resolve<ArticleModuleService>(ARTICLE_MODULE);
 
   // Check if article exists
+  let existing: any;
   try {
-    await articleService.getArticleById(id);
+    existing = await articleService.getArticleById(id);
   } catch {
     throw new MedusaError(
       MedusaError.Types.NOT_FOUND,

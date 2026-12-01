@@ -2,7 +2,8 @@ import type { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
 import { MedusaError } from "@medusajs/framework/utils"
 import { MEMBERSHIP_MODULE } from "../../../../modules/membership"
 import { POINTS_MODULE } from "../../../../modules/points"
-import type { CalculatePointsRequest } from "../schemas"
+import { CalculatePointsSchema, type CalculatePointsRequest } from "../schemas"
+import { parseBody } from "../../../../utils/parse-body"
 import { getVerifiedCustomerId } from "../../../../utils/store-auth"
 
 /**
@@ -23,7 +24,7 @@ export const POST = async (
     )
   }
 
-  const { points_to_redeem, order_total } = req.validatedBody
+  const { points_to_redeem, order_total } = parseBody<CalculatePointsRequest>(CalculatePointsSchema, req.body)
 
   const membershipService = req.scope.resolve(MEMBERSHIP_MODULE) as any
   const pointsService = req.scope.resolve(POINTS_MODULE) as any

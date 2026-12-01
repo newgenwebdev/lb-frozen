@@ -129,7 +129,10 @@ export const GET = withAdminAuth(async (req, res) => {
     // Use original_price from metadata if available (for items with wholesale/variant discounts)
     // Otherwise use unit_price
     const originalOrderTotal = orderItems.reduce((sum: number, item: any) => {
-      const originalPrice = Number(item.metadata?.original_price) || Number(item.unit_price) || 0;
+      const originalPrice =
+        Number(item.metadata?.original_unit_price) ||
+        Number(item.metadata?.original_price) ||
+        Number(item.unit_price) || 0;
       return sum + originalPrice * (Number(item.quantity) || 0);
     }, 0);
 
@@ -147,8 +150,10 @@ export const GET = withAdminAuth(async (req, res) => {
     }, 0);
 
     // Calculate variant discount (Set Discount Global from admin)
+    // NOTE: variant and wholesale discounts are already baked into unit_price;
+    // they are reported for display only and NOT subtracted again for refunds.
     const variantDiscount = orderItems.reduce((sum: number, item: any) => {
-      if (item.metadata?.variant_discount_amount) {
+      if (item.metadata?.is_variant_discount && item.metadata?.variant_discount_amount) {
         return sum + Number(item.metadata.variant_discount_amount) * (Number(item.quantity) || 1);
       }
       return sum;
@@ -156,8 +161,9 @@ export const GET = withAdminAuth(async (req, res) => {
 
     // Calculate wholesale tier discount (original price vs current price)
     const wholesaleDiscount = orderItems.reduce((sum: number, item: any) => {
-      if (item.metadata?.is_wholesale_tier_discount && item.metadata?.original_price) {
-        const originalPrice = Number(item.metadata.original_price) || 0;
+      const origUnit = Number(item.metadata?.original_unit_price) || Number(item.metadata?.original_price) || 0;
+      if ((item.metadata?.is_bulk_price || item.metadata?.is_wholesale_tier_discount) && origUnit) {
+        const originalPrice = origUnit;
         const currentPrice = Number(item.unit_price) || 0;
         if (originalPrice > currentPrice) {
           return sum + (originalPrice - currentPrice) * (Number(item.quantity) || 1);
@@ -188,11 +194,14 @@ export const GET = withAdminAuth(async (req, res) => {
     // Get membership promo discount from order metadata
     const membershipPromoDiscount = Number(orderMetadata.applied_membership_promo_discount) || 0;
 
-    // Total discounts - include ALL discount types
+    // Total discounts - include ALL discount types (for display)
     const totalDiscounts = couponDiscount + pointsDiscount + pwpDiscount + tierDiscount + membershipPromoDiscount + variantDiscount + wholesaleDiscount;
 
+    // Order-level discounts that are NOT already reflected in unit_price
+    const orderLevelDiscounts = couponDiscount + pointsDiscount + pwpDiscount + tierDiscount + membershipPromoDiscount;
+
     // Calculate what customer actually paid for items (excluding shipping)
-    const actualPaidForItems = Math.max(0, originalOrderTotal - totalDiscounts);
+    const actualPaidForItems = Math.max(0, currentOrderTotal - orderLevelDiscounts);
 
     // Calculate returnable quantity for each item with discount-adjusted refund amount
     const returnableItems = order.items?.map((item: any) => {
@@ -201,10 +210,10 @@ export const GET = withAdminAuth(async (req, res) => {
 
       // Calculate this item's proportion of the order
       const itemGrossValue = (Number(item.unit_price) || 0) * (Number(item.quantity) || 0);
-      const itemProportion = originalOrderTotal > 0 ? itemGrossValue / originalOrderTotal : 0;
+      const itemProportion = currentOrderTotal > 0 ? itemGrossValue / currentOrderTotal : 0;
 
-      // Calculate proportional discount for this item
-      const itemProportionalDiscount = totalDiscounts * itemProportion;
+      // Calculate proportional share of order-level discounts for this item
+      const itemProportionalDiscount = orderLevelDiscounts * itemProportion;
 
       // Calculate actual paid total for this item (what customer paid after discounts)
       const actualPaidTotal = Math.round(itemGrossValue - itemProportionalDiscount);

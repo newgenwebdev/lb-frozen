@@ -216,9 +216,12 @@ class CustomerRolesService {
         customer_group_id: groupInfo.id,
       })
 
-      // Update customer metadata with role
+      // Update customer metadata with role (merge — metadata is replaced on
+      // update and also holds stripe_customer_id, verification flags, etc.)
+      const current = await customerModuleService.retrieveCustomer(customerId)
       await customerModuleService.updateCustomers(customerId, {
         metadata: {
+          ...(current.metadata || {}),
           pricing_role: role,
         },
       })

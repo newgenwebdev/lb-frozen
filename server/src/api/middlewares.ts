@@ -83,5 +83,10 @@ export default defineMiddlewares({
       method: "POST",
       middlewares: [rateLimitAuth],
     },
+    {
+      matcher: "/store/customer/reset-password",
+      method: "POST",
+      middlewares: [rateLimitAuth],
+    },
   ],
 })

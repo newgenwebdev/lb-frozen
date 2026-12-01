@@ -10,10 +10,14 @@ import {
 } from "../../../../../utils/store-auth"
 import {
   calculateCartValueExcludingPWP,
-  getApplicableBulkTier,
-  getBasePrice,
   type CartItem,
 } from "../../../../../utils/cart-validation"
+import {
+  resolveUnitPrices,
+  applyPriceMetadata,
+  priceKey,
+  type ResolvedUnitPrice,
+} from "../../../../../utils/role-pricing"
 
 /**
  * POST /store/carts/:id/sync-prices
@@ -42,8 +46,6 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse): Promise<voi
   try {
     const cartModuleService = req.scope.resolve(Modules.CART)
     const productModuleService = req.scope.resolve(Modules.PRODUCT)
-    const pricingModule = req.scope.resolve(Modules.PRICING)
-    const query = req.scope.resolve(ContainerRegistrationKeys.QUERY)
     const promoService = req.scope.resolve(PROMO_MODULE) as any
 
     // Get cart
@@ -65,7 +67,7 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse): Promise<voi
     const customerGroupId = await getCustomerPricingGroupId(req.scope, cart.customer_id)
 
     const itemsToRemove: string[] = []
-    const itemsToUpdate: Array<{ id: string; unit_price: number; metadata: any }> = []
+    const itemsToUpdate: Array<{ id: string; unit_price: number; is_custom_price?: boolean; metadata: any }> = []
     const changes: Array<{ item_id: string; type: string; message: string }> = []
 
     // Calculate cart value excluding PWP
@@ -143,176 +145,48 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse): Promise<voi
     }
 
     // ========================================
-    // 2. Sync Bulk Pricing & Variant Discounts
+    // 2. Sync Role Pricing, Variant Discounts & Wholesale Tiers
     // ========================================
-    for (const item of items) {
-      if (item.metadata?.is_pwp_item) continue
-      if (itemsToRemove.includes(item.id)) continue
-      if (!item.variant_id) continue
+    const priceable = items.filter(
+      (item) => !item.metadata?.is_pwp_item && !itemsToRemove.includes(item.id) && item.variant_id
+    )
+    let resolved = new Map<string, ResolvedUnitPrice>()
+    try {
+      resolved = await resolveUnitPrices(req.scope, {
+        items: priceable.map((i) => ({ variant_id: i.variant_id as string, quantity: Number(i.quantity) || 0 })),
+        currency_code: currencyCode,
+        customer_group_id: customerGroupId,
+      })
+    } catch (err) {
+      logger.warn(`[SYNC-PRICES] Failed to resolve prices: ${err}`)
+    }
 
-      const currentQty = Number(item.quantity) || 0
+    for (const item of priceable) {
+      const r = resolved.get(priceKey(item.variant_id as string, Number(item.quantity) || 0))
+      if (!r) continue
       const currentPrice = Number(item.unit_price)
+      const correctPrice = r.unit_price
+      const newMetadata = applyPriceMetadata(item.metadata as any, r)
+      const flagsChanged =
+        Boolean(item.metadata?.is_bulk_price) !== r.is_bulk_price ||
+        Boolean(item.metadata?.is_variant_discount) !== Boolean(newMetadata.is_variant_discount) ||
+        Number(item.metadata?.original_unit_price) !== r.role_amount
+      const needsPriceUpdate = correctPrice !== currentPrice
+      if (!needsPriceUpdate && !flagsChanged) continue
 
-      try {
-        const { data: variantPriceSets } = await query.graph({
-          entity: "product_variant_price_set",
-          fields: ["variant_id", "price_set_id"],
-          filters: { variant_id: item.variant_id },
+      itemsToUpdate.push({ id: item.id, unit_price: correctPrice, is_custom_price: true, metadata: newMetadata })
+      const fmt = (c: number) => `RM${(c / 100).toFixed(2)}`
+      if (needsPriceUpdate) {
+        const label = r.is_bulk_price
+          ? `Bulk price applied (min qty: ${r.bulk_min_quantity})`
+          : newMetadata.is_variant_discount ? "Variant discount applied" : "Price updated"
+        changes.push({
+          item_id: item.id,
+          type: correctPrice < currentPrice ? "price_decreased" : "price_increased",
+          message: `${label}: ${fmt(currentPrice)} → ${fmt(correctPrice)}`,
         })
-
-        if (!variantPriceSets.length || !variantPriceSets[0].price_set_id) continue
-
-        // Quantity-tier prices (wholesale) — these have min_quantity set and
-        // are NOT in any role price list, so they're still safe to fetch raw.
-        const prices = await pricingModule.listPrices(
-          {
-            price_set_id: [variantPriceSets[0].price_set_id],
-            // exclude entries that belong to a price list (i.e. role prices)
-            // so that getBasePrice / getApplicableBulkTier only see the
-            // variant's own prices.
-            price_list_id: null as any,
-          },
-          { select: ["amount", "currency_code", "min_quantity", "max_quantity"] }
-        )
-
-        const applicableTier = getApplicableBulkTier(currentQty, prices as any, currencyCode)
-        const variantBasePrice = getBasePrice(prices as any, currencyCode)
-
-        // Customer-aware price via the pricing module — automatically applies
-        // VIP / Supplier price list overrides if the customer's group matches.
-        // For guests / retail customers this resolves to the variant base.
-        let customerAwareBase: number | null = null
-        try {
-          const calculated = await pricingModule.calculatePrices(
-            { id: [variantPriceSets[0].price_set_id] },
-            {
-              context: {
-                currency_code: currencyCode,
-                ...(customerGroupId ? { customer_group_id: customerGroupId } : {}),
-              },
-            }
-          )
-          const amount = (calculated as Array<any>)[0]?.calculated_amount
-          if (amount != null) customerAwareBase = Number(amount)
-        } catch {
-          // Fall back to variant base if calculatePrices fails
-        }
-        if (customerAwareBase === null) customerAwareBase = variantBasePrice
-
-        let correctPrice: number
-        let isBulkPrice = false
-        let bulkMinQty: number | undefined
-        let isVariantDiscount = false
-        let variantDiscountAmount = 0
-        let variantDiscountType: string | undefined
-
-        if (applicableTier) {
-          // Wholesale tier takes priority over variant discount
-          correctPrice = applicableTier.amount
-          isBulkPrice = true
-          bulkMinQty = applicableTier.min_quantity
-        } else if (customerAwareBase !== null) {
-          correctPrice = customerAwareBase
-
-          // No bulk tier applies - check for variant metadata discount
-          const variant = await productModuleService.retrieveProductVariant(item.variant_id, {
-            select: ["id", "metadata"],
-          })
-          const variantMetadata = (variant as any)?.metadata || {}
-          const discountValue = Number(variantMetadata.discount) || 0
-          const discountType = variantMetadata.discount_type as string | undefined
-
-          if (discountValue > 0 && discountType) {
-            let discountedPrice: number
-
-            if (discountType === "percentage") {
-              // Percentage discount (e.g., 15 means 15% off)
-              const discountPercent = Math.min(discountValue, 100) // Cap at 100%
-              discountedPrice = Math.round(customerAwareBase * (1 - discountPercent / 100))
-            } else {
-              // Fixed discount (value is in cents)
-              discountedPrice = Math.max(0, customerAwareBase - discountValue)
-            }
-
-            if (discountedPrice < customerAwareBase) {
-              correctPrice = discountedPrice
-              isVariantDiscount = true
-              variantDiscountAmount = customerAwareBase - discountedPrice
-              variantDiscountType = discountType
-            }
-          }
-        } else {
-          continue // No price info, skip
-        }
-
-        // Check if price changed OR if metadata flags need to be updated
-        // This ensures items added before discount features get their metadata updated
-        const currentIsBulk = Boolean(item.metadata?.is_bulk_price)
-        const currentIsVariantDiscount = Boolean(item.metadata?.is_variant_discount)
-        const needsMetadataUpdate = (isBulkPrice !== currentIsBulk) || (isVariantDiscount !== currentIsVariantDiscount)
-        const needsPriceUpdate = correctPrice !== currentPrice
-
-        if (needsPriceUpdate || needsMetadataUpdate) {
-          const newMetadata: Record<string, unknown> = {
-            ...item.metadata,
-            // Track the customer-aware base (i.e. their default price before
-            // any wholesale-tier or variant-metadata discount).
-            original_unit_price: customerAwareBase,
-          }
-
-          // Clear old pricing flags and set new ones
-          delete newMetadata.is_bulk_price
-          delete newMetadata.bulk_min_quantity
-          delete newMetadata.bulk_tier_price
-          delete newMetadata.is_variant_discount
-          delete newMetadata.variant_discount_amount
-          delete newMetadata.variant_discount_type
-
-          if (isBulkPrice) {
-            newMetadata.is_bulk_price = true
-            newMetadata.bulk_min_quantity = bulkMinQty
-            newMetadata.bulk_tier_price = correctPrice
-          } else if (isVariantDiscount) {
-            newMetadata.is_variant_discount = true
-            newMetadata.variant_discount_amount = variantDiscountAmount
-            newMetadata.variant_discount_type = variantDiscountType
-          }
-
-          itemsToUpdate.push({
-            id: item.id,
-            unit_price: correctPrice,
-            metadata: newMetadata,
-          })
-
-          if (needsPriceUpdate) {
-            const priceChange = correctPrice - currentPrice
-            const changeType = priceChange < 0 ? "price_decreased" : "price_increased"
-            let message: string
-
-            if (isBulkPrice) {
-              message = `Bulk price applied (min qty: ${bulkMinQty}): $${(currentPrice / 100).toFixed(2)} → $${(correctPrice / 100).toFixed(2)}`
-            } else if (isVariantDiscount) {
-              message = `Variant discount applied: $${(currentPrice / 100).toFixed(2)} → $${(correctPrice / 100).toFixed(2)}`
-            } else {
-              message = `Price updated: $${(currentPrice / 100).toFixed(2)} → $${(correctPrice / 100).toFixed(2)}`
-            }
-
-            changes.push({
-              item_id: item.id,
-              type: changeType,
-              message,
-            })
-          } else if (needsMetadataUpdate) {
-            // Price is same but metadata changed (e.g., discount flag added)
-            changes.push({
-              item_id: item.id,
-              type: "metadata_updated",
-              message: isVariantDiscount ? "Variant discount metadata applied" : isBulkPrice ? "Bulk price metadata applied" : "Metadata updated",
-            })
-          }
-        }
-      } catch (err) {
-        logger.warn(`[SYNC-PRICES] Failed to check pricing for item ${item.id}: ${err}`)
+      } else {
+        changes.push({ item_id: item.id, type: "metadata_updated", message: "Pricing metadata updated" })
       }
     }
 

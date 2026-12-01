@@ -38,21 +38,20 @@ export const GET = withAdminAuth(async (req, res) => {
   const search = req.query.q as string | undefined
   const sortBy = (req.query.sort_by as ProductSortOption) || "name-asc"
 
-  // Handle status filter (can be array or single value)
-  let statusFilter: string[] | undefined
-  if (req.query["status[]"]) {
-    statusFilter = Array.isArray(req.query["status[]"])
-      ? (req.query["status[]"] as string[])
-      : [req.query["status[]"] as string]
+  // Express/qs parses `status[]=a&status[]=b` into `req.query.status`, so accept
+  // both the bracketed and plain keys, as array or single (comma-separated) value.
+  const readListParam = (key: string): string[] | undefined => {
+    const raw = (req.query as Record<string, unknown>)[key] ?? (req.query as Record<string, unknown>)[`${key}[]`]
+    if (raw === undefined || raw === null || raw === "") return undefined
+    const list = (Array.isArray(raw) ? raw : [raw])
+      .flatMap((v) => String(v).split(","))
+      .map((v) => v.trim())
+      .filter(Boolean)
+    return list.length > 0 ? list : undefined
   }
 
-  // Handle category filter (can be array or single value)
-  let categoryFilter: string[] | undefined
-  if (req.query["category_id[]"]) {
-    categoryFilter = Array.isArray(req.query["category_id[]"])
-      ? (req.query["category_id[]"] as string[])
-      : [req.query["category_id[]"] as string]
-  }
+  const statusFilter = readListParam("status")
+  const categoryFilter = readListParam("category_id")
 
   // Build filters for product query
   const filters: Record<string, unknown> = {}
@@ -99,17 +98,12 @@ export const GET = withAdminAuth(async (req, res) => {
   const fetchOffset = needsClientSort ? undefined : offset
 
   // Query products with relationships
-  const [products, totalCount] = await Promise.all([
-    productModule.listProducts(filters, {
-      relations: ["variants", "images", "categories"],
-      take: fetchLimit,
-      skip: fetchOffset,
-      order: Object.keys(orderBy).length > 0 ? orderBy : undefined,
-    }),
-    productModule.listProducts(filters, {
-      select: ["id"],
-    }).then((products) => products.length),
-  ])
+  const [products, totalCount] = await productModule.listAndCountProducts(filters, {
+    relations: ["variants", "images", "categories"],
+    take: fetchLimit,
+    skip: fetchOffset,
+    order: Object.keys(orderBy).length > 0 ? orderBy : undefined,
+  })
 
   // Get all variant IDs for price lookup
   const variantIds = products.flatMap((product: any) =>

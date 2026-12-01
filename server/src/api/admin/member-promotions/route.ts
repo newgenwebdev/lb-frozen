@@ -2,7 +2,8 @@ import type { MedusaResponse } from "@medusajs/framework/http"
 import { MedusaError, Modules } from "@medusajs/framework/utils"
 import { MEMBERSHIP_GROUP_ID } from "../../../lib/constants"
 import { withAdminAuth } from "../../../utils/admin-auth"
-import type { CreateMemberPromotionRequest } from "./schemas"
+import { CreateMemberPromotionSchema, type CreateMemberPromotionRequest } from "./schemas"
+import { parseBody } from "../../../utils/parse-body"
 
 /**
  * POST /admin/member-promotions
@@ -19,7 +20,7 @@ export const POST = withAdminAuth<CreateMemberPromotionRequest>(async (req, res)
     target_type,
     starts_at,
     ends_at,
-  } = req.validatedBody
+  } = parseBody<CreateMemberPromotionRequest>(CreateMemberPromotionSchema, req.body)
 
   if (type === "fixed" && !currency_code) {
     throw new MedusaError(

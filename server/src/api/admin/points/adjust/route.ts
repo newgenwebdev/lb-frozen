@@ -3,7 +3,8 @@ import { MedusaError } from "@medusajs/framework/utils"
 import { POINTS_MODULE } from "../../../../modules/points"
 import { MEMBERSHIP_MODULE } from "../../../../modules/membership"
 import { withAdminAuth } from "../../../../utils/admin-auth"
-import type { AdjustPointsRequest } from "../schemas"
+import { AdjustPointsSchema, type AdjustPointsRequest } from "../schemas"
+import { parseBody } from "../../../../utils/parse-body"
 
 /**
  * POST /admin/points/adjust
@@ -11,7 +12,7 @@ import type { AdjustPointsRequest } from "../schemas"
  * Requires admin authentication
  */
 export const POST = withAdminAuth<AdjustPointsRequest>(async (req, res) => {
-  const { customer_id, amount, reason } = req.validatedBody
+  const { customer_id, amount, reason } = parseBody<AdjustPointsRequest>(AdjustPointsSchema, req.body)
 
   const pointsService = req.scope.resolve(POINTS_MODULE) as any
   const membershipService = req.scope.resolve(MEMBERSHIP_MODULE) as any

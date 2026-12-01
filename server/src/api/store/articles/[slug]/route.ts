@@ -1,3 +1,4 @@
+import { serializeArticle } from "../../../../api/admin/articles/serialize";
 import type { MedusaRequest, MedusaResponse } from "@medusajs/framework/http";
 import { MedusaError } from "@medusajs/framework/utils";
 import { ARTICLE_MODULE } from "../../../../modules/article";
@@ -31,7 +32,7 @@ export const GET = async (
     );
   }
 
-  res.json({ article });
+  res.json({ article: serializeArticle(article as any) });
 };
 
 /**

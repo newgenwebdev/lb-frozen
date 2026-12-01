@@ -3,6 +3,7 @@ import { ContainerRegistrationKeys, Modules } from "@medusajs/framework/utils"
 import { z } from "zod"
 import { REVIEW_MODULE } from "../../../../modules/review"
 import { resolveCustomerGroupId } from "../../../../utils/store-auth"
+import { resolveUnitPrices, priceKey } from "../../../../utils/role-pricing"
 
 /**
  * Search Query Schema
@@ -144,9 +145,8 @@ export const GET = async (
   if (min_rating !== undefined) {
     products = products.filter((p: any) => {
       const rating = allProductRatings[p.id] || 0
-      // Exact match: round rating and compare
-      const roundedRating = Math.round(rating)
-      return roundedRating === min_rating
+      // "4+ stars" means rating >= 4
+      return rating >= min_rating
     })
   }
 
@@ -205,6 +205,8 @@ export const GET = async (
 
   // Get prices for variants
   const priceMap = new Map<string, Array<{ amount: number; currency_code: string }>>()
+  // Default (retail) price per variant — the base for metadata % discounts
+  const defaultAmountMap = new Map<string, number>()
 
   if (variantIds.length > 0) {
     try {
@@ -217,32 +219,20 @@ export const GET = async (
       const priceSetIds = variantPriceSets.map((vps: any) => vps.price_set_id).filter(Boolean)
 
       if (priceSetIds.length > 0) {
+        // Role price (customer group price list) or default price. Resolved
+        // explicitly: calculatePrices without a customer group can match a
+        // group price list and return the supplier price to guests.
         const customerGroupId = await resolveCustomerGroupId(req)
-        const calculated = await pricingModule.calculatePrices(
-          { id: priceSetIds },
-          {
-            context: {
-              currency_code: "myr",
-              ...(resolvedRegionId ? { region_id: resolvedRegionId } : {}),
-              ...(customerGroupId ? { customer_group_id: customerGroupId } : {}),
-            },
-          }
-        )
-
-        const priceSetToPrice = new Map<string, { amount: number; currency_code: string }>()
-        for (const price of calculated as Array<any>) {
-          if (price.calculated_amount == null) continue
-          priceSetToPrice.set(price.id, {
-            amount: Number(price.calculated_amount),
-            currency_code: price.currency_code ?? "myr",
-          })
-        }
-
-        for (const vps of variantPriceSets) {
-          const priceForVariant = priceSetToPrice.get(vps.price_set_id)
-          if (priceForVariant) {
-            priceMap.set(vps.variant_id, [priceForVariant])
-          }
+        const resolved = await resolveUnitPrices(req.scope, {
+          items: variantIds.map((id: string) => ({ variant_id: id, quantity: 1 })),
+          currency_code: "myr",
+          customer_group_id: customerGroupId,
+        })
+        for (const vid of variantIds as string[]) {
+          const r = resolved.get(priceKey(vid, 1))
+          if (!r) continue
+          priceMap.set(vid, [{ amount: r.role_amount, currency_code: "myr" }])
+          defaultAmountMap.set(vid, r.default_amount)
         }
       }
     } catch {
@@ -364,18 +354,12 @@ export const GET = async (
         const amount = primaryPrice.amount
         const currencyCode = primaryPrice.currency_code || 'myr'
         
-        // Check if there's a discount in variant metadata
-        const metadataDiscount = variant.metadata?.discount ? Number(variant.metadata.discount) : 0
-        let originalAmount = amount
-        
-        if (metadataDiscount > 0) {
-          // Calculate original price based on discount percentage
-          originalAmount = Math.round(amount / (1 - metadataDiscount / 100))
-        }
-        
+        // calculated_amount = customer-aware price BEFORE the metadata
+        // discount; the storefront subtracts the discount itself (based on
+        // default_amount), matching the cart pricing rules.
         calculatedPrice = {
           calculated_amount: amount,
-          original_amount: originalAmount,
+          original_amount: amount,
           currency_code: currencyCode,
         }
       }
@@ -387,6 +371,7 @@ export const GET = async (
         barcode: variant.barcode,
         prices: variantPrices,
         calculated_price: calculatedPrice,
+        default_amount: defaultAmountMap.get(variant.id) ?? null,
         options: variant.options,
         inventory_quantity: inventoryMap[variant.id] ?? 0,
         manage_inventory: variant.manage_inventory ?? true,

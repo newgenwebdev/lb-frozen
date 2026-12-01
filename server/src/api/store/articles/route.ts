@@ -1,3 +1,4 @@
+import { serializeArticle } from "../../../api/admin/articles/serialize";
 import type { MedusaRequest, MedusaResponse } from "@medusajs/framework/http";
 import { ARTICLE_MODULE } from "../../../modules/article";
 import type ArticleModuleService from "../../../modules/article/services/article";
@@ -36,7 +37,7 @@ export const GET = async (
   });
 
   res.json({
-    articles,
+    articles: articles.map((a: any) => serializeArticle(a)),
     count,
     limit: query.limit,
     offset: query.offset,
