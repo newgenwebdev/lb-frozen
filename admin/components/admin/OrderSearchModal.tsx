@@ -121,7 +121,7 @@ export function OrderSearchModal({
   };
 
   const formatCurrency = (amount: number): string => {
-    return `$ ${(amount / 100).toFixed(2)}`;
+    return `RM${(amount / 100).toFixed(2)}`;
   };
 
   // Get status badge styling

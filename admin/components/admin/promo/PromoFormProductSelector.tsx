@@ -76,7 +76,7 @@ export function PromoFormProductSelector({
     const price = variant?.prices?.[0];
     if (!price) return "";
     const amount = price.amount / 100;
-    return `$ ${amount.toFixed(2)}`;
+    return `RM${amount.toFixed(2)}`;
   };
 
   return (
@@ -110,6 +110,7 @@ export function PromoFormProductSelector({
               <div className="relative h-10 w-10 flex-shrink-0 overflow-hidden rounded-lg bg-[#F3F4F6]">
                 {selectedProduct.thumbnail ? (
                   <Image
+                    unoptimized
                     src={selectedProduct.thumbnail}
                     alt={selectedProduct.title}
                     fill
@@ -252,6 +253,7 @@ export function PromoFormProductSelector({
                     <div className="relative h-10 w-10 flex-shrink-0 overflow-hidden rounded-lg bg-[#F3F4F6]">
                       {product.thumbnail ? (
                         <Image
+                          unoptimized
                           src={product.thumbnail}
                           alt={product.title}
                           fill

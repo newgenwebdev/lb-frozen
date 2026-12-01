@@ -124,7 +124,7 @@ export type OrderListResponse = z.infer<typeof OrderListResponseSchema>;
 export const OrderFilterSchema = z.object({
   status: z.enum(["all", "pending", "processing", "completed", "cancelled", "refunded", "draft", "archived", "requires_action"]).optional(),
   payment_status: z.enum(["all", "awaiting", "paid", "captured", "refunded", "partially_refunded"]).optional(),
-  fulfillment_status: z.enum(["all", "unfulfilled", "processing", "shipped", "delivered", "cancelled"]).optional(),
+  fulfillment_status: z.enum(["all", "unfulfilled", "processing", "shipped", "delivered", "cancelled", "ready_to_ship"]).optional(),
   date_range: z.enum(["all", "today", "yesterday", "this_week", "last_week", "this_month", "last_month"]).optional(),
   search: z.string().optional(),
   sort_by: z.enum(["newest", "oldest", "highest", "lowest"]).optional(),

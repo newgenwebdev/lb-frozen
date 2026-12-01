@@ -195,7 +195,9 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps): React
   };
 
   const formatCurrency = (amount: number, currency: string): string => {
-    return `$ ${(amount / 100).toFixed(2)}`;
+    const code = (currency || "myr").toUpperCase();
+    const symbol = code === "MYR" ? "RM" : code === "SGD" ? "S$" : `${code} `;
+    return `${symbol}${(amount / 100).toFixed(2)}`;
   };
 
   const formatDate = (date: string | Date): string => {
@@ -454,19 +456,27 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps): React
                 return sum;
               }, 0) || 0;
               const subtotalAfterDiscounts = originalSubtotal - pwpDiscountAmount - variantDiscountAmount - wholesaleDiscountAmount;
-              // Coupon discount = total discount minus PWP discount (to avoid double-counting)
-              const couponDiscountAmount = Math.max(0, order.discount_total - pwpDiscountAmount);
               // Extract points discount from order metadata
               const pointsDiscountAmount = Number(order.metadata?.points_discount_amount) || 0;
               const pointsRedeemed = Number(order.metadata?.points_to_redeem) || 0;
               // Extract membership promo discount from order metadata
               const membershipPromoDiscountAmount = Number(order.metadata?.applied_membership_promo_discount) || 0;
+              const tierDiscountAmount = Number(order.metadata?.tier_discount_amount) || 0;
+              // Server discount_total already aggregates PWP, variant, wholesale, coupon,
+              // points, membership promo and tier discounts. The coupon part is what remains.
+              const couponDiscountAmount = Math.max(
+                0,
+                order.discount_total - pwpDiscountAmount - variantDiscountAmount - wholesaleDiscountAmount -
+                  pointsDiscountAmount - membershipPromoDiscountAmount - tierDiscountAmount
+              );
               const membershipPromoName = order.metadata?.applied_membership_promo_name as string | undefined;
               // Extract free shipping discount from order metadata
               const freeShippingApplied = order.metadata?.free_shipping_applied === true;
               const originalShippingCost = Number(order.metadata?.original_shipping_cost) || 0;
               const effectiveShippingCost = freeShippingApplied ? 0 : order.shipping_total;
-              const calculatedTotal = Math.max(0, subtotalAfterDiscounts + effectiveShippingCost - couponDiscountAmount - pointsDiscountAmount - membershipPromoDiscountAmount);
+              const calculatedTotal = typeof order.total === "number"
+                ? order.total
+                : Math.max(0, subtotalAfterDiscounts + effectiveShippingCost - couponDiscountAmount - pointsDiscountAmount - membershipPromoDiscountAmount - tierDiscountAmount);
 
               return (
                 <div className="mt-6 space-y-2 border-t border-[#E8E8E9] pt-4">
@@ -529,6 +539,12 @@ export default function OrderDetailPage({ params }: OrderDetailPageProps): React
                     <div className="flex justify-between font-public text-[14px]">
                       <span className="text-[#6A7282]">Member Discount{membershipPromoName ? ` (${membershipPromoName})` : ""}</span>
                       <span className="text-purple-600">-{formatCurrency(membershipPromoDiscountAmount, order.currency)}</span>
+                    </div>
+                  )}
+                  {tierDiscountAmount > 0 && (
+                    <div className="flex justify-between font-public text-[14px]">
+                      <span className="text-[#6A7282]">Tier Discount</span>
+                      <span className="text-purple-600">-{formatCurrency(tierDiscountAmount, order.currency)}</span>
                     </div>
                   )}
                   <div className="flex justify-between border-t border-[#E8E8E9] pt-2 font-geist text-[16px] font-medium">

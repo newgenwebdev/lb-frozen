@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/Button";
 import { api } from "@/lib/api/client";
@@ -125,6 +125,12 @@ export default function CustomersPage(): React.JSX.Element {
 
   // State
   const [searchTerm, setSearchTerm] = useState("");
+
+  // Allow deep-linking a search (e.g. from the global ⌘F search): /admin/customers?search=foo
+  useEffect(() => {
+    const initial = new URLSearchParams(window.location.search).get("search");
+    if (initial) setSearchTerm(initial);
+  }, []);
   const [roleFilter, setRoleFilter] = useState<CustomerRole | "all">("all");
 
   // Add customer modal state

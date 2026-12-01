@@ -62,6 +62,9 @@ export default function EditProductPage(): React.JSX.Element {
     Array<{ type: string; values: string[]; addPictures: boolean }>
   >([]);
   const [variants, setVariants] = useState<ProductVariantFormData[]>([]);
+  // True once existing role prices were fetched; until then we must not send
+  // `null` (which clears the price) for roles the form hasn't loaded yet.
+  const rolePricesLoadedRef = useRef(false);
   // Option images: Map of "variantType:optionValue" -> OptionImage
   const [optionImages, setOptionImages] = useState<Record<string, Record<string, OptionImage>>>({});
 
@@ -443,6 +446,7 @@ export default function EditProductPage(): React.JSX.Element {
                 }
               })
             );
+            rolePricesLoadedRef.current = true;
             setVariants((prev) =>
               prev.map((v) =>
                 rolePricesByTitle.has(v.title)
@@ -490,6 +494,7 @@ export default function EditProductPage(): React.JSX.Element {
             if (typeof result.prices.vip === "number") next.vip = result.prices.vip;
             if (typeof result.prices.supplier === "number") next.supplier = result.prices.supplier;
             setSingleVariantRolePrices(next);
+            rolePricesLoadedRef.current = true;
           } catch (error) {
             console.error("Error fetching single variant role prices:", error);
           }
@@ -550,10 +555,13 @@ export default function EditProductPage(): React.JSX.Element {
 
     // Create variant objects, preserving existing variant data when possible
     const productHandle = form.getValues("handle") || productData?.handle || "";
-    const newVariants: ProductVariantFormData[] = combinations.map((combo) => {
+    // Use a functional update so we always merge against the latest variants
+    // (async role-price / inventory loads may have updated state after this
+    // render's closure was created — using the stale `variants` wiped them).
+    setVariants((prevVariants) => combinations.map((combo) => {
       const title = Object.values(combo).join(" / ");
       // Check if this variant already exists (match by title or by options)
-      const existingVariant = variants.find((v) => v.title === title);
+      const existingVariant = prevVariants.find((v) => v.title === title);
 
       return (
         existingVariant || {
@@ -570,9 +578,7 @@ export default function EditProductPage(): React.JSX.Element {
           rolePrices: {},
         }
       );
-    });
-
-    setVariants(newVariants);
+    }));
   };
 
   // Handle variant type changes (triggers regeneration)
@@ -932,8 +938,8 @@ export default function EditProductPage(): React.JSX.Element {
             const formVariant = variants.find((v) => v.title === apiVariant.title);
             if (!formVariant) return;
             const payload = {
-              vip: formVariant.rolePrices?.vip ?? null,
-              supplier: formVariant.rolePrices?.supplier ?? null,
+              vip: formVariant.rolePrices?.vip ?? (rolePricesLoadedRef.current ? null : undefined),
+              supplier: formVariant.rolePrices?.supplier ?? (rolePricesLoadedRef.current ? null : undefined),
             };
             try {
               await upsertVariantRolePrices(productId, apiVariant.id, payload);
@@ -951,8 +957,8 @@ export default function EditProductPage(): React.JSX.Element {
         if (targetVariantId) {
           try {
             await upsertVariantRolePrices(productId, targetVariantId, {
-              vip: singleVariantRolePrices.vip ?? null,
-              supplier: singleVariantRolePrices.supplier ?? null,
+              vip: singleVariantRolePrices.vip ?? (rolePricesLoadedRef.current ? null : undefined),
+              supplier: singleVariantRolePrices.supplier ?? (rolePricesLoadedRef.current ? null : undefined),
             });
           } catch (error) {
             console.error("Failed to update role prices for single variant:", error);

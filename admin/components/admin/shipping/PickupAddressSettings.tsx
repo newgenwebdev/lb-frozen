@@ -42,7 +42,8 @@ const PickupAddressSchema = z.object({
   sender_country: z.string().default("SG"),
 });
 
-type PickupAddressForm = z.infer<typeof PickupAddressSchema>;
+type PickupAddressForm = z.output<typeof PickupAddressSchema>;
+type PickupAddressInput = z.input<typeof PickupAddressSchema>;
 
 export function PickupAddressSettings(): React.JSX.Element {
   const { showToast } = useToast();
@@ -50,7 +51,7 @@ export function PickupAddressSettings(): React.JSX.Element {
   const settings = data?.settings;
   const updateMutation = useUpdateShippingSettings();
 
-  const form = useForm<PickupAddressForm>({
+  const form = useForm<PickupAddressInput, unknown, PickupAddressForm>({
     resolver: zodResolver(PickupAddressSchema),
     defaultValues: {
       sender_name: "",

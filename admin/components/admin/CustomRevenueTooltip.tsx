@@ -37,7 +37,7 @@ export function CustomRevenueTooltip({ active, payload, label }: CustomRevenueTo
   // Format currency
   const formatCurrency = (value: number): string => {
     const amount = value / 100; // Convert from smallest unit (sen) to main unit (ringgit)
-    return `$ ${amount.toLocaleString("en-US", {
+    return `RM${amount.toLocaleString("en-US", {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     })}`;

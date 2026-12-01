@@ -3,7 +3,7 @@
 import React, { useState, useRef, useCallback } from "react";
 import { createPortal } from "react-dom";
 import Papa from "papaparse";
-import { createProduct, CreateProductRequest } from "@/lib/api/products";
+import { createProduct, CreateProductRequest, getDefaultSalesChannel, getDefaultShippingProfile } from "@/lib/api/products";
 
 type CSVRow = {
   title: string;
@@ -218,7 +218,7 @@ export function CSVImportModal({ isOpen, onClose, onImportComplete }: CSVImportM
               title: row.variant_title || row.variant_sku || "Default",
               sku: row.variant_sku || undefined,
               prices: [{
-                currency_code: row.currency_code?.toLowerCase() || "sgd",
+                currency_code: row.currency_code?.toLowerCase() || "myr",
                 amount: Math.round(parseFloat(row.variant_price || row.price || "0") * 100),
               }],
               options: Object.keys(variantOptions).length > 0 ? variantOptions : undefined,
@@ -233,7 +233,7 @@ export function CSVImportModal({ isOpen, onClose, onImportComplete }: CSVImportM
           title: "Default",
           sku: firstRow.sku || undefined,
           prices: [{
-            currency_code: firstRow.currency_code?.toLowerCase() || "sgd",
+            currency_code: firstRow.currency_code?.toLowerCase() || "myr",
             amount: Math.round(parseFloat(firstRow.price || "0") * 100),
           }],
           manage_inventory: true,
@@ -280,6 +280,21 @@ export function CSVImportModal({ isOpen, onClose, onImportComplete }: CSVImportM
     const products = convertCSVToProducts(parsedData);
     const result: ImportResult = { success: [], failed: [] };
 
+    // Link imported products to the default sales channel + shipping profile
+    // (same as the Add Product form) so they are purchasable in the storefront.
+    const [salesChannel, shippingProfile] = await Promise.all([
+      getDefaultSalesChannel().catch(() => null),
+      getDefaultShippingProfile().catch(() => null),
+    ]);
+    for (const product of products) {
+      if (salesChannel && !product.sales_channels) {
+        product.sales_channels = [{ id: salesChannel.id }];
+      }
+      if (shippingProfile && !product.shipping_profile_id) {
+        product.shipping_profile_id = shippingProfile.id;
+      }
+    }
+
     for (let i = 0; i < products.length; i++) {
       const product = products[i];
       try {
@@ -303,8 +318,8 @@ export function CSVImportModal({ isOpen, onClose, onImportComplete }: CSVImportM
 
   const downloadTemplate = useCallback(() => {
     const template = `title,description,handle,status,price,currency_code,sku,weight,category_id,thumbnail,images,option1_name,option1_values,option2_name,option2_values,variant_title,variant_sku,variant_price,variant_option1,variant_option2
-"Sample Product","Product description","sample-product","draft","100","sgd","SKU001","500","","https://example.com/thumb.jpg","https://example.com/img1.jpg|https://example.com/img2.jpg","","","","","","","","",""
-"Product with Variants","A product with size options","product-variants","draft","","sgd","","","","","","Size","S|M|L","","","Small","SKU-S","50","S",""
+"Sample Product","Product description","sample-product","draft","100","myr","SKU001","500","","https://example.com/thumb.jpg","https://example.com/img1.jpg|https://example.com/img2.jpg","","","","","","","","",""
+"Product with Variants","A product with size options","product-variants","draft","","myr","","","","","","Size","S|M|L","","","Small","SKU-S","50","S",""
 "Product with Variants","","","","","","","","","","","","","","","Medium","SKU-M","55","M",""
 "Product with Variants","","","","","","","","","","","","","","","Large","SKU-L","60","L",""`;
 

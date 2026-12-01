@@ -67,6 +67,10 @@ export function ReturnDetailsDrawer({
   const [mounted, setMounted] = useState(false);
   const [showRejectModal, setShowRejectModal] = useState(false);
   const [rejectReason, setRejectReason] = useState("");
+  // Manual "In Transit" (customer shipped with their own courier — no EasyParcel)
+  const [showManualTransitModal, setShowManualTransitModal] = useState(false);
+  const [manualCourier, setManualCourier] = useState("");
+  const [manualTracking, setManualTracking] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [loadingAction, setLoadingAction] = useState<string | null>(null);
 
@@ -146,6 +150,21 @@ export function ReturnDetailsDrawer({
       hour: "2-digit",
       minute: "2-digit",
     });
+  };
+
+  const handleManualInTransit = async (): Promise<void> => {
+    if (!returnItem || !onMarkInTransit || !manualCourier.trim() || !manualTracking.trim()) return;
+    setIsLoading(true);
+    setLoadingAction("manual_transit");
+    try {
+      await onMarkInTransit(returnItem.id, manualCourier.trim(), manualTracking.trim());
+      setShowManualTransitModal(false);
+      setManualCourier("");
+      setManualTracking("");
+    } finally {
+      setIsLoading(false);
+      setLoadingAction(null);
+    }
   };
 
   const handleReject = async (): Promise<void> => {
@@ -809,6 +828,15 @@ export function ReturnDetailsDrawer({
                 Mark In Transit
               </button>
             )}
+            {canMarkInTransit && onMarkInTransit && (
+              <button
+                onClick={() => setShowManualTransitModal(true)}
+                disabled={isLoading}
+                className="flex-1 rounded-lg border border-indigo-200 bg-white px-4 py-2.5 font-geist text-[14px] font-medium text-indigo-700 transition-colors hover:bg-indigo-50 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Enter Tracking Manually
+              </button>
+            )}
 
             {/* Mark Received - Only for in_transit */}
             {canMarkReceived && onMarkReceived && (
@@ -908,6 +936,51 @@ export function ReturnDetailsDrawer({
       </div>
 
       {/* Reject Modal */}
+      {showManualTransitModal && (
+        <div className="fixed inset-0 z-200 flex items-center justify-center">
+          <div
+            className="absolute inset-0 bg-black/50"
+            onClick={() => setShowManualTransitModal(false)}
+          />
+          <div className="relative z-10 w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
+            <h3 className="mb-4 font-geist text-[18px] font-medium text-[#030712]">
+              Mark Return In Transit
+            </h3>
+            <p className="mb-4 font-geist text-[14px] text-[#6B7280]">
+              Enter the courier and tracking number the customer used to send the item back.
+            </p>
+            <input
+              value={manualCourier}
+              onChange={(e) => setManualCourier(e.target.value)}
+              placeholder="Courier (e.g. J&T, Pos Laju)"
+              className="mb-3 w-full rounded-lg border border-[#E5E7EB] p-3 font-geist text-[14px] focus:border-[#030712] focus:outline-none"
+            />
+            <input
+              value={manualTracking}
+              onChange={(e) => setManualTracking(e.target.value)}
+              placeholder="Tracking number"
+              className="mb-4 w-full rounded-lg border border-[#E5E7EB] p-3 font-geist text-[14px] focus:border-[#030712] focus:outline-none"
+            />
+            <div className="flex justify-end gap-2">
+              <button
+                onClick={() => setShowManualTransitModal(false)}
+                disabled={isLoading}
+                className="rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 font-geist text-[14px] font-medium text-[#030712] transition-colors hover:bg-[#F9FAFB] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleManualInTransit}
+                disabled={!manualCourier.trim() || !manualTracking.trim() || isLoading}
+                className="rounded-lg bg-indigo-600 px-4 py-2 font-geist text-[14px] font-medium text-white transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {loadingAction === "manual_transit" ? "Saving..." : "Mark In Transit"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {showRejectModal && (
         <div className="fixed inset-0 z-200 flex items-center justify-center">
           <div

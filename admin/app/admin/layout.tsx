@@ -1467,7 +1467,8 @@ export default function AdminLayout({
                 </div>
               </div>
 
-              {/* SHIPPING Section */}
+              {/* SHIPPING Section — HIDDEN_NAV: hidden together with its items */}
+              {false && (
               <div className="px-3 mb-4 max-lg:px-0">
                 {!isSidebarCollapsed && (
                   <p className="font-geist px-3 text-[12px] font-medium tracking-[-0.12px] text-[#99A1AF] mb-2 max-lg:text-sm">
@@ -1569,6 +1570,7 @@ export default function AdminLayout({
                   )}
                 </div>
               </div>
+              )}
 
               {/* OTHERS Section */}
               <div className="px-3 max-lg:px-0">

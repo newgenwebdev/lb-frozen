@@ -21,7 +21,25 @@ import {
  */
 export async function getReturnStats(): Promise<ReturnStats> {
   const res = await api.get("/admin/return-requests/stats");
-  const parsed = ReturnStatsSchema.safeParse(res.data.stats);
+  const raw = (res.data?.stats ?? {}) as Record<string, unknown>;
+  const num = (key: string): number => Number(raw[key]) || 0;
+
+  // Server returns per-status counts (requested, approved, in_transit, ...);
+  // derive the dashboard card values from them.
+  const normalized = "total_returns" in raw
+    ? raw
+    : {
+        total_returns:
+          num("requested") + num("approved") + num("in_transit") + num("received") +
+          num("inspecting") + num("completed") + num("rejected") + num("cancelled"),
+        pending_returns: num("requested"),
+        in_progress: num("approved") + num("in_transit") + num("received") + num("inspecting"),
+        completed: num("completed"),
+        total_refunded: num("total_refunded"),
+        currency: typeof raw.currency === "string" ? raw.currency : undefined,
+      };
+
+  const parsed = ReturnStatsSchema.safeParse(normalized);
 
   if (!parsed.success) {
     throw new Error("Invalid return stats response");
@@ -65,7 +83,26 @@ export async function getReturns(filters?: ReturnFilter): Promise<ReturnListResp
   }
 
   const res = await api.get(`/admin/return-requests?${params.toString()}`);
-  const parsed = ReturnListResponseSchema.safeParse(res.data);
+
+  // Validate each return individually so one malformed/legacy record doesn't
+  // blank the whole list.
+  const rawReturns: unknown[] = Array.isArray(res.data?.returns) ? res.data.returns : [];
+  const returns: Return[] = [];
+  for (const item of rawReturns) {
+    const one = ReturnSchema.safeParse(item);
+    if (one.success) {
+      returns.push(one.data);
+    } else {
+      console.warn("Skipping invalid return record", (item as { id?: string })?.id, one.error.issues);
+    }
+  }
+
+  const parsed = ReturnListResponseSchema.safeParse({
+    returns,
+    count: Number(res.data?.count) || returns.length,
+    limit: Number(res.data?.limit) || filters?.limit || returns.length,
+    offset: Number(res.data?.offset) || 0,
+  });
 
   if (!parsed.success) {
     throw new Error("Invalid returns list response");

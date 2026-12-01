@@ -124,7 +124,7 @@ export function BulkShippingDrawer({
   };
 
   const formatCurrency = (amount: number): string => {
-    return `$ ${(amount / 100).toFixed(2)}`;
+    return `RM${(amount / 100).toFixed(2)}`;
   };
 
   const getOrderWeight = (order: Order): number => {

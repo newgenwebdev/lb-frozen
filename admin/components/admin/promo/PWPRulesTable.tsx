@@ -15,6 +15,7 @@ type PWPRulesTableProps = {
   onSort?: (field: PWPSortField) => void;
   onEdit?: (id: string) => void;
   onDelete?: (id: string) => void;
+  onToggleStatus?: (id: string, nextStatus: PromoStatus) => void;
 };
 
 function isExpired(endsAt: string | null): boolean {
@@ -22,21 +23,47 @@ function isExpired(endsAt: string | null): boolean {
   return new Date(endsAt) < new Date();
 }
 
-function StatusBadge({ status, endsAt }: { status: PromoStatus; endsAt: string | null }): React.JSX.Element {
+function StatusBadge({
+  status,
+  endsAt,
+  onToggle,
+}: {
+  status: PromoStatus;
+  endsAt: string | null;
+  onToggle?: () => void;
+}): React.JSX.Element {
   const expired = isExpired(endsAt);
   const isActive = status === "active" && !expired;
 
-  return (
-    <div className="flex items-center gap-2">
+  const content = (
+    <>
       <div
         className={`h-2 w-2 rounded-full ${
           isActive ? "bg-[#10B981]" : "bg-[#F59E0B]"
         }`}
       />
       <span className="font-public text-[14px] font-medium text-[#030712]">
-        {isActive ? "Active" : "Non Active"}
+        {isActive ? "Active" : expired && status === "active" ? "Expired" : "Non Active"}
       </span>
-    </div>
+    </>
+  );
+
+  if (!onToggle) {
+    return <div className="flex items-center gap-2">{content}</div>;
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.stopPropagation();
+        onToggle();
+      }}
+      title={status === "active" ? "Click to deactivate" : "Click to activate"}
+      className="flex cursor-pointer items-center gap-2 rounded-md px-1 py-0.5 hover:bg-[#F3F4F6]"
+    >
+      {content}
+    </button>
   );
 }
 
@@ -77,6 +104,7 @@ export function PWPRulesTable({
   onSort,
   onEdit,
   onDelete,
+  onToggleStatus,
 }: PWPRulesTableProps): React.JSX.Element {
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
   const [menuPosition, setMenuPosition] = useState<{ top: number; left: number; openUp: boolean } | null>(null);
@@ -268,7 +296,15 @@ export function PWPRulesTable({
                   </span>
                 </td>
                 <td className="px-3 py-4">
-                  <StatusBadge status={rule.status} endsAt={rule.endsAt} />
+                  <StatusBadge
+                    status={rule.status}
+                    endsAt={rule.endsAt}
+                    onToggle={
+                      onToggleStatus
+                        ? () => onToggleStatus(rule.id, rule.status === "active" ? "non-active" : "active")
+                        : undefined
+                    }
+                  />
                 </td>
                 <td className="py-4 pl-3 pr-6">
                   <button

@@ -273,6 +273,7 @@ export default function ReviewsPage() {
                 <div className="flex items-center gap-2 mb-3 p-2 bg-gray-50 rounded">
                   {review.product.thumbnail && (
                     <Image
+                      unoptimized
                       src={review.product.thumbnail}
                       alt={review.product.title}
                       width={40}
@@ -299,6 +300,7 @@ export default function ReviewsPage() {
                 <div className="flex gap-2 mt-3">
                   {review.images.items.slice(0, 3).map((url, idx) => (
                     <Image
+                      unoptimized
                       key={idx}
                       src={typeof url === 'string' ? url : ''}
                       alt={`Review image ${idx + 1}`}

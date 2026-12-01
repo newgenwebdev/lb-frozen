@@ -450,7 +450,7 @@ export function VariantTable({
                         <span className="font-geist text-[14px] font-normal text-[#6A7282]">
                           {globalDiscountType === "percentage"
                             ? `${globalDiscountValue || 0}%`
-                            : `$ ${globalDiscountValue || 0}`}
+                            : `RM${globalDiscountValue || 0}`}
                         </span>
                         <span className="font-geist text-[10px] text-[#9CA3AF]">
                           (global)

@@ -91,8 +91,8 @@ export function useGlobalSearch(): UseGlobalSearchReturn {
         api.get(`/admin/custom-orders?q=${encodeURIComponent(searchQuery)}&limit=${SEARCH_LIMIT}`, {
           signal: abortControllerRef.current.signal,
         }),
-        // Customers (non-members)
-        api.get(`/admin/customers/non-members?search=${encodeURIComponent(searchQuery)}&limit=${SEARCH_LIMIT}`, {
+        // Customers (all — members and non-members)
+        api.get(`/admin/customers?q=${encodeURIComponent(searchQuery)}&limit=${SEARCH_LIMIT}&fields=id,email,first_name,last_name`, {
           signal: abortControllerRef.current.signal,
         }),
         // Categories
@@ -104,6 +104,23 @@ export function useGlobalSearch(): UseGlobalSearchReturn {
           signal: abortControllerRef.current.signal,
         }),
       ]);
+
+      // Members have a detail page; plain customers are opened in the Customers list
+      let memberIds = new Set<string>();
+      if (customersRes.status === "fulfilled" && customersRes.value.data.customers?.length > 0) {
+        try {
+          const membersRes = await api.get(`/admin/membership/members?search=${encodeURIComponent(searchQuery)}&limit=100`, {
+            signal: abortControllerRef.current.signal,
+          });
+          memberIds = new Set(
+            (membersRes.data.members || [])
+              .map((m: { customer?: { id?: string } | null }) => m.customer?.id)
+              .filter(Boolean) as string[]
+          );
+        } catch {
+          /* fall back to treating everyone as a plain customer */
+        }
+      }
 
       const groupedResults: GroupedSearchResults[] = [];
 
@@ -117,8 +134,8 @@ export function useGlobalSearch(): UseGlobalSearchReturn {
             id: p.id as string,
             type: "product" as const,
             title: p.title as string,
-            subtitle: `${p.status === "published" ? "Published" : "Draft"}${p.lowest_price ? ` • Rp ${Number(p.lowest_price).toLocaleString("id-ID")}` : ""}`,
-            href: `/admin/products/${p.id}`,
+            subtitle: `${p.status === "published" ? "Published" : "Draft"}${p.lowest_price ? ` • RM${(Number(p.lowest_price) / 100).toFixed(2)}` : ""}`,
+            href: `/admin/products/edit/${p.id}`,
             thumbnail: p.thumbnail as string | undefined,
           })),
         });
@@ -155,8 +172,10 @@ export function useGlobalSearch(): UseGlobalSearchReturn {
               id: c.id as string,
               type: "customer" as const,
               title: name,
-              subtitle: firstName ? email : undefined,
-              href: `/admin/membership/members/${c.id}`,
+              subtitle: `${memberIds.has(c.id as string) ? "Member" : "Customer"}${firstName ? ` • ${email}` : ""}`,
+              href: memberIds.has(c.id as string)
+                ? `/admin/membership/members/${c.id}`
+                : `/admin/customers?search=${encodeURIComponent(email)}`,
             };
           }),
         });
@@ -173,7 +192,7 @@ export function useGlobalSearch(): UseGlobalSearchReturn {
             type: "category" as const,
             title: cat.name as string,
             subtitle: (cat.parent_category as Record<string, unknown> | null)?.name as string | undefined,
-            href: `/admin/categories/${cat.id}`,
+            href: `/admin/categories/edit/${cat.id}`,
           })),
         });
       }
@@ -189,7 +208,7 @@ export function useGlobalSearch(): UseGlobalSearchReturn {
             type: "coupon" as const,
             title: coupon.code as string,
             subtitle: coupon.name as string | undefined,
-            href: `/admin/promos/coupons/${coupon.id}`,
+            href: `/admin/promos/edit/${coupon.id}?type=coupon`,
           })),
         });
       }

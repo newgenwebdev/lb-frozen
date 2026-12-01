@@ -152,33 +152,32 @@ export function VariantOptionsInput({
           Option
         </label>
         <div className="space-y-3">
-          {values.map((value, index) => (
+          {/* Render a single placeholder row when there are no values yet. It shares
+              key=0 with the first real row so React keeps the same <input> (and its
+              focus) after the first keystroke turns it into a real value — otherwise
+              only the first typed character was kept ("500g" → "5"). */}
+          {(values.length > 0 ? values : [""]).map((value, index) => (
             <OptionRow
               key={index}
               value={value}
-              showImageUpload={addPictures}
+              showImageUpload={addPictures && values.length > 0}
               imagePreview={optionImages[value]?.preview}
-              onChange={(newValue) => handleOptionChange(index, newValue)}
-              onImageChange={(file) => onOptionImageChange?.(value, file)}
-              onRemove={() => handleRemoveOption(index)}
+              onChange={(newValue) => {
+                if (values.length === 0) {
+                  if (newValue.trim()) onChange([newValue]);
+                  return;
+                }
+                handleOptionChange(index, newValue);
+              }}
+              onImageChange={(file) => {
+                if (values.length > 0) onOptionImageChange?.(value, file);
+              }}
+              onRemove={() => {
+                if (values.length > 0) handleRemoveOption(index);
+              }}
+              isPlaceholder={values.length === 0}
             />
           ))}
-
-          {/* Add Option Button - shown as a new row with placeholder */}
-          {values.length === 0 && (
-            <OptionRow
-              value=""
-              showImageUpload={addPictures}
-              onChange={(newValue) => {
-                if (newValue.trim()) {
-                  onChange([newValue]);
-                }
-              }}
-              onImageChange={() => {}}
-              onRemove={() => {}}
-              isPlaceholder
-            />
-          )}
         </div>
       </div>
 

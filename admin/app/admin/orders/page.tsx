@@ -7,7 +7,7 @@ import type { BulkShippingData } from "@/components/admin/BulkShippingDrawer";
 import type { EasyParcelShippingInfo } from "@/lib/api/easyparcel";
 import { shipWithEasyParcel } from "@/lib/api/easyparcel";
 import { useOrders, useOrderStats, useOrder, useOrdersReturns } from "@/lib/api/queries";
-import { cancelOrder, restoreOrder, shipOrder, markAsDelivered, bulkShipOrders, bulkMarkAsDelivered, updateOrderShippingMethod } from "@/lib/api/orders";
+import { getOrders, cancelOrder, restoreOrder, shipOrder, markAsDelivered, bulkShipOrders, bulkMarkAsDelivered, updateOrderShippingMethod } from "@/lib/api/orders";
 import type { EasyParcelShippingInfo as OrderEasyParcelShippingInfo } from "@/lib/api/orders";
 import { useToast } from "@/contexts/ToastContext";
 import { useBulkShipping } from "@/contexts/BulkShippingContext";
@@ -47,8 +47,9 @@ type DateRangeOption = typeof VALID_DATE_RANGE_OPTIONS[number];
 function translateSmartFilterToApiParams(smartFilter: SmartFilterOption): Pick<OrderFilter, "fulfillment_status" | "payment_status"> {
   switch (smartFilter) {
     case "ready_to_ship":
-      // Ready to ship = paid orders that are unfulfilled
-      return { fulfillment_status: "unfulfilled", payment_status: "paid" };
+      // Ready to ship = paid orders that are unfulfilled OR processing — same
+      // definition as the "Ready to Ship" stats card (server smart filter).
+      return { fulfillment_status: "ready_to_ship" };
     case "in_transit":
       // In transit = shipped orders
       return { fulfillment_status: "shipped" };
@@ -345,20 +346,38 @@ function OrdersPageContent(): React.JSX.Element {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const handleExport = (): void => {
+  const handleExport = async (): Promise<void> => {
     let blobUrl: string | null = null;
 
     try {
       setIsExporting(true);
 
+      // Export every order matching the current filters, not just the visible page
+      const EXPORT_PAGE_SIZE = 100;
+      const exportFilters = {
+        search: searchQuery || undefined,
+        sort_by: sortBy,
+        fulfillment_status: apiFilterParams.fulfillment_status,
+        payment_status: apiFilterParams.payment_status,
+        date_range: dateRange !== "all" ? dateRange : undefined,
+      };
+      const allOrders: typeof orders = [];
+      for (let page = 0; page < 1000; page++) {
+        const res = await getOrders({ ...exportFilters, limit: EXPORT_PAGE_SIZE, offset: page * EXPORT_PAGE_SIZE });
+        allOrders.push(...res.orders);
+        if (res.orders.length < EXPORT_PAGE_SIZE || allOrders.length >= res.count) break;
+      }
+
       // Generate CSV content with proper escaping
-      const headers = ["Order ID", "Customer", "Email", "Total", "Status", "Date"];
-      const rows = orders.map((order) => [
+      const headers = ["Order ID", "Customer", "Email", "Total", "Status", "Payment", "Fulfillment", "Date"];
+      const rows = allOrders.map((order) => [
         `#${order.display_id}`,
         order.customer_name,
         order.customer_email,
-        `$ ${(order.total / 100).toFixed(2)}`,
+        `RM${(order.total / 100).toFixed(2)}`,
         order.status,
+        order.payment_status,
+        order.fulfillment_status,
         new Date(order.created_at).toLocaleDateString(),
       ]);
 
@@ -512,17 +531,33 @@ function OrdersPageContent(): React.JSX.Element {
     setIsDrawerOpen(false);
   };
 
+  // Manual "Mark as Shipped" — ask for courier + tracking number instead of
+  // generating a fake one.
+  const [shipModalOrderId, setShipModalOrderId] = useState<string | null>(null);
+  const [shipCourier, setShipCourier] = useState("");
+  const [shipTracking, setShipTracking] = useState("");
+  const [isShippingManual, setIsShippingManual] = useState(false);
+
   const handleMarkAsShipped = async (orderId: string): Promise<void> => {
-    // For now, use a simple shipping flow - in the future, this could open a modal for tracking info
+    setShipCourier("");
+    setShipTracking("");
+    setShipModalOrderId(orderId);
+  };
+
+  const confirmMarkAsShipped = async (): Promise<void> => {
+    const orderId = shipModalOrderId;
+    if (!orderId || !shipCourier.trim() || !shipTracking.trim()) return;
+    setIsShippingManual(true);
     try {
       await shipOrder(orderId, {
-        courier: "Standard Shipping",
-        tracking_number: `TRK-${Date.now()}`,
+        courier: shipCourier.trim(),
+        tracking_number: shipTracking.trim(),
       });
       // Refresh orders list and stats
       queryClient.invalidateQueries({ queryKey: ["orders"] });
       queryClient.invalidateQueries({ queryKey: ["orderStats"] });
       showToast("Order marked as shipped!", "success");
+      setShipModalOrderId(null);
       // Update the selected order if drawer is open
       if (selectedOrder?.id === orderId) {
         setSelectedOrder((prev) => prev ? { ...prev, fulfillment_status: "shipped" } : null);
@@ -533,6 +568,8 @@ function OrdersPageContent(): React.JSX.Element {
         console.error("Failed to mark order as shipped:", error);
       }
       showToast("Failed to mark order as shipped. Please try again.", "error");
+    } finally {
+      setIsShippingManual(false);
     }
   };
 
@@ -940,6 +977,48 @@ function OrdersPageContent(): React.JSX.Element {
         onSubmit={handleEasyParcelShippingSubmit}
         isSubmitting={isShippingWithEasyParcel}
       />
+
+      {/* Manual ship modal (courier + tracking number) */}
+      {shipModalOrderId && (
+        <div className="fixed inset-0 z-200 flex items-center justify-center">
+          <div className="absolute inset-0 bg-black/50" onClick={() => !isShippingManual && setShipModalOrderId(null)} />
+          <div className="relative z-10 w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
+            <h3 className="mb-4 font-geist text-[18px] font-medium text-[#030712]">Mark as Shipped</h3>
+            <label className="mb-1 block font-geist text-[13px] font-medium text-[#030712]">Courier</label>
+            <input
+              value={shipCourier}
+              onChange={(e) => setShipCourier(e.target.value)}
+              placeholder="e.g. J&T Express, Pos Laju, Lalamove"
+              className="mb-3 w-full rounded-lg border border-[#E5E7EB] p-3 font-geist text-[14px] focus:border-[#030712] focus:outline-none"
+            />
+            <label className="mb-1 block font-geist text-[13px] font-medium text-[#030712]">Tracking number</label>
+            <input
+              value={shipTracking}
+              onChange={(e) => setShipTracking(e.target.value)}
+              placeholder="Tracking / AWB number"
+              className="mb-4 w-full rounded-lg border border-[#E5E7EB] p-3 font-geist text-[14px] focus:border-[#030712] focus:outline-none"
+            />
+            <div className="flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setShipModalOrderId(null)}
+                disabled={isShippingManual}
+                className="rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 font-geist text-[14px] font-medium text-[#030712] hover:bg-[#F9FAFB] disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={confirmMarkAsShipped}
+                disabled={isShippingManual || !shipCourier.trim() || !shipTracking.trim()}
+                className="rounded-lg bg-[#030712] px-4 py-2 font-geist text-[14px] font-medium text-white hover:bg-black disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {isShippingManual ? "Saving..." : "Mark as Shipped"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

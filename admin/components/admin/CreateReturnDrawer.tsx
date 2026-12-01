@@ -97,7 +97,7 @@ export function CreateReturnDrawer({
   }, [isOpen, onClose]);
 
   const formatCurrency = (amount: number): string => {
-    return `$ ${(amount / 100).toFixed(2)}`;
+    return `RM${(amount / 100).toFixed(2)}`;
   };
 
   const handleItemQuantityChange = (itemId: string, quantity: number, maxQuantity: number): void => {

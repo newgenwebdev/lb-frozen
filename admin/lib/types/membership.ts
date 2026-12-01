@@ -59,7 +59,16 @@ export type MemberCustomerDetail = {
   created_at: string;
 };
 
-export type PointsTransactionType = "earn" | "redeem" | "adjust" | "expire";
+// Matches server enum in server/src/modules/points/models/points-transaction.ts
+export type PointsTransactionType =
+  | "earned"
+  | "redeemed"
+  | "admin_added"
+  | "admin_removed"
+  | "return_deducted"
+  | "return_restored"
+  | "cancel_deducted"
+  | "cancel_restored";
 
 export type PointsTransaction = {
   id: string;

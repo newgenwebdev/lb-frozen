@@ -86,24 +86,32 @@ function TransactionTypeBadge({
   type: PointsTransactionType;
 }): React.JSX.Element {
   const styles: Record<PointsTransactionType, string> = {
-    earn: "bg-[#DEF7EC] text-[#03543F]",
-    redeem: "bg-[#DBEAFE] text-[#1E40AF]",
-    adjust: "bg-[#FEF3C7] text-[#92400E]",
-    expire: "bg-[#FEE2E2] text-[#991B1B]",
+    earned: "bg-[#DEF7EC] text-[#03543F]",
+    redeemed: "bg-[#DBEAFE] text-[#1E40AF]",
+    admin_added: "bg-[#FEF3C7] text-[#92400E]",
+    admin_removed: "bg-[#FEF3C7] text-[#92400E]",
+    return_deducted: "bg-[#FEE2E2] text-[#991B1B]",
+    return_restored: "bg-[#DEF7EC] text-[#03543F]",
+    cancel_deducted: "bg-[#FEE2E2] text-[#991B1B]",
+    cancel_restored: "bg-[#DEF7EC] text-[#03543F]",
   };
 
   const labels: Record<PointsTransactionType, string> = {
-    earn: "Earned",
-    redeem: "Redeemed",
-    adjust: "Adjustment",
-    expire: "Expired",
+    earned: "Earned",
+    redeemed: "Redeemed",
+    admin_added: "Adjustment (+)",
+    admin_removed: "Adjustment (-)",
+    return_deducted: "Return",
+    return_restored: "Return Restored",
+    cancel_deducted: "Cancelled Order",
+    cancel_restored: "Cancel Restored",
   };
 
   return (
     <span
-      className={`inline-flex items-center rounded-full px-2.5 py-1 font-public text-[12px] font-medium ${styles[type]}`}
+      className={`inline-flex items-center rounded-full px-2.5 py-1 font-public text-[12px] font-medium ${styles[type] ?? "bg-[#F3F4F6] text-[#374151]"}`}
     >
-      {labels[type]}
+      {labels[type] ?? type}
     </span>
   );
 }
@@ -115,7 +123,10 @@ function TransactionAmountDisplay({
   type: PointsTransactionType;
   amount: number;
 }): React.JSX.Element {
-  const isPositive = type === "earn" || (type === "adjust" && amount > 0);
+  // Server stores signed amounts; fall back to the type for deductions
+  // that might be stored as positive numbers.
+  const negativeTypes: PointsTransactionType[] = ["redeemed", "admin_removed", "return_deducted", "cancel_deducted"];
+  const isPositive = amount < 0 ? false : !negativeTypes.includes(type);
   const prefix = isPositive ? "+" : "-";
   const displayAmount = Math.abs(amount);
 
@@ -401,10 +412,14 @@ export default function MemberDetailPage(): React.JSX.Element {
 
 function getDefaultTransactionLabel(type: PointsTransactionType): string {
   const labels: Record<PointsTransactionType, string> = {
-    earn: "Points earned from purchase",
-    redeem: "Points redeemed for discount",
-    adjust: "Manual adjustment",
-    expire: "Points expired",
+    earned: "Points earned from purchase",
+    redeemed: "Points redeemed for discount",
+    admin_added: "Manual adjustment (added)",
+    admin_removed: "Manual adjustment (removed)",
+    return_deducted: "Points deducted for returned items",
+    return_restored: "Points restored after return",
+    cancel_deducted: "Points deducted for cancelled order",
+    cancel_restored: "Points restored after cancellation",
   };
-  return labels[type];
+  return labels[type] ?? type;
 }

@@ -9,19 +9,20 @@ import {
   PWPRulesTable,
   PromoPagination,
 } from "@/components/admin/promo";
-import type { Coupon, PWPRule, PromoTab } from "@/lib/types/promo";
+import type { Coupon, PWPRule, PromoTab, PromoStatus } from "@/lib/types/promo";
 import type { CouponSortField, SortDirection } from "@/components/admin/promo/PromoTable";
 import type { PWPSortField } from "@/components/admin/promo/PWPRulesTable";
 import { usePromoStats, useCoupons, usePWPRules } from "@/lib/api/queries";
 import { useDeleteCoupon, useDeletePWPRule } from "@/lib/api/mutations";
-import { transformCouponForDisplay, transformPWPRuleForDisplay } from "@/lib/api/promos";
+import { transformCouponForDisplay, transformPWPRuleForDisplay, updateCoupon, updatePWPRule } from "@/lib/api/promos";
+import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/contexts/ToastContext";
 
 const ITEMS_PER_PAGE = 10;
 
 export default function PromosPage(): React.JSX.Element {
   const router = useRouter();
-  const { confirm } = useToast();
+  const { confirm, showToast } = useToast();
   const [activeTab, setActiveTab] = useState<PromoTab>("coupons");
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState("newest");
@@ -51,6 +52,7 @@ export default function PromosPage(): React.JSX.Element {
   });
 
   // Mutations
+  const queryClient = useQueryClient();
   const deleteCouponMutation = useDeleteCoupon();
   const deletePWPRuleMutation = useDeletePWPRule();
 
@@ -320,6 +322,22 @@ export default function PromosPage(): React.JSX.Element {
     }
   };
 
+  // Toggle active / non-active directly from the table
+  const handleToggleStatus = async (id: string, nextStatus: PromoStatus): Promise<void> => {
+    try {
+      if (activeTab === "coupons") {
+        await updateCoupon(id, { status: nextStatus });
+      } else {
+        await updatePWPRule(id, { status: nextStatus });
+      }
+      await queryClient.invalidateQueries({ queryKey: ["promos"] });
+      showToast(nextStatus === "active" ? "Promo activated" : "Promo deactivated", "success");
+    } catch (error) {
+      console.error("Failed to update promo status:", error);
+      showToast("Failed to update promo status", "error");
+    }
+  };
+
   const isLoading = activeTab === "coupons" ? isLoadingCoupons : isLoadingPWPRules;
 
   return (
@@ -349,6 +367,7 @@ export default function PromosPage(): React.JSX.Element {
           onSort={handleCouponSort}
           onEdit={handleEdit}
           onDelete={handleDelete}
+          onToggleStatus={handleToggleStatus}
         />
       )}
 
@@ -361,6 +380,7 @@ export default function PromosPage(): React.JSX.Element {
           onSort={handlePWPSort}
           onEdit={handleEdit}
           onDelete={handleDelete}
+          onToggleStatus={handleToggleStatus}
         />
       )}
 

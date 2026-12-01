@@ -8,7 +8,7 @@ type ReturnStatsCardsProps = {
 
 export function ReturnStatsCards({ stats, isLoading }: ReturnStatsCardsProps): React.JSX.Element {
   const formatCurrency = (amount: number, currency: string = "sgd"): string => {
-    return `$ ${(amount / 100).toLocaleString("en-US", {
+    return `RM${(amount / 100).toLocaleString("en-US", {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     })}`;

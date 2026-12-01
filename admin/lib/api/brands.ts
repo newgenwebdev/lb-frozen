@@ -33,9 +33,11 @@ export async function getBrands(
     queryParams.append("search", filters.search)
   }
 
-  // Filter by is_active
+  // Filter by is_active (status filter is applied server-side so counts stay correct)
   if (filters?.is_active !== undefined) {
     queryParams.append("is_active", String(filters.is_active))
+  } else if (filters?.status && filters.status !== "all") {
+    queryParams.append("is_active", filters.status === "active" ? "true" : "false")
   }
 
   // Sort order
@@ -48,12 +50,6 @@ export async function getBrands(
   )
 
   let brands = response.data.brands
-
-  // Apply client-side status filter if needed
-  if (filters?.status && filters.status !== "all") {
-    const isActive = filters.status === "active"
-    brands = brands.filter((brand) => (brand.is_active ?? true) === isActive)
-  }
 
   // Client-side sorting for status (API may not support)
   if (filters?.sort_by) {
@@ -70,7 +66,8 @@ export async function getBrands(
   return {
     ...response.data,
     brands,
-    count: brands.length,
+    // Keep the server's total so pagination shows every page
+    count: response.data.count ?? brands.length,
   }
 }
 

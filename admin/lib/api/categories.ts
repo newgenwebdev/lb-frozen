@@ -33,6 +33,11 @@ export async function getCategories(
     queryParams.append("q", filters.search)
   }
 
+  // Status filter is applied server-side so pagination counts stay correct
+  if (filters?.status && filters.status !== "all") {
+    queryParams.append("is_active", filters.status === "active" ? "true" : "false")
+  }
+
   // Filter by parent category
   if (filters?.parent_id) {
     queryParams.append("parent_category_id", filters.parent_id)
@@ -72,13 +77,7 @@ export async function getCategories(
     `/admin/product-categories?${queryParams.toString()}`
   )
 
-  // Apply client-side status filter if needed (Medusa may not support is_active filter)
   let categories = response.data.product_categories
-
-  if (filters?.status && filters.status !== "all") {
-    const isActive = filters.status === "active"
-    categories = categories.filter((cat) => (cat.is_active ?? true) === isActive)
-  }
 
   // Client-side sorting for parent and status (not supported by Medusa API)
   if (filters?.sort_by) {
@@ -102,7 +101,8 @@ export async function getCategories(
   return {
     ...response.data,
     product_categories: categories,
-    count: categories.length,
+    // Keep the server's total so pagination shows every page
+    count: response.data.count ?? categories.length,
   }
 }
 
