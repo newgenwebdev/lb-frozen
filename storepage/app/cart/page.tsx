@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useCartContext } from "@/lib/CartContext";
 import { useAuthContext } from "@/lib/AuthContext";
 import { useToast } from "@/components/ui/toast";
+import { PWPOffers } from "@/components/shared/PWPOffers";
 
 // Type for item to remove
 interface RemoveItemData {
@@ -379,20 +380,14 @@ export default function CartPage() {
                   const variant = item.variant;
                   const product = variant?.product;
                   const unitPrice = item.unit_price || 0;
-                  // When the server subscriber applied a metadata discount, the
-                  // role-base price is unit_price + applied discount. Falling
-                  // back to Medusa's original_amount would show the retail
-                  // price line-through (e.g. RM 100) for VIP/Supplier instead
-                  // of their role base (e.g. RM 90), which contradicts what
-                  // the product detail page shows.
-                  const appliedDiscount = Number(
-                    item.metadata?.applied_metadata_discount_amount || 0
-                  );
+                  // Server re-pricing (sync-prices / cart-updated) stores the
+                  // price before metadata discount / wholesale tier in
+                  // metadata.original_unit_price — same strike-through rule as
+                  // the product card & detail page.
                   const originalPrice =
-                    appliedDiscount > 0
-                      ? unitPrice + appliedDiscount
-                      : variant?.calculated_price?.original_amount || unitPrice;
-                  
+                    Number(item.metadata?.original_unit_price || 0) || unitPrice;
+                  const isBulkPrice = Boolean(item.metadata?.is_bulk_price);
+
                   return (
                     <div
                       key={item.id}
@@ -438,6 +433,11 @@ export default function CartPage() {
                             {originalPrice > unitPrice && (
                               <div className="text-xs lg:text-sm text-red-500 line-through">
                                 RM{(originalPrice / 100).toFixed(2)}
+                              </div>
+                            )}
+                            {isBulkPrice && (
+                              <div className="text-[10px] lg:text-xs text-green-700 font-medium">
+                                Wholesale price
                               </div>
                             )}
                           </div>
@@ -617,6 +617,12 @@ export default function CartPage() {
                   </div>
                 </div>
               )}
+
+              {/* Purchase-with-purchase offers */}
+              <PWPOffers
+                cartKey={`${cart?.id}:${cartItems.map((i) => `${i.id}x${i.quantity}`).join(",")}:${subtotal}`}
+                onApplied={refreshCart}
+              />
 
               {/* Order Summary */}
               <div className="bg-white rounded-2xl p-6">

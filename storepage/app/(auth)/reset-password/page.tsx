@@ -68,7 +68,13 @@ function ResetPasswordContent() {
       await requestResetMutation.mutateAsync(data.email);
       setIsSuccess(true);
     } catch (err: any) {
-      setError(err.message || 'Failed to send reset email. Please try again.');
+      // Don't reveal whether an email is registered: treat "not found" the
+      // same as success (show the generic "check your email" screen).
+      if (/not found/i.test(err?.message || '')) {
+        setIsSuccess(true);
+        return;
+      }
+      setError('Failed to send reset email. Please try again.');
     }
   };
 

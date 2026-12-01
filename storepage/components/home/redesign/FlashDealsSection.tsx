@@ -3,6 +3,7 @@
 // Flash deals block, copied from components/home/legacy/LegacyHomePage.tsx so the legacy
 // homepage stays untouched and can be restored as-is. Keep the two in sync if behaviour changes.
 import Image from "next/image";
+import { getDisplayPrice } from "@/lib/pricing";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -85,7 +86,7 @@ export default function FlashDealsSection() {
     e.stopPropagation();
     e.preventDefault();
     const variant = product.variants?.[0];
-    const price = variant?.calculated_price;
+    const dp = getDisplayPrice(variant, product.metadata);
     
     if (isInWishlist(product.id)) {
       removeFromWishlist(product.id);
@@ -96,8 +97,8 @@ export default function FlashDealsSection() {
         title: product.title,
         handle: product.handle || product.id,
         thumbnail: product.thumbnail || undefined,
-        price: price?.calculated_amount || 0,
-        original_price: price?.original_amount,
+        price: dp.price,
+        original_price: dp.originalPrice,
         currency: "RM",
         variant_id: variant.id,
         variant_title: variant?.title,
@@ -147,12 +148,12 @@ export default function FlashDealsSection() {
                 ) : flashSaleProducts && flashSaleProducts.length > 0 ? (
                   flashSaleProducts.slice(0, 4).map((product) => {
                     const variant = product.variants?.[0];
-                    const price = variant?.calculated_price;
-                    const originalPrice = price?.original_amount;
-                    const salePrice = price?.calculated_amount;
-                    const discount = originalPrice && salePrice && originalPrice > salePrice 
-                      ? Math.round(((originalPrice - salePrice) / originalPrice) * 100) 
-                      : 0;
+                    const dp = getDisplayPrice(variant as any, product.metadata);
+                    const originalPrice = dp.originalPrice;
+                    const salePrice = dp.price;
+                    const discount = dp.discountPercent;
+                    // Retail (default) price, shown next to the role price
+                    const retailPrice = (variant as any)?.default_amount as number | undefined;
                     const reviewStats = (product as any).review_stats;
                     const rating = reviewStats?.average_rating || null;
                     const reviewCount = reviewStats?.total_reviews || 0;
@@ -252,11 +253,11 @@ export default function FlashDealsSection() {
                                 RM{((salePrice || originalPrice || 0) / 100).toFixed(2)}
                               </span>
                             </div>
-                            {showRolePrice && originalPrice && salePrice && originalPrice !== salePrice && (
+                            {showRolePrice && retailPrice && retailPrice !== originalPrice && (
                               <div className="border-l border-gray-300 pl-4">
                                 <span className="text-xs text-gray-500 block">{t("retailPrice")}</span>
                                 <span className="text-sm text-gray-600">
-                                  RM{(originalPrice / 100).toFixed(2)}
+                                  RM{(retailPrice / 100).toFixed(2)}
                                 </span>
                               </div>
                             )}

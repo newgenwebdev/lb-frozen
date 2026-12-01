@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { Product } from "@/lib/api/types";
+import { getDisplayPrice } from "@/lib/pricing";
 import { useWishlist } from "@/lib/WishlistContext";
 import { useToast } from "@/components/ui/toast";
 
@@ -17,7 +18,10 @@ export default function ProductCard({ product, onAddToCart, onClick, showDiscoun
   const { addToWishlist, removeFromWishlist, isInWishlist } = useWishlist();
   const { showToast } = useToast();
   const variant = product.variants?.[0];
-  const price = variant?.calculated_price?.calculated_amount || 0;
+  const { price, originalPrice, discountPercent: discountPercentage } = getDisplayPrice(
+    variant as any,
+    product.metadata
+  );
   const isFavorite = isInWishlist(product.id);
 
   const handleWishlistToggle = (e: React.MouseEvent) => {
@@ -32,7 +36,7 @@ export default function ProductCard({ product, onAddToCart, onClick, showDiscoun
         handle: product.handle || product.id,
         thumbnail: product.thumbnail || undefined,
         price: price,
-        original_price: variant?.calculated_price?.original_amount || price,
+        original_price: originalPrice,
         currency: "RM",
         variant_id: variant.id,
         variant_title: variant?.title,
@@ -40,24 +44,6 @@ export default function ProductCard({ product, onAddToCart, onClick, showDiscoun
       showToast("Added to wishlist", "success");
     }
   };
-  
-  // Calculate original price from metadata discount if available
-  let originalPrice = variant?.calculated_price?.original_amount || price;
-  const metadataDiscount = variant?.metadata?.discount ? Number(variant.metadata.discount) : 0;
-  const discountType = variant?.metadata?.discount_type as string || 'percentage';
-  
-  if (metadataDiscount > 0 && originalPrice === price) {
-    // If API didn't return original_amount but we have metadata discount, calculate it
-    if (discountType === 'percentage') {
-      originalPrice = Math.round(price / (1 - metadataDiscount / 100));
-    } else {
-      originalPrice = price + (metadataDiscount * 100); // Convert to cents
-    }
-  }
-  
-  const discountPercentage = originalPrice > price 
-    ? Math.round(((originalPrice - price) / originalPrice) * 100)
-    : 0;
   
   // Get rating from review_stats (real data) - fallback to metadata for backwards compatibility
   const reviewStats = (product as any).review_stats;

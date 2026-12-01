@@ -139,7 +139,7 @@ export const guestAddressSchema = z.object({
     .string()
     .min(1, "Postal code is required")
     .regex(/^[0-9]{5}$/, "Please enter a valid 5-digit postal code"),
-  country_code: z.string().default("my"),
+  country_code: z.string().min(1),
   phone: z
     .string()
     .min(1, "Phone number is required")

@@ -19,7 +19,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuthContext } from "@/lib/AuthContext";
 import { useCartQuery } from "@/lib/queries";
-import { completeCart, updateCart, clearStoredCartId, syncCartPrices } from "@/lib/api/cart";
+import { completeCart, updateCart, clearStoredCartId, syncCartPrices, applyCoupon, removeCoupon } from "@/lib/api/cart";
 import { initializeStripePayment, payWithSavedCard } from "@/lib/api/payment";
 import { getCardBrandName, type SavedPaymentMethod } from "@/lib/api/payment-methods";
 import type { Address } from "@/lib/api/types";
@@ -39,7 +39,7 @@ function StripePaymentForm({
   setIsProcessing,
   saveCard,
 }: {
-  onSuccess: (orderId: string) => void;
+  onSuccess: (orderId: string, displayId?: number) => void;
   onError: (error: string) => void;
   isProcessing: boolean;
   setIsProcessing: (processing: boolean) => void;
@@ -82,7 +82,7 @@ function StripePaymentForm({
         // Complete the cart to create the order
         const result = await completeCart();
         if (result.order) {
-          onSuccess(result.order.id);
+          onSuccess(result.order.id, result.order.display_id);
         }
       } else {
         console.error("Unexpected payment status:", paymentIntent?.status);
@@ -263,18 +263,24 @@ export default function PaymentPage() {
     }
   };
 
-  // When user selects "new card" or guest checkout, initialize payment
+  // When user selects "new card", initialize payment automatically — but only
+  // ONCE per cart. On failure we show the error + "Try Again" button instead of
+  // re-firing (previously the effect re-ran on every failure, creating an
+  // endless request loop and a new payment collection per iteration).
+  const autoInitCartRef = useRef<string | null>(null);
   useEffect(() => {
     if (
       selectedPaymentMethod === "new" &&
       !stripeClientSecret &&
       !initializingStripe &&
-      cart &&
-      customer
+      cart?.id &&
+      customer &&
+      autoInitCartRef.current !== cart.id
     ) {
+      autoInitCartRef.current = cart.id;
       initializeNewCardPayment();
     }
-  }, [selectedPaymentMethod, stripeClientSecret, initializingStripe, cart, customer]);
+  }, [selectedPaymentMethod, stripeClientSecret, initializingStripe, cart?.id, customer]);
 
   // For guest users, set payment method to "new" automatically
   useEffect(() => {
@@ -442,7 +448,7 @@ export default function PaymentPage() {
             // Show success page instead of redirecting
             setCompletedOrder({
               id: orderResult.order.id,
-              display_id: cart?.id ? parseInt(cart.id.slice(-4), 16) : 0,
+              display_id: orderResult.order.display_id || 0,
               email: customer?.email || '',
               items: cart?.items.map(item => ({
                 title: item.title || (item as any).product_title || 'Product',
@@ -476,8 +482,53 @@ export default function PaymentPage() {
   };
 
   // Handle promo code apply
+  const [promoStatus, setPromoStatus] = useState<{ type: "error" | "success"; message: string } | null>(null);
+  const [applyingPromo, setApplyingPromo] = useState(false);
+  const appliedCouponCode = (cart?.metadata?.applied_coupon_code as string | undefined) || null;
+
+  // After the cart total changes, a previously-initialized Stripe payment
+  // session has the old amount — drop it so it is re-created for the new total.
+  const resetStripeSessionForNewTotal = () => {
+    if (stripeClientSecret) {
+      setStripeClientSecret(null);
+      setPaymentCollectionId(null);
+      autoInitCartRef.current = null;
+    }
+  };
+
   const handleApplyPromo = async () => {
-    // TODO: Implement promo code application
+    const code = (promoCode || "").trim();
+    if (!code) {
+      setPromoStatus({ type: "error", message: "Please enter a promo code" });
+      return;
+    }
+    setApplyingPromo(true);
+    setPromoStatus(null);
+    try {
+      await applyCoupon(code);
+      await queryClient.invalidateQueries({ queryKey: ["cart"] });
+      resetStripeSessionForNewTotal();
+      setPromoStatus({ type: "success", message: `Promo code ${code.toUpperCase()} applied` });
+      setPromoCode("");
+    } catch (error: any) {
+      setPromoStatus({ type: "error", message: error?.message || "Invalid promo code" });
+    } finally {
+      setApplyingPromo(false);
+    }
+  };
+
+  const handleRemovePromo = async () => {
+    setApplyingPromo(true);
+    setPromoStatus(null);
+    try {
+      await removeCoupon();
+      await queryClient.invalidateQueries({ queryKey: ["cart"] });
+      resetStripeSessionForNewTotal();
+    } catch (error: any) {
+      setPromoStatus({ type: "error", message: error?.message || "Failed to remove promo code" });
+    } finally {
+      setApplyingPromo(false);
+    }
   };
 
   if (paymentLoading || !pricesSynced) {
@@ -824,7 +875,7 @@ export default function PaymentPage() {
                     }}
                   >
                     <StripePaymentForm
-                      onSuccess={async (orderId) => {
+                      onSuccess={async (orderId, displayId) => {
                         // IMPORTANT: Clear cart completely to prevent "Could not delete all payment sessions" error
                         // This clears localStorage, Zustand store, and React Query cache
                         clearCartAfterOrder();
@@ -838,7 +889,7 @@ export default function PaymentPage() {
                         // Show success page for both guest and logged-in users
                         setCompletedOrder({
                           id: orderId,
-                          display_id: cart?.id ? parseInt(cart.id.slice(-4), 16) : 0,
+                          display_id: displayId || 0,
                           email: customer?.email || guestEmail,
                           items: cart?.items.map(item => ({
                             title: item.title || (item as any).product_title || 'Product',
@@ -1169,14 +1220,33 @@ export default function PaymentPage() {
                   </div>
                   <button
                     onClick={handleApplyPromo}
-                    className="px-6 py-3 rounded-full font-semibold text-white"
+                    disabled={applyingPromo || !!appliedCouponCode}
+                    className="px-6 py-3 rounded-full font-semibold text-white disabled:opacity-50"
                     style={{
                       background: "linear-gradient(to bottom, #23429B, #C52129)",
                     }}
                   >
-                    Apply
+                    {applyingPromo ? "Applying..." : "Apply"}
                   </button>
                 </div>
+                {appliedCouponCode && (
+                  <div className="mt-3 flex items-center justify-between text-sm bg-green-50 text-green-700 rounded-lg px-3 py-2">
+                    <span>Applied: <strong>{appliedCouponCode}</strong></span>
+                    <button
+                      type="button"
+                      onClick={handleRemovePromo}
+                      disabled={applyingPromo}
+                      className="text-red-600 hover:underline disabled:opacity-50"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                )}
+                {promoStatus && (
+                  <p className={`mt-2 text-sm ${promoStatus.type === "error" ? "text-red-600" : "text-green-600"}`}>
+                    {promoStatus.message}
+                  </p>
+                )}
               </div>
             )}
           </div>

@@ -157,6 +157,27 @@ export async function getOrCreateCart(): Promise<Cart> {
   return createCart();
 }
 
+const CART_FIELDS = '?fields=*items,*items.variant,*items.variant.product,+metadata';
+
+/**
+ * Re-price the cart on the server (role price, wholesale tier, variant
+ * discount — see POST /store/carts/:id/sync-prices) and return the fresh cart.
+ * Medusa's standard line-item routes only know Medusa price lists, so we call
+ * this after every quantity change. Best-effort: if re-pricing fails we still
+ * return the cart.
+ */
+async function repriceAndFetch(cartId: string): Promise<Cart> {
+  try {
+    await apiClient.post(`/store/carts/${cartId}/sync-prices`, {});
+  } catch (error) {
+    console.error('Failed to sync cart prices:', error);
+  }
+  const response = await apiClient.get<{ cart: Cart }>(
+    `/store/carts/${cartId}${CART_FIELDS}`
+  );
+  return response.cart;
+}
+
 /**
  * Add item to cart
  */
@@ -174,7 +195,7 @@ export async function addToCart(
     }
   );
 
-  return response.cart;
+  return repriceAndFetch(response.cart?.id || cart.id);
 }
 
 /**
@@ -192,7 +213,7 @@ export async function updateCartItem(
     { quantity }
   );
 
-  return response.cart;
+  return repriceAndFetch(response.cart?.id || cartId);
 }
 
 /**
@@ -208,12 +229,8 @@ export async function removeFromCart(lineItemId: string): Promise<Cart> {
     `/store/carts/${cartId}/line-items/${lineItemId}`
   );
 
-  // Fetch updated cart after deletion
-  const cartResponse = await apiClient.get<{ cart: Cart }>(
-    `/store/carts/${cartId}?fields=*items,*items.variant,*items.variant.product,+metadata`
-  );
-
-  return cartResponse.cart;
+  // Re-price (tier thresholds may change) and fetch updated cart
+  return repriceAndFetch(cartId);
 }
 
 /**
@@ -244,59 +261,127 @@ export async function updateCart(data: {
 
 /**
  * Apply coupon code to cart
+ * POST /store/coupons/apply { code, cart_id }
  */
 export async function applyCoupon(code: string): Promise<Cart> {
   const cartId = getStoredCartId();
   if (!cartId) throw new Error('No cart found');
 
-  const response = await apiClient.post<{ cart: Cart }>(
-    `/store/carts/${cartId}/apply-coupon`,
-    { code }
-  );
+  await apiClient.post('/store/coupons/apply', {
+    code: code.trim().toUpperCase(),
+    cart_id: cartId,
+  });
 
+  const response = await apiClient.get<{ cart: Cart }>(`/store/carts/${cartId}${CART_FIELDS}`);
   return response.cart;
 }
 
 /**
  * Remove coupon from cart
+ * POST /store/coupons/remove { cart_id }
  */
 export async function removeCoupon(): Promise<Cart> {
   const cartId = getStoredCartId();
   if (!cartId) throw new Error('No cart found');
 
-  const response = await apiClient.delete<{ cart: Cart }>(
-    `/store/carts/${cartId}/remove-coupon`
-  );
+  await apiClient.post('/store/coupons/remove', { cart_id: cartId });
 
+  const response = await apiClient.get<{ cart: Cart }>(`/store/carts/${cartId}${CART_FIELDS}`);
   return response.cart;
 }
 
 /**
  * Apply points to cart
+ * POST /store/cart/:id/apply-points { points_to_redeem }
  */
 export async function applyPoints(points: number): Promise<Cart> {
   const cartId = getStoredCartId();
   if (!cartId) throw new Error('No cart found');
 
-  const response = await apiClient.post<{ cart: Cart }>(
-    `/store/carts/${cartId}/apply-points`,
-    { points }
-  );
+  await apiClient.post(`/store/cart/${cartId}/apply-points`, {
+    points_to_redeem: points,
+  });
 
+  const response = await apiClient.get<{ cart: Cart }>(`/store/carts/${cartId}${CART_FIELDS}`);
   return response.cart;
 }
 
 /**
  * Remove points from cart
+ * POST /store/cart/:id/remove-points
  */
 export async function removePoints(): Promise<Cart> {
   const cartId = getStoredCartId();
   if (!cartId) throw new Error('No cart found');
 
-  const response = await apiClient.delete<{ cart: Cart }>(
-    `/store/carts/${cartId}/remove-points`
-  );
+  await apiClient.post(`/store/cart/${cartId}/remove-points`, {});
 
+  const response = await apiClient.get<{ cart: Cart }>(`/store/carts/${cartId}${CART_FIELDS}`);
+  return response.cart;
+}
+
+// ---------------------------------------------------------------------------
+// PWP (Purchase With Purchase)
+// ---------------------------------------------------------------------------
+
+export interface PWPOffer {
+  rule_id: string;
+  name: string;
+  description?: string | null;
+  trigger_type: string;
+  trigger_cart_value: number | null;
+  trigger_product_id: string | null;
+  trigger_met: boolean;
+  reward_product_id: string;
+  reward_product: {
+    id: string;
+    title: string;
+    thumbnail?: string | null;
+    variants?: { id: string; title?: string | null }[];
+  } | null;
+  reward_type: string;
+  reward_value: number;
+  original_price: number;
+  discounted_price: number;
+  already_applied: boolean;
+  is_out_of_stock?: boolean;
+  total_inventory?: number;
+}
+
+export interface PWPCheckResponse {
+  success: boolean;
+  cart_value: number;
+  currency_code: string;
+  eligible_offers: PWPOffer[];
+  all_offers: PWPOffer[];
+}
+
+/** POST /store/pwp/check { cart_id } — list PWP offers for the current cart */
+export async function checkPWP(): Promise<PWPCheckResponse | null> {
+  const cartId = getStoredCartId();
+  if (!cartId) return null;
+  return apiClient.post<PWPCheckResponse>('/store/pwp/check', { cart_id: cartId });
+}
+
+/** POST /store/pwp/apply — add the discounted reward item to the cart */
+export async function applyPWP(pwpRuleId: string, variantId: string): Promise<Cart> {
+  const cartId = getStoredCartId();
+  if (!cartId) throw new Error('No cart found');
+  await apiClient.post('/store/pwp/apply', {
+    cart_id: cartId,
+    pwp_rule_id: pwpRuleId,
+    variant_id: variantId,
+  });
+  const response = await apiClient.get<{ cart: Cart }>(`/store/carts/${cartId}${CART_FIELDS}`);
+  return response.cart;
+}
+
+/** POST /store/pwp/remove — remove a PWP reward line item */
+export async function removePWP(lineItemId: string): Promise<Cart> {
+  const cartId = getStoredCartId();
+  if (!cartId) throw new Error('No cart found');
+  await apiClient.post('/store/pwp/remove', { cart_id: cartId, line_item_id: lineItemId });
+  const response = await apiClient.get<{ cart: Cart }>(`/store/carts/${cartId}${CART_FIELDS}`);
   return response.cart;
 }
 

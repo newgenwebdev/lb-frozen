@@ -29,12 +29,14 @@ import { AddToCartSuccessDialog } from "@/components/shared/AddToCartSuccessDial
 import { useUIStore } from "@/lib/stores";
 import { useToast } from "@/components/ui/toast";
 import type { Product } from "@/lib/api/types";
+import { getDisplayPrice } from "@/lib/pricing";
 
 // Sort options
 const SORT_OPTIONS = [
   { value: "recommended", label: "Recommended" },
-  { value: "created_at", label: "Newest" },
-  { value: "-created_at", label: "Oldest" },
+  // "-field" = descending (see /store/products/search order param)
+  { value: "-created_at", label: "Newest" },
+  { value: "created_at", label: "Oldest" },
   { value: "title", label: "Name A-Z" },
   { value: "-title", label: "Name Z-A" },
 ] as const;
@@ -913,7 +915,8 @@ export function SearchResultsContent() {
               products.map((product: Product) => {
                 const isFavorite = isInWishlist(product.id);
                 const variant = product.variants?.[0];
-                const price = variant?.calculated_price?.calculated_amount || 0;
+                const displayPrice = getDisplayPrice(variant as any, product.metadata);
+                const price = displayPrice.price;
 
                 const handleWishlistToggle = (e: React.MouseEvent) => {
                   e.preventDefault();
@@ -929,8 +932,7 @@ export function SearchResultsContent() {
                       handle: product.handle || product.id,
                       thumbnail: product.thumbnail || undefined,
                       price: price,
-                      original_price:
-                        variant?.calculated_price?.original_amount || price,
+                      original_price: displayPrice.originalPrice,
                       currency: "RM",
                       variant_id: variant.id,
                       variant_title: variant?.title,
@@ -978,9 +980,7 @@ export function SearchResultsContent() {
 
                       <Link href={`/product/${product.id}`}>
                         {(() => {
-                          const discount =
-                            product.variants?.[0]?.metadata?.discount;
-                          const discountNum = discount ? Number(discount) : 0;
+                          const discountNum = displayPrice.discountPercent;
                           if (discountNum > 0) {
                             return (
                               <div className="absolute top-2 left-2 lg:top-3 lg:left-3 bg-[#C52129] text-white text-[10px] lg:text-xs font-semibold px-2 lg:px-3 py-0.5 lg:py-1 rounded-full z-10">
@@ -1066,35 +1066,7 @@ export function SearchResultsContent() {
                         <div className="flex flex-col lg:flex-row lg:items-center lg:gap-2">
                           {product.variants && product.variants.length > 0 ? (
                             (() => {
-                              const variant = product.variants[0];
-                              const price =
-                                variant.calculated_price?.calculated_amount ||
-                                0;
-                              let originalPrice =
-                                variant.calculated_price?.original_amount ||
-                                price;
-                              const metadataDiscount = variant.metadata
-                                ?.discount
-                                ? Number(variant.metadata.discount)
-                                : 0;
-                              const discountType =
-                                (variant.metadata?.discount_type as string) ||
-                                "percentage";
-
-                              if (
-                                metadataDiscount > 0 &&
-                                originalPrice === price
-                              ) {
-                                if (discountType === "percentage") {
-                                  originalPrice = Math.round(
-                                    price / (1 - metadataDiscount / 100)
-                                  );
-                                } else {
-                                  originalPrice =
-                                    price + metadataDiscount * 100;
-                                }
-                              }
-
+                              const originalPrice = displayPrice.originalPrice;
                               return (
                                 <>
                                   <span className="text-sm lg:text-xl font-bold text-black">
@@ -1124,9 +1096,6 @@ export function SearchResultsContent() {
                               e.preventDefault();
                               e.stopPropagation();
                               const variant = product.variants![0];
-                              const price =
-                                variant.calculated_price?.calculated_amount ||
-                                0;
                               addToCart(variant.id, 1)
                                 .then(() => {
                                   showCartSuccess({

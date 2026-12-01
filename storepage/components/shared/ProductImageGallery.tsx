@@ -41,7 +41,7 @@ export function ProductImageGallery({
       ? images.map((img) => img.url)
       : thumbnail
       ? [thumbnail]
-      : ["/placeholder-product.png"];
+      : ["/placeholder-product.svg"];
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [isZoomed, setIsZoomed] = useState(false);

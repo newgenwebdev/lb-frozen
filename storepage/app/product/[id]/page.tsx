@@ -15,6 +15,7 @@ import { useToast } from "@/components/ui/toast";
 import { useUIStore } from "@/lib/stores";
 import { useProductQuery, useAddToCartMutation } from "@/lib/queries";
 import type { ProductVariant } from "@/lib/api/types";
+import { getDisplayPrice } from "@/lib/pricing";
 
 // Type for variant option display
 type VariantOption = {
@@ -28,35 +29,6 @@ type VariantOption = {
 // Helper function to format price from cents to RM
 function formatPrice(amountInCents: number): string {
   return (amountInCents / 100).toFixed(2);
-}
-
-// Helper to get variant base price (role-aware: VIP/Supplier/Default).
-function getVariantPrice(variant: ProductVariant): number {
-  // First check calculated_price (from region)
-  if (variant.calculated_price?.calculated_amount) {
-    return variant.calculated_price.calculated_amount;
-  }
-  // Fallback to prices array - get first price
-  const price = variant.prices?.[0];
-  return price?.amount || 0;
-}
-
-// The default (retail) amount in cents, used to derive a flat discount that
-// applies equally across roles. Falls back to the role-aware price when the
-// backend doesn't expose it (e.g. older endpoints).
-function getDefaultAmount(variant: ProductVariant): number {
-  const v = variant as ProductVariant & { default_amount?: number | null };
-  return v.default_amount ?? getVariantPrice(variant);
-}
-
-// Compute the absolute discount (in cents) from the default price.
-// e.g. default RM 100 + 10% → RM 10 off for every role.
-function getDiscountAmount(
-  variant: ProductVariant,
-  discountPercent: number
-): number {
-  if (discountPercent <= 0) return 0;
-  return Math.round((getDefaultAmount(variant) * discountPercent) / 100);
 }
 
 // Helper to get total stock across all variants
@@ -213,7 +185,7 @@ export default function ProductDetailPage() {
     }
 
     return product.variants.map((variant: ProductVariant): VariantOption => {
-      const price = getVariantPrice(variant);
+      const price = getDisplayPrice(variant, product.metadata).price;
       return {
         id: variant.id,
         title: variant.title,
@@ -238,12 +210,10 @@ export default function ProductDetailPage() {
   // Flat discount derived from default/retail price, applied uniformly across
   // roles. e.g. default RM 100, VIP RM 90, supplier RM 80, discount 10% →
   // discount amount = RM 10 → retail pays 90, VIP pays 80, supplier pays 70.
-  const basePrice = selectedVariant ? getVariantPrice(selectedVariant) : 0;
-  const discountAmount = selectedVariant
-    ? getDiscountAmount(selectedVariant, metadata.discount)
-    : 0;
-  const currentPrice = Math.max(0, basePrice - discountAmount);
-  const originalPrice = basePrice;
+  const displayPrice = getDisplayPrice(selectedVariant, product?.metadata);
+  const discountAmount = displayPrice.discountAmount;
+  const currentPrice = displayPrice.price;
+  const originalPrice = displayPrice.originalPrice;
   const totalStock = product ? getTotalStock(product.variants) : 0;
   const variantStock = selectedVariant?.inventory_quantity || 0;
 
@@ -264,13 +234,17 @@ export default function ProductDetailPage() {
     if (!selectedVariant || !product) return;
 
     try {
-      await addToCartMutation.mutateAsync({
+      const updatedCart = await addToCartMutation.mutateAsync({
         variantId: selectedVariant.id,
         quantity,
       });
 
-      // Get variant price and product image for dialog
-      const variantPrice = getVariantPrice(selectedVariant);
+      // Price actually charged by the cart (role / tier / discount applied
+      // server-side); fall back to the displayed price.
+      const cartLine = updatedCart?.items?.find(
+        (i: any) => i.variant_id === selectedVariant.id
+      );
+      const variantPrice = Number(cartLine?.unit_price) || currentPrice;
       const productImage = product.thumbnail || product.images?.[0]?.url;
 
       // Show success dialog using Zustand
@@ -338,7 +312,7 @@ export default function ProductDetailPage() {
         handle: product.handle || productId,
         thumbnail: product.thumbnail,
         price: currentPrice,
-        original_price: metadata.discount > 0 ? originalPrice : undefined,
+        original_price: discountAmount > 0 ? originalPrice : undefined,
         currency: "myr",
       });
       showToast("Added to wishlist", "success");
@@ -359,7 +333,7 @@ export default function ProductDetailPage() {
             images={product.images || []}
             thumbnail={product.thumbnail}
             productTitle={product.title}
-            discount={metadata.discount}
+            discount={displayPrice.discountPercent}
             isInWishlist={isInWishlist(productId)}
             onWishlistClick={handleWishlistClick}
             onShareClick={handleShareClick}
@@ -450,7 +424,7 @@ export default function ProductDetailPage() {
             <span className="text-2xl lg:text-3xl font-bold text-gray-900">
               RM{formatPrice(currentPrice)}
             </span>
-            {metadata.discount > 0 && (
+            {discountAmount > 0 && (
               <span className="text-base lg:text-lg text-[#C52129] line-through">
                 RM{formatPrice(originalPrice)}
               </span>

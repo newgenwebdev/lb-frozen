@@ -58,7 +58,6 @@ export default function ProtectedNavbar() {
     : "U";
   const profileImage = (customer?.metadata as any)?.profile_image || null;
 
-  const isSearchPage = pathname === "/search";
 
   const { data: categoriesData, isLoading: categoriesLoading } =
     useCategoriesQuery();
@@ -72,17 +71,16 @@ export default function ProtectedNavbar() {
     { name: t("trends.snapper"), image: "/shellfish-scallops.png" },
   ];
 
-  const handleSearchFocus = () => {
-    if (!isSearchPage) {
-      router.push("/search");
-    }
+  // Keep the typed text in the navbar input; only navigate when the user
+  // submits (Enter / search icon). Navigating on focus/keystroke used to
+  // unmount the input and drop what was typed.
+  const submitSearch = () => {
+    const q = searchQuery.trim();
+    router.push(q ? `/search/results?q=${encodeURIComponent(q)}` : "/search");
   };
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(e.target.value);
-    if (!isSearchPage && e.target.value.length > 0) {
-      router.push(`/search?q=${encodeURIComponent(e.target.value)}`);
-    }
   };
 
   const isLandingPage = pathname === "/";
@@ -175,11 +173,21 @@ export default function ProtectedNavbar() {
                 type="text"
                 value={searchQuery}
                 onChange={handleSearchChange}
-                onFocus={handleSearchFocus}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    submitSearch();
+                  }
+                }}
                 placeholder={t("searchPlaceholder")}
                 className="w-full pl-4 pr-10 py-2 bg-white border border-gray-200 rounded-full text-sm text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
               />
-              <button className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+              <button
+                type="button"
+                onClick={submitSearch}
+                aria-label="Search"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+              >
                 <svg
                   className="w-4 h-4"
                   fill="none"

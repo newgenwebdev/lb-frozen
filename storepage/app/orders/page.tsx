@@ -61,14 +61,9 @@ const getStatusBadge = (fulfillmentStatus: string, orderStatus: string) => {
   }
 };
 
-// Generate order ID format
-const formatOrderId = (displayId: number, createdAt: string) => {
-  const date = new Date(createdAt);
-  const day = date.getDate().toString().padStart(2, "0");
-  const month = (date.getMonth() + 1).toString().padStart(2, "0");
-  const year = date.getFullYear();
-  return `#ORD-${day}${month}${year}HS`;
-};
+// Order ID shown to the customer (matches admin "#<display_id>")
+const formatOrderId = (displayId: number | undefined, id: string) =>
+  displayId ? `#ORD-${displayId}` : `#${id.slice(-8).toUpperCase()}`;
 
 // Calculate estimated arrival (7 days from order date)
 const getEstimatedArrival = (createdAt: string) => {
@@ -191,7 +186,7 @@ export default function OrdersPage() {
                             </div>
                             <div>
                               <p className="font-semibold text-gray-900">
-                                ID : {formatOrderId(order.display_id, order.created_at)}
+                                ID : {formatOrderId(order.display_id, order.id)}
                               </p>
                               <div className="flex items-center gap-1 text-sm text-gray-500 mt-0.5">
                                 <Calendar className="w-3.5 h-3.5" />
@@ -281,21 +276,15 @@ export default function OrdersPage() {
                                 </Button>
                               </Link>
                             )}
-                            {order.status !== "canceled" && order.fulfillment_status === "not_fulfilled" && (
-                              <Button 
-                                variant="outline" 
-                                className="border-red-200 text-red-600 hover:bg-red-50 px-6"
-                              >
-                                Cancel order
-                              </Button>
-                            )}
                             {order.fulfillment_status !== "not_fulfilled" && order.status !== "canceled" && order.fulfillment_status !== "delivered" && order.fulfillment_status !== "completed" && (
-                              <Button 
-                                variant="outline" 
-                                className="border-gray-200 text-gray-700 hover:bg-gray-50 px-6"
-                              >
-                                Contact admin
-                              </Button>
+                              <Link href="/help-support">
+                                <Button 
+                                  variant="outline" 
+                                  className="border-gray-200 text-gray-700 hover:bg-gray-50 px-6"
+                                >
+                                  Contact admin
+                                </Button>
+                              </Link>
                             )}
                           </div>
                         </div>

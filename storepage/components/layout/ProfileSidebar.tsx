@@ -1,6 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { useAuthContext } from "@/lib/AuthContext";
+import { useOrdersQuery } from "@/lib/queries";
 
 interface ProfileSidebarProps {
   activeMenu: string;
@@ -9,6 +13,28 @@ interface ProfileSidebarProps {
 export default function ProfileSidebar({
   activeMenu,
 }: ProfileSidebarProps) {
+  const router = useRouter();
+  const { logout } = useAuthContext();
+  const { data: orders } = useOrdersQuery();
+  const [loggingOut, setLoggingOut] = useState(false);
+  // Badge = orders still in progress (not cancelled / delivered)
+  const activeOrderCount = (orders || []).filter(
+    (o: any) =>
+      o.status !== "canceled" &&
+      !["delivered", "completed"].includes(String(o.fulfillment_status || "").toLowerCase())
+  ).length;
+
+  const handleLogout = async () => {
+    if (loggingOut) return;
+    setLoggingOut(true);
+    try {
+      await logout();
+    } finally {
+      setLoggingOut(false);
+      router.push("/");
+    }
+  };
+
   return (
     <div className="w-full lg:w-56 shrink-0">
       <h1 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">Profile & settings</h1>
@@ -62,9 +88,11 @@ export default function ProfileSidebar({
             </svg>
             <span className="lg:inline">My orders</span>
           </div>
-          <span className="bg-[#23429B] text-white text-[10px] sm:text-xs font-bold px-1.5 sm:px-2 py-0.5 rounded-full">
-            4
-          </span>
+          {activeOrderCount > 0 && (
+            <span className="bg-[#23429B] text-white text-[10px] sm:text-xs font-bold px-1.5 sm:px-2 py-0.5 rounded-full">
+              {activeOrderCount}
+            </span>
+          )}
         </Link>
 
         <Link
@@ -145,7 +173,11 @@ export default function ProfileSidebar({
           <span className="lg:inline">Help and Support</span>
         </Link>
 
-        <button className="flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-medium text-red-600 hover:bg-red-50 transition-colors mt-2 lg:mt-4 whitespace-nowrap">
+        <button
+          type="button"
+          onClick={handleLogout}
+          disabled={loggingOut}
+          className="flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-medium text-red-600 hover:bg-red-50 transition-colors mt-2 lg:mt-4 whitespace-nowrap">
           <svg
             className="w-4 h-4 sm:w-5 sm:h-5 shrink-0"
             fill="none"

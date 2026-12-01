@@ -7,6 +7,7 @@
 
 import {
   useQuery,
+  useQueries,
   useMutation,
   useQueryClient,
   type UseQueryOptions,
@@ -428,12 +429,16 @@ export function useRemoveCouponMutation() {
  * Fetch orders
  */
 export function useOrdersQuery() {
+  // Only signed-in customers have orders — avoids a guaranteed 401 on every
+  // page for guests.
+  const customerId = useAuthStore((state) => state.customer?.id);
   return useQuery({
-    queryKey: queryKeys.orders,
+    queryKey: [...queryKeys.orders, customerId ?? 'guest'],
     queryFn: async () => {
       const response = await api.getOrders();
       return (response as { orders?: unknown[]; data?: unknown[] }).orders || response.data || [];
     },
+    enabled: !!customerId,
     staleTime: 60 * 1000, // 1 minute
   });
 }
@@ -632,6 +637,21 @@ export function useProductReviewStatusQuery(productId: string | null) {
     },
     enabled: !!productId,
     staleTime: 2 * 60 * 1000, // 2 minutes
+  });
+}
+
+/**
+ * Review status for many products at once (safe to call with a list that
+ * changes length — uses useQueries instead of calling a hook per item).
+ */
+export function useProductReviewStatusesQuery(productIds: string[]) {
+  return useQueries({
+    queries: productIds.map((productId) => ({
+      queryKey: ['review-status', productId],
+      queryFn: async () => api.getMyProductReview(productId),
+      enabled: !!productId,
+      staleTime: 2 * 60 * 1000,
+    })),
   });
 }
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { getDisplayPrice } from "@/lib/pricing";
 import Image from "next/image";
 import Link from "next/link";
 import { useProductsQuery } from "@/lib/queries";
@@ -94,7 +95,7 @@ export function SimilarItems({
     e.stopPropagation();
     e.preventDefault();
     const variant = product.variants?.[0];
-    const price = variant?.calculated_price;
+    const dp = getDisplayPrice(variant as any, product.metadata);
     
     if (isInWishlist(product.id)) {
       removeFromWishlist(product.id);
@@ -105,8 +106,8 @@ export function SimilarItems({
         title: product.title,
         handle: product.handle || product.id,
         thumbnail: product.thumbnail || undefined,
-        price: price?.calculated_amount || 0,
-        original_price: price?.original_amount,
+        price: dp.price,
+        original_price: dp.originalPrice,
         currency: "RM",
         variant_id: variant.id,
         variant_title: variant?.title,
@@ -202,29 +203,11 @@ export function SimilarItems({
         >
           {similarProducts.map((product) => {
             const variant = product.variants?.[0];
-            const price = variant?.calculated_price?.calculated_amount || 0;
-            let originalPrice =
-              variant?.calculated_price?.original_amount || price;
-            const metadataDiscount = variant?.metadata?.discount
-              ? Number(variant.metadata.discount)
-              : 0;
-            const discountType =
-              (variant?.metadata?.discount_type as string) || "percentage";
-
-            if (metadataDiscount > 0 && originalPrice === price) {
-              if (discountType === "percentage") {
-                originalPrice = Math.round(
-                  price / (1 - metadataDiscount / 100)
-                );
-              } else {
-                originalPrice = price + metadataDiscount * 100;
-              }
-            }
-
-            const discountPercent =
-              originalPrice > price
-                ? Math.round(((originalPrice - price) / originalPrice) * 100)
-                : 0;
+            const {
+              price,
+              originalPrice,
+              discountPercent,
+            } = getDisplayPrice(variant as any, product.metadata);
 
             // Get review stats
             const reviewStats = (product as any).review_stats;
@@ -285,7 +268,7 @@ export function SimilarItems({
                       </button>
 
                       <Image
-                        src={product.thumbnail || "/placeholder-product.png"}
+                        src={product.thumbnail || "/placeholder-product.svg"}
                         alt={product.title}
                         width={400}
                         height={400}

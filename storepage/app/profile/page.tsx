@@ -21,6 +21,18 @@ import * as api from "@/lib/api";
 import { useProfileForm } from "@/lib/forms";
 import { Controller } from "react-hook-form";
 
+/**
+ * Normalize a Malaysian phone number to its national significant number
+ * (no country code, no trunk "0"), e.g. "0123456781", "+60 12-345 6781",
+ * "60123456781" -> "123456781".
+ */
+function normalizeMyPhone(phone?: string | null): string {
+  if (!phone) return "";
+  let digits = phone.replace(/\D/g, "");
+  if (digits.startsWith("60")) digits = digits.slice(2);
+  return digits.replace(/^0+/, "");
+}
+
 export default function ProfilePage() {
   const router = useRouter();
   const { customer, loading, role, roleInfo, refreshCustomer } =
@@ -56,7 +68,7 @@ export default function ProfilePage() {
       const fullName = [customer.first_name, customer.last_name]
         .filter(Boolean)
         .join(" ");
-      const phone = customer.phone?.replace(/^\+60\s*/, "") || "";
+      const phone = normalizeMyPhone(customer.phone);
       const dateOfBirth = customer.metadata?.date_of_birth as
         | string
         | undefined;
@@ -107,9 +119,10 @@ export default function ProfilePage() {
   };
 
   // Calculate order statistics
+  const activeOrders = orders.filter((order: any) => order.status !== "canceled");
   const orderStats = {
     totalProducts:
-      orders?.reduce((sum: number, order: any) => {
+      activeOrders.reduce((sum: number, order: any) => {
         return (
           sum +
           (order.items?.reduce(
@@ -119,8 +132,8 @@ export default function ProfilePage() {
         );
       }, 0) || 0,
     totalPayment:
-      orders?.reduce((sum: number, order: any) => {
-        // Only count captured/paid orders
+      activeOrders.reduce((sum: number, order: any) => {
+        // Only count captured/paid, non-cancelled orders
         if (
           order.payment_status === "captured" ||
           order.payment_status === "paid"
@@ -177,7 +190,7 @@ export default function ProfilePage() {
         first_name: firstName,
         last_name: lastName,
         phone: data.phone
-          ? `+60${data.phone.replace(/^\+60\s*/, "")}`
+          ? `+60${normalizeMyPhone(data.phone)}`
           : undefined,
         metadata: {
           ...(customer.metadata || {}),
@@ -203,7 +216,7 @@ export default function ProfilePage() {
       const fullName = [customer.first_name, customer.last_name]
         .filter(Boolean)
         .join(" ");
-      const phone = customer.phone?.replace(/^\+60\s*/, "") || "";
+      const phone = normalizeMyPhone(customer.phone);
       const dateOfBirth = customer.metadata?.date_of_birth as
         | string
         | undefined;
@@ -748,6 +761,7 @@ export default function ProfilePage() {
 
                   <Button
                     variant="outline"
+                    onClick={() => router.push("/reset-password")}
                     className="w-full h-11 sm:h-12 text-sm sm:text-base bg-gray-100 border-0 text-gray-900 hover:bg-gray-200 font-medium"
                   >
                     Reset password

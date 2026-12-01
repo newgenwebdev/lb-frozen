@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import ProfileSidebar from "@/components/layout/ProfileSidebar";
 import Breadcrumb from "@/components/shared/Breadcrumb";
 import { useOrderQuery } from "@/lib/queries";
+import { downloadInvoice } from "@/lib/api/orders";
 import { CheckCircle, Package, Truck, MapPin, Clock, AlertCircle } from "lucide-react";
 
 // Order status configuration
@@ -56,6 +57,28 @@ export default function OrderDetailPage() {
   const error = queryError as Error | null;
   const refresh = () => refetch();
   const [showSuccessMessage, setShowSuccessMessage] = useState(isSuccess);
+  const [downloadingInvoice, setDownloadingInvoice] = useState(false);
+  const [invoiceError, setInvoiceError] = useState<string | null>(null);
+
+  const handleDownloadInvoice = async () => {
+    setDownloadingInvoice(true);
+    setInvoiceError(null);
+    try {
+      const blob = await downloadInvoice(orderId);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `invoice-${order?.display_id ?? orderId}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch {
+      setInvoiceError("Failed to download invoice. Please try again.");
+    } finally {
+      setDownloadingInvoice(false);
+    }
+  };
 
   // Hide success message after 5 seconds
   useEffect(() => {
@@ -413,23 +436,33 @@ export default function OrderDetailPage() {
                 <h2 className="text-lg font-bold text-gray-900 mb-4">Actions</h2>
                 
                 <div className="space-y-3">
-                  <Button className="w-full" variant="outline">
-                    <Package className="w-4 h-4 mr-2" />
-                    Track Package
-                  </Button>
-                  
-                  <Button className="w-full" variant="outline">
-                    Download Invoice
-                  </Button>
-
-                  {order.status === "pending" && (
-                    <Button 
-                      className="w-full text-red-600 border-red-200 hover:bg-red-50" 
-                      variant="outline"
-                    >
-                      Cancel Order
+                  {(order as any).tracking_number ? (
+                    <div className="w-full rounded-md border border-gray-200 p-3 text-sm">
+                      <div className="flex items-center gap-2 font-medium text-gray-900">
+                        <Package className="w-4 h-4" />
+                        Tracking number
+                      </div>
+                      <p className="mt-1 font-mono text-gray-700 break-all">
+                        {(order as any).courier ? `${String((order as any).courier).toUpperCase()} · ` : ""}
+                        {(order as any).tracking_number}
+                      </p>
+                    </div>
+                  ) : (
+                    <Button className="w-full" variant="outline" disabled>
+                      <Package className="w-4 h-4 mr-2" />
+                      Tracking not available yet
                     </Button>
                   )}
+
+                  <Button
+                    className="w-full"
+                    variant="outline"
+                    disabled={downloadingInvoice}
+                    onClick={handleDownloadInvoice}
+                  >
+                    {downloadingInvoice ? "Downloading..." : "Download Invoice"}
+                  </Button>
+                  {invoiceError && <p className="text-sm text-red-600">{invoiceError}</p>}
 
                   <Button 
                     className="w-full"

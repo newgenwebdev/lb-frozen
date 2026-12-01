@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -11,7 +11,7 @@ import { ArrowLeft, Star, Package, Check } from "lucide-react";
 import Link from "next/link";
 import type { LineItem } from "@/lib/api/types";
 import MediaUploader, { type MediaUploaderRef } from "@/components/shared/MediaUploader";
-import { useOrderQuery, useProductReviewStatusQuery } from "@/lib/queries";
+import { useOrderQuery, useProductReviewStatusesQuery } from "@/lib/queries";
 
 // Star rating component
 function StarRating({
@@ -91,7 +91,6 @@ export default function OrderReviewPage() {
   >({});
   const [submitting, setSubmitting] = useState<string | null>(null);
   const [submitSuccess, setSubmitSuccess] = useState<Set<string>>(new Set());
-  const [checkingReviews, setCheckingReviews] = useState(false);
   
   // Refs for MediaUploader components (upload on submit)
   const mediaUploaderRefs = useRef<Record<string, MediaUploaderRef | null>>({});
@@ -120,29 +119,31 @@ export default function OrderReviewPage() {
     initializeForms();
   }, [order]);
   
-  // Check review status for products (using queries in render)
-  // Note: This could be optimized with a bulk API endpoint in the future
-  const productIds = order?.items?.map(item => getProductId(item)).filter(Boolean) as string[] || [];
-  
-  // Use React Query to check each product's review status
-  // This will be cached and won't refetch unnecessarily
-  const reviewStatuses = productIds.map(productId => 
-    // eslint-disable-next-line react-hooks/rules-of-hooks
-    useProductReviewStatusQuery(productId)
+  // Check review status for products (single hook call, safe when the
+  // number of products changes after the order loads)
+  const productIds = useMemo(
+    () =>
+      (order?.items?.map((item) => getProductId(item)).filter(Boolean) as string[]) || [],
+    [order]
   );
-  
+  const reviewStatuses = useProductReviewStatusesQuery(productIds);
+  const statusKey = reviewStatuses
+    .map((q) => `${q.isLoading ? 1 : 0}${q.data?.has_reviewed ? 1 : 0}`)
+    .join(",");
+
   // Update reviewed products when queries complete
   useEffect(() => {
-    if (reviewStatuses.every(q => !q.isLoading)) {
-      const reviewed = new Set<string>();
-      reviewStatuses.forEach((query, index) => {
-        if (query.data?.has_reviewed) {
-          reviewed.add(productIds[index]);
-        }
+    if (reviewStatuses.every((q) => !q.isLoading)) {
+      setReviewedProducts((prev) => {
+        const reviewed = new Set<string>(prev);
+        reviewStatuses.forEach((query, index) => {
+          if (query.data?.has_reviewed) reviewed.add(productIds[index]);
+        });
+        return reviewed;
       });
-      setReviewedProducts(reviewed);
     }
-  }, [reviewStatuses.map(q => q.isLoading).join(','), reviewStatuses.map(q => q.data?.has_reviewed).join(',')]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [statusKey, productIds]);
 
   // Update form data
   const updateForm = (

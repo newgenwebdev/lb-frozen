@@ -40,7 +40,8 @@ export async function downloadInvoice(orderId: string): Promise<Blob> {
     {
       credentials: 'include',
       headers: {
-        Authorization: `Bearer ${localStorage.getItem('lb-frozen-auth-token') || ''}`,
+        Authorization: `Bearer ${localStorage.getItem(process.env.NEXT_PUBLIC_AUTH_TOKEN_KEY || 'lb-frozen-auth-token') || ''}`,
+        'x-publishable-api-key': process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_API_KEY || '',
       },
     }
   );

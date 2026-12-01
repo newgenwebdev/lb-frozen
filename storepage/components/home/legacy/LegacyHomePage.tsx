@@ -791,7 +791,7 @@ export default function LandingPage() {
                       </button>
                       <div className="aspect-square">
                         <Image
-                          src={product.thumbnail || "/placeholder-product.png"}
+                          src={product.thumbnail || "/placeholder-product.svg"}
                           alt={product.title}
                           width={200}
                           height={200}
@@ -1221,7 +1221,7 @@ export default function LandingPage() {
                           </button>
                           <div className="aspect-square">
                             <Image
-                              src={product.thumbnail || '/placeholder-product.png'}
+                              src={product.thumbnail || '/placeholder-product.svg'}
                               alt={product.title}
                               width={150}
                               height={150}
