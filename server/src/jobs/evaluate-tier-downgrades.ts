@@ -1,4 +1,5 @@
-import type { MedusaContainer } from "@medusajs/framework/types"
+import { Modules } from "@medusajs/framework/utils"
+import type { IEventBusModuleService, MedusaContainer } from "@medusajs/framework/types"
 import { MEMBERSHIP_MODULE } from "../modules/membership"
 import { TIER_CONFIG_MODULE } from "../modules/tier-config"
 
@@ -78,14 +79,14 @@ export default async function evaluateTierDowngrades(
 
           // Emit tier change event for notifications
           try {
-            const eventBus: any = container.resolve("eventBus")
-            await eventBus.emit("membership.tier_changed", {
+            const eventBus = container.resolve(Modules.EVENT_BUS) as IEventBusModuleService
+            await eventBus.emit([{ name: "membership.tier_changed", data: {
               customer_id: membership.customer_id,
               old_tier: membership.tier_slug,
               new_tier: appropriateTier.slug,
               tier_name: appropriateTier.name,
               reason: "daily_evaluation",
-            })
+            } }])
           } catch (eventError) {
             logger.warn(`[TIER-EVAL] Failed to emit tier_changed event: ${eventError}`)
           }

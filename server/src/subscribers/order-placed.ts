@@ -1,5 +1,5 @@
 import { Modules } from '@medusajs/framework/utils'
-import { INotificationModuleService, IOrderModuleService, IPaymentModuleService, Logger } from '@medusajs/framework/types'
+import { IEventBusModuleService, INotificationModuleService, IOrderModuleService, IPaymentModuleService, Logger } from '@medusajs/framework/types'
 import { SubscriberArgs, SubscriberConfig } from '@medusajs/medusa'
 import { capturePaymentWorkflow } from '@medusajs/medusa/core-flows'
 import { EmailTemplates } from '../modules/email-notifications/templates'
@@ -242,13 +242,13 @@ export default async function orderPlacedHandler({
           )
 
           // Emit points.earned event for email notification
-          const eventBus: any = container.resolve("eventBus")
-          await eventBus.emit("points.earned", {
+          const eventBus = container.resolve(Modules.EVENT_BUS) as IEventBusModuleService
+          await eventBus.emit([{ name: "points.earned", data: {
             customer_id: order.customer_id,
             order_id: order.id,
             points_earned: result.points_earned,
             new_balance: result.new_balance,
-          })
+          } }])
         }
       }
     } catch (error) {
@@ -301,14 +301,14 @@ export default async function orderPlacedHandler({
             )
 
             // Emit tier change event for notifications
-            const eventBus: any = container.resolve("eventBus")
-            await eventBus.emit("membership.tier_changed", {
+            const eventBus = container.resolve(Modules.EVENT_BUS) as IEventBusModuleService
+            await eventBus.emit([{ name: "membership.tier_changed", data: {
               customer_id: order.customer_id,
               order_id: order.id,
               old_tier: oldTierSlug,
               new_tier: appropriateTier.slug,
               tier_name: appropriateTier.name,
-            })
+            } }])
           }
         }
       }
