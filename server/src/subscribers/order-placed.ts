@@ -41,7 +41,16 @@ export default async function orderPlacedHandler({
       filters: { id: order.id }
     })
     
-    logger.info(`[ORDER-PLACED] Order payment collections: ${JSON.stringify(orderWithPayments?.payment_collections)}`)
+    // Log a summary only: raw payment data contains provider secrets (e.g. Stripe client_secret)
+    logger.info(`[ORDER-PLACED] Order payment collections: ${JSON.stringify(
+      (orderWithPayments?.payment_collections || []).map((pc: any) => ({
+        id: pc.id,
+        status: pc.status,
+        amount: pc.amount,
+        captured_amount: pc.captured_amount,
+        payments: (pc.payments || []).map((p: any) => ({ id: p.id, provider_id: p.provider_id, amount: p.amount })),
+      }))
+    )}`)
     
     const paymentCollections = orderWithPayments?.payment_collections || []
     
