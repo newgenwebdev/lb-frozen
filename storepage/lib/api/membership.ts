@@ -18,26 +18,12 @@ export async function getMembership(): Promise<{ membership: Membership | null }
 }
 
 /**
- * Get available membership tiers
- */
-export async function getMembershipTiers(): Promise<{ tiers: MembershipTier[] }> {
-  return apiClient.get('/store/membership/tiers');
-}
-
-/**
  * Purchase or upgrade membership
  */
 export async function purchaseMembership(
   tierId: string
 ): Promise<{ membership: Membership }> {
   return apiClient.post('/store/membership/purchase', { tier_id: tierId });
-}
-
-/**
- * Cancel membership
- */
-export async function cancelMembership(): Promise<{ message: string }> {
-  return apiClient.post('/store/membership/cancel');
 }
 
 /**

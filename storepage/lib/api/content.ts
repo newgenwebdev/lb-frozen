@@ -59,23 +59,3 @@ export async function getArticle(
   return apiClient.get(`/store/articles/${idOrHandle}`);
 }
 
-/**
- * Get active banners
- */
-export async function getBanners(): Promise<{ banners: Banner[] }> {
-  return apiClient.get('/store/banners');
-}
-
-/**
- * Get banner by position
- */
-export async function getBannersByPosition(
-  position: 'hero' | 'sidebar' | 'footer' | string
-): Promise<{ banners: Banner[] }> {
-  const response = await getBanners();
-  return {
-    banners: response.banners.filter(
-      (b) => b.metadata?.position === position || b.position.toString() === position
-    ),
-  };
-}

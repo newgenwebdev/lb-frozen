@@ -15,7 +15,6 @@ export * from './cart';
 export * from './products';
 export * from './categories';
 export * from './orders';
-export * from './points';
 export * from './membership';
 export * from './content';
 export * from './payment';

@@ -60,35 +60,6 @@ export async function addShippingMethod(optionId: string): Promise<Cart> {
 }
 
 /**
- * Initialize payment sessions for the cart
- */
-export async function initializePaymentSessions(): Promise<Cart> {
-  const cartId = getStoredCartId();
-  if (!cartId) throw new Error('No cart found');
-
-  const response = await apiClient.post<{ cart: Cart }>(
-    `/store/carts/${cartId}/payment-sessions`
-  );
-
-  return response.cart;
-}
-
-/**
- * Select/set payment session provider
- */
-export async function setPaymentSession(providerId: string): Promise<Cart> {
-  const cartId = getStoredCartId();
-  if (!cartId) throw new Error('No cart found');
-
-  const response = await apiClient.post<{ cart: Cart }>(
-    `/store/carts/${cartId}/payment-session`,
-    { provider_id: providerId }
-  );
-
-  return response.cart;
-}
-
-/**
  * Create a payment collection for the cart (Medusa v2)
  */
 export async function createPaymentCollection(cartId?: string): Promise<{ payment_collection: any }> {
@@ -120,16 +91,6 @@ export async function initializePaymentSession(
   }
   
   throw new Error('Failed to initialize payment session');
-}
-
-/**
- * Authorize payment (for manual capture flow)
- */
-export async function authorizePayment(
-  paymentCollectionId: string,
-  sessionId: string
-): Promise<{ payment_session: PaymentSession }> {
-  return apiClient.post(`/store/payment-collections/${paymentCollectionId}/payment-sessions/${sessionId}/authorize`);
 }
 
 /**

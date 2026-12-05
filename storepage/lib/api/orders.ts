@@ -52,24 +52,3 @@ export async function downloadInvoice(orderId: string): Promise<Blob> {
 
   return response.blob();
 }
-
-/**
- * Request order return
- */
-export async function requestReturn(orderId: string, data: {
-  items: Array<{
-    item_id: string;
-    quantity: number;
-    reason?: string;
-  }>;
-  note?: string;
-}): Promise<{ return: any }> {
-  return apiClient.post(`/store/orders/${orderId}/return`, data);
-}
-
-/**
- * Cancel order (if allowed)
- */
-export async function cancelOrder(orderId: string): Promise<{ order: Order }> {
-  return apiClient.post(`/store/orders/${orderId}/cancel`);
-}
