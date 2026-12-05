@@ -619,6 +619,31 @@ class PointsModuleService extends MedusaService({
   }
 
   /**
+   * Points already adjusted by earlier returns of an order
+   * (deducted = earned points taken back, restored = redeemed points given back)
+   */
+  async getReturnAdjustmentsForOrder(
+    customerId: string,
+    orderId: string
+  ): Promise<{ deducted: number; restored: number }> {
+    const transactions = await this.listPointsTransactions(
+      {
+        customer_id: customerId,
+        order_id: orderId,
+        type: ["return_deducted", "return_restored"],
+      },
+      { take: 1000 }
+    )
+    let deducted = 0
+    let restored = 0
+    for (const t of transactions as any[]) {
+      if (t.type === "return_deducted") deducted += Math.abs(Number(t.amount))
+      else restored += Math.abs(Number(t.amount))
+    }
+    return { deducted, restored }
+  }
+
+  /**
    * Get points redeemed on a specific order
    * Used to calculate how many points to restore on return
    */

@@ -172,6 +172,27 @@ export const POST = withAdminAuth(async (req, res) => {
   if (!body.reason) {
     throw new MedusaError(MedusaError.Types.INVALID_DATA, "Reason is required");
   }
+  const VALID_REASONS = ["defective", "wrong_item", "not_as_described", "changed_mind", "other"];
+  if (!VALID_REASONS.includes(body.reason)) {
+    throw new MedusaError(
+      MedusaError.Types.INVALID_DATA,
+      `Invalid reason. Must be one of: ${VALID_REASONS.join(", ")}`
+    );
+  }
+  if (body.return_type && !["refund", "replacement"].includes(body.return_type)) {
+    throw new MedusaError(
+      MedusaError.Types.INVALID_DATA,
+      "Invalid return_type. Must be one of: refund, replacement"
+    );
+  }
+  for (const item of body.items) {
+    if (!item?.item_id || !(Number(item.quantity) > 0)) {
+      throw new MedusaError(
+        MedusaError.Types.INVALID_DATA,
+        "Each item needs an item_id and a quantity greater than 0"
+      );
+    }
+  }
 
   // Get the order with items and adjustments
   const orders = await orderModule.listOrders(

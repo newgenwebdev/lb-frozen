@@ -171,17 +171,51 @@ export const POST = withAdminAuth(async (req, res) => {
         returnRequest.order_id
       );
 
-      // Calculate proportional points to deduct based on return amount vs order total
-      // For full returns, deduct all earned points; for partial returns, calculate proportionally
-      const returnItems = returnRequest.items || [];
-      const returnItemsValue = returnItems.reduce((sum: number, item: any) => {
-        return sum + (Number(item.unit_price) || 0) * (Number(item.quantity) || 0);
-      }, 0);
+      // Proportional points adjustment. Uses the cumulative share of the order
+      // that has been refunded so far (all refunded returns, this one included),
+      // minus what earlier returns already adjusted. This way a partial return
+      // only takes back its share, repeated returns never double-deduct, and a
+      // full return (in one or several steps) adjusts exactly 100%.
+      const orderModule = req.scope.resolve(Modules.ORDER) as any;
+      const [orderWithItems] = await orderModule.listOrders(
+        { id: returnRequest.order_id },
+        { relations: ["items"] }
+      );
+      const unitPriceByItem = new Map<string, number>();
+      let orderItemsValue = 0;
+      for (const item of (orderWithItems?.items || []) as any[]) {
+        const unit = Number(item.unit_price) || 0;
+        unitPriceByItem.set(item.id, unit);
+        orderItemsValue += unit * (Number(item.quantity) || 0);
+      }
 
-      // For now, we deduct all points if any items are returned
-      // In a more sophisticated implementation, you could calculate proportionally
-      const pointsToDeduct = pointsEarned;
-      const pointsToRestore = pointsRedeemed;
+      const refundedReturns = (await returnService.listReturns({
+        order_id: returnRequest.order_id,
+        refund_status: "completed",
+      })) as any[];
+      if (!refundedReturns.some((r: any) => r.id === returnRequest.id)) {
+        refundedReturns.push(returnRequest);
+      }
+      const returnedValue = refundedReturns.reduce((sum: number, r: any) => {
+        return sum + ((r.items || []) as any[]).reduce(
+          (s: number, it: any) =>
+            s + (unitPriceByItem.get(it.item_id) || 0) * (Number(it.quantity) || 0),
+          0
+        );
+      }, 0);
+      const share = orderItemsValue > 0 ? Math.min(1, returnedValue / orderItemsValue) : 1;
+
+      const already = await pointsService.getReturnAdjustmentsForOrder(
+        returnRequest.customer_id,
+        returnRequest.order_id
+      );
+      const pointsToDeduct = Math.max(0, Math.round(pointsEarned * share) - already.deducted);
+      const pointsToRestore = Math.max(0, Math.round(pointsRedeemed * share) - already.restored);
+      logger.info(
+        `[REFUND] Points for return ${id}: share=${(share * 100).toFixed(1)}% ` +
+        `earned=${pointsEarned} redeemed=${pointsRedeemed} ` +
+        `already_deducted=${already.deducted} already_restored=${already.restored}`
+      );
 
       if (pointsToDeduct > 0 || pointsToRestore > 0) {
         pointsResult = await pointsService.handleReturnPoints({
