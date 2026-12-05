@@ -14,7 +14,6 @@ import type {
   MedusaProductStatus,
 } from "../types/product";
 import {
-  updateOrderStatus as updateOrderStatusAPI,
   cancelOrder,
 } from "./orders";
 import type { Order } from "../validators/order";
@@ -145,30 +144,6 @@ export function useDuplicateProduct(): UseMutationResult<
     onSuccess: () => {
       // Invalidate product list queries to refetch
       queryClient.invalidateQueries({ queryKey: ["products"] });
-    },
-  });
-}
-
-/**
- * React Query mutation hook to update order status
- * @returns UseMutationResult for update order status operation
- */
-export function useUpdateOrderStatus(): UseMutationResult<
-  Order,
-  Error,
-  { id: string; status: string }
-> {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: ({ id, status }: { id: string; status: string }) =>
-      updateOrderStatusAPI(id, status),
-    onSuccess: (data, variables) => {
-      // Invalidate order list queries to refetch
-      queryClient.invalidateQueries({ queryKey: ["orders", "list"] });
-      queryClient.invalidateQueries({ queryKey: ["orders", "stats"] });
-      // Update specific order cache
-      queryClient.setQueryData(["orders", variables.id], data);
     },
   });
 }

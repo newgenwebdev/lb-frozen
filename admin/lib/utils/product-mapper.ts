@@ -51,8 +51,9 @@ function extractPrice(product: MedusaProduct): number {
   // Base price = no quantity tier AND not from a price list (role-based prices
   // live in price lists like VIP/Supplier — they shouldn't surface in the
   // admin product table because admin sees the retail/default price).
-  const isQuantityTier = (p: any) => p.min_quantity && p.min_quantity > 1
-  const isRolePrice = (p: any) => Boolean(p.price_list_id)
+  type PriceLike = { min_quantity?: number | null; price_list_id?: string | null }
+  const isQuantityTier = (p: PriceLike) => Boolean(p.min_quantity && p.min_quantity > 1)
+  const isRolePrice = (p: PriceLike) => Boolean(p.price_list_id)
 
   const basePrice = prices.find(
     (p) => !isQuantityTier(p) && !isRolePrice(p)

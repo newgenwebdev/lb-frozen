@@ -730,14 +730,14 @@ export function OrderDetailsDrawer({
                 </div>
 
                 {/* Delivery Area */}
-                {(order.shipping_address as any)?.metadata?.area && (
+                {(order.shipping_address as { metadata?: Record<string, unknown> } | null | undefined)?.metadata?.area ? (
                   <div className="flex items-center justify-between">
                     <span className="font-geist text-[14px] font-medium text-[#858585]">Delivery area</span>
                     <span className="font-geist text-[14px] font-medium text-[#030712]">
-                      {String((order.shipping_address as any).metadata.area)}
+                      {String((order.shipping_address as { metadata?: Record<string, unknown> } | null | undefined)?.metadata?.area)}
                     </span>
                   </div>
-                )}
+                ) : null}
 
                 {/* Phone */}
                 {order.shipping_address.phone && (

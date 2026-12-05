@@ -95,7 +95,6 @@ export {
   useDeleteProduct,
   useUpdateProductStatus,
   useDuplicateProduct,
-  useUpdateOrderStatus,
   useCancelOrder,
   useCreateBanner,
   useUpdateBanner,

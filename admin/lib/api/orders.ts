@@ -92,20 +92,6 @@ export async function getOrderById(id: string): Promise<Order> {
 }
 
 /**
- * Update order status (legacy)
- */
-export async function updateOrderStatus(id: string, status: string): Promise<Order> {
-  const res = await api.post(`/admin/orders/${id}/status`, { status });
-  const parsed = OrderSchema.safeParse(res.data.order);
-
-  if (!parsed.success) {
-    throw new Error("Invalid order response");
-  }
-
-  return parsed.data;
-}
-
-/**
  * Update payment status
  */
 export async function updatePaymentStatus(

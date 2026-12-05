@@ -57,6 +57,22 @@ export function ToastProvider({ children }: { children: React.ReactNode }): Reac
   const timerRefs = useRef<Map<string, NodeJS.Timeout>>(new Map());
   const countdownRefs = useRef<Map<string, NodeJS.Timeout>>(new Map());
 
+  const removeToast = useCallback((id: string): void => {
+    // Clear timers
+    const timer = timerRefs.current.get(id);
+    if (timer) {
+      clearTimeout(timer);
+      timerRefs.current.delete(id);
+    }
+    const countdown = countdownRefs.current.get(id);
+    if (countdown) {
+      clearInterval(countdown);
+      countdownRefs.current.delete(id);
+    }
+
+    setToasts((prev) => prev.filter((toast) => toast.id !== id));
+  }, []);
+
   const showToast = useCallback((message: string, type: ToastType = "info", duration: number = 4000): void => {
     const id = `toast-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
     const newToast: Toast = { id, message, type, duration };
@@ -69,7 +85,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }): Reac
       }, duration);
       timerRefs.current.set(id, timer);
     }
-  }, []);
+  }, [removeToast]);
 
   const showUndoToast = useCallback((message: string, onUndo: () => void, duration: number = 5000): void => {
     const id = `toast-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
@@ -104,23 +120,8 @@ export function ToastProvider({ children }: { children: React.ReactNode }): Reac
       removeToast(id);
     }, duration);
     timerRefs.current.set(id, timer);
-  }, []);
+  }, [removeToast]);
 
-  const removeToast = useCallback((id: string): void => {
-    // Clear timers
-    const timer = timerRefs.current.get(id);
-    if (timer) {
-      clearTimeout(timer);
-      timerRefs.current.delete(id);
-    }
-    const countdown = countdownRefs.current.get(id);
-    if (countdown) {
-      clearInterval(countdown);
-      countdownRefs.current.delete(id);
-    }
-
-    setToasts((prev) => prev.filter((toast) => toast.id !== id));
-  }, []);
 
   const confirm = useCallback((options: string | ConfirmOptions): Promise<boolean> => {
     const normalizedOptions: ConfirmOptions = typeof options === "string"
