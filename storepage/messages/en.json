@@ -137,8 +137,7 @@
       "logoAlt": "LB Frozen Food logo",
       "nav": {
         "products": "Products",
-        "process": "Cold chain",
-        "deliveryCheck": "Delivery fee",
+        "process": "How it's delivered",
         "customers": "Who we serve",
         "ordering": "How to order",
         "about": "About us",
@@ -154,16 +153,16 @@
       "wholesale": "Wholesale",
       "wholesaleText": "for food businesses",
       "retail": "Retail",
-      "retailText": "walk-in customers welcome",
+      "retailText": "order online or self-pickup",
       "titleLine1": "Frozen food wholesale & delivery",
       "titleLine2": "so your kitchen never runs out",
       "intro": "We supply restaurants, steamboat shops and grocers across the Klang Valley with fish balls and steamboat items, dim sum, fried snacks, seafood and meat. Order on WhatsApp and we deliver by refrigerated truck. Walk-in customers are welcome to collect from our warehouse at retail prices.",
       "ctaQuote": "Request a quote",
       "ctaProducts": "View product range",
       "notes": {
-        "minOrder": "Wholesale delivery from RM300",
-        "noMinimum": "No minimum for retail pickup",
-        "sameDay": "Same-day confirmation"
+        "minOrder": "Wholesale delivery from RM1,000",
+        "freeShipping": "Free shipping on retail orders RM300+",
+        "nextDay": "Order before 4pm for next-working-day delivery"
       },
       "features": {
         "coldChain": {
@@ -187,8 +186,8 @@
     "products": {
       "title": "Product range",
       "description": "Around 400 items in regular stock. Ask us for the full price list and tell us which categories you need.",
-      "add": "Add to list",
-      "added": "Added",
+      "shopNow": "Shop Now",
+      "photoPlaceholder": "产品图片\nPhoto",
       "items": {
         "steamboat": {
           "name": "Steamboat & surimi",
@@ -221,6 +220,15 @@
           "examples": "Sauces, steamboat dips, cooking oil, packaging and disposable tableware."
         }
       }
+    },
+    "specials": {
+      "title": "This week's offers",
+      "subtitle": "Updated every Monday. Prices apply while stock lasts.",
+      "countdownLabel": "Offer ends in",
+      "countdown": "{days}d {time}",
+      "addToCart": "Add to Cart",
+      "empty": "No offers this week.",
+      "browseAll": "Browse all products"
     },
     "process": {
       "title": "How does an order get delivered?",
@@ -268,8 +276,7 @@
       "disclaimer": "Delivery areas and fees are for reference only; the final confirmed address governs."
     },
     "customers": {
-      "title": "Who we serve",
-      "description": "From single outlets to small chains, and home cooks too.",
+      "title": "Who we supply",
       "types": {
         "restaurants": "Restaurants & kopitiams",
         "steamboat": "Steamboat restaurants",
@@ -289,9 +296,20 @@
     },
     "about": {
       "title": "About us",
+      "description": "From single outlets to small chains, and households buying for their own kitchen.",
       "lead": "LB Frozen Food Marketing is a family-run frozen food wholesaler in Sri Damansara, Kuala Lumpur, specialising in frozen seafood and food-service ingredients.",
       "story1": "We registered in 2005 and started with two people and one van, delivering fish balls to kopitiams. Twenty years on we have our own cold rooms and fleet, but the way we work hasn't changed: a real person answers the phone, we remember what our customers cook, and we deliver before they open.",
-      "story2": "If something is out of stock, we tell you the same day and suggest a substitute. We'd rather sell one item less than have your kitchen find out at 6pm."
+      "story2": "If something is out of stock, we tell you the same day and suggest a substitute. We'd rather sell one item less than have your kitchen find out at 6pm.",
+      "facts": {
+        "registeredName": "Registered name",
+        "registrationNo": "Company reg. no.",
+        "warehouse": "Warehouse",
+        "warehouseValue": "Sri Damansara, Kuala Lumpur",
+        "deliveryArea": "Delivery area",
+        "deliveryAreaValue": "Klang Valley & surrounds",
+        "payment": "Payment",
+        "paymentValue": "Cash, DuitNow, Touch 'n Go, QR Pay"
+      }
     },
     "ordering": {
       "title": "How to order",
@@ -303,8 +321,9 @@
             "b1": "Send us your order by WhatsApp or phone.",
             "b2": "For your first order we'll send our price list and set your delivery day.",
             "b3": "Order before 4pm for delivery the next working day.",
-            "b4": "Minimum RM300 for delivery; no minimum for pickup.",
-            "b5": "Walk-in customers: just come by during opening hours, no need to order ahead."
+            "b4": "Wholesale orders: RM1,000 minimum for delivery.",
+            "b5": "Retail online orders: free shipping at RM300+; below that, delivery is charged separately.",
+            "b6": "Walk-in customers: just come by during opening hours, no need to order ahead."
           }
         },
         "payment": {
@@ -357,29 +376,17 @@
       }
     },
     "contact": {
-      "title": "Contact us",
-      "description": "Call, WhatsApp or visit our warehouse.",
       "phone": "WhatsApp / Phone",
       "email": "Email",
       "warehouse": "Warehouse",
       "hours": "Ordering & pickup hours",
       "hoursOpen": "Monday – Saturday, 8:00am – 5:30pm",
       "hoursClosed": "Closed on Sundays and public holidays",
-      "info": {
-        "registeredName": "Registered name",
-        "registrationNo": "Company reg. no.",
-        "warehouse": "Warehouse",
-        "warehouseValue": "Sri Damansara, Kuala Lumpur",
-        "deliveryArea": "Delivery area",
-        "deliveryAreaValue": "Klang Valley",
-        "payment": "Payment",
-        "paymentValue": "Cash, DuitNow, 30-day credit"
-      },
       "copyright": "© {year} LB Frozen Food Marketing Sdn Bhd",
       "tagline": "廖兄弟冷藏食品有限公司 · Kuala Lumpur, Malaysia"
     },
-    "quoteButton": {
-      "label": "Quote list ({count})"
+    "cartButton": {
+      "label": "Cart ({count})"
     }
   }
 }

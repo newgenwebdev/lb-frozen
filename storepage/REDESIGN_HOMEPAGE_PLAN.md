@@ -99,14 +99,15 @@ storepage/
     ├── HomeHeader.tsx
     ├── HeroSection.tsx
     ├── ProductRangeSection.tsx
-    ├── FlashDealsSection.tsx
+    ├── FlashDealsSection.tsx            # "本周特价" weekly offers card
     ├── ProcessSection.tsx
-    ├── CustomersSection.tsx
-    ├── AboutSection.tsx
+    ├── DeliveryCheckSection.tsx
+    ├── AboutSection.tsx                 # About + company facts + who we supply + stats
     ├── OrderingSection.tsx
-    ├── QuoteFormSection.tsx
-    ├── ContactSection.tsx               # Includes the footer bar
-    └── QuoteListButton.tsx
+    ├── QuoteForm.tsx                    # Quote form, rendered inside ContactSection
+    ├── ContactSection.tsx               # Quote form + contact details + footer bar
+    ├── PhotoFrame.tsx                   # Photo or dashed "产品图片 / Photo" placeholder
+    └── CartButton.tsx                   # Floating cart button
 ```
 
 - All copy is bilingual through next-intl, in the `HomeRedesign` namespace of `messages/en.json` and `messages/zh.json`.

@@ -137,8 +137,7 @@
       "logoAlt": "LB Frozen Food 标志",
       "nav": {
         "products": "产品系列",
-        "process": "冷链流程",
-        "deliveryCheck": "运费查询",
+        "process": "配送流程",
         "customers": "服务对象",
         "ordering": "订货方式",
         "about": "关于我们",
@@ -154,16 +153,16 @@
       "wholesale": "批发",
       "wholesaleText": "供应餐饮商家",
       "retail": "零售",
-      "retailText": "也欢迎散客自取",
+      "retailText": "也欢迎线上下单/自取",
       "titleLine1": "冷冻食品批发配送",
       "titleLine2": "让厨房不再担心断货",
       "intro": "我们为巴生谷一带的餐厅、火锅店与杂货店供应鱼丸火锅料、点心、炸物、海鲜与肉类。WhatsApp 下单，冷藏车送货。散客也欢迎以零售价到仓库自取。",
       "ctaQuote": "索取报价单",
       "ctaProducts": "查看产品系列",
       "notes": {
-        "minOrder": "批发送货最低 RM300",
-        "noMinimum": "零售自取不设最低消费",
-        "sameDay": "当天确认"
+        "minOrder": "批发送货最低 RM1000",
+        "freeShipping": "零售线上下单满 RM300 免运费",
+        "nextDay": "下午 4 点前下单，隔个工作日送达"
       },
       "features": {
         "coldChain": {
@@ -187,8 +186,8 @@
     "products": {
       "title": "产品系列",
       "description": "常备品项约 400 种，完整价目表可向我们索取，注明需要的类别即可。",
-      "add": "加入清单",
-      "added": "已加入",
+      "shopNow": "Shop Now",
+      "photoPlaceholder": "产品图片\nPhoto",
       "items": {
         "steamboat": {
           "name": "火锅料 / 鱼丸类",
@@ -221,6 +220,15 @@
           "examples": "酱料、火锅蘸酱、食用油、包装与一次性餐具。"
         }
       }
+    },
+    "specials": {
+      "title": "本周特价",
+      "subtitle": "每星期一更新，售完即止。",
+      "countdownLabel": "距离本周特价结束",
+      "countdown": "{days}天 {time}",
+      "addToCart": "Add to Cart",
+      "empty": "本周暂无特价商品。",
+      "browseAll": "查看全部产品"
     },
     "process": {
       "title": "一张订单怎么配送？",
@@ -268,8 +276,7 @@
       "disclaimer": "配送地区及运费仅供参考，实际以确认地址为准。"
     },
     "customers": {
-      "title": "服务对象",
-      "description": "从单店到小型连锁，也欢迎自家厨房的散客。",
+      "title": "我们服务的对象",
       "types": {
         "restaurants": "餐厅与茶餐室",
         "steamboat": "火锅店",
@@ -289,9 +296,20 @@
     },
     "about": {
       "title": "关于我们",
+      "description": "从单店到小型连锁，也欢迎自家厨房的散客。",
       "lead": "廖兄弟冷藏食品有限公司是一家位于吉隆坡 Sri Damansara 的家族式冷冻食品批发商，专做冷冻海鲜与餐饮食材。",
       "story1": "公司在 2005 年注册，从两个人、一辆车、给茶餐室送鱼丸开始做起。二十年后我们有自己的冷库和车队，但做法没变：电话接得到人，记得客户在煮什么，赶在开档前把货送到。",
-      "story2": "缺货我们当天就通知，并建议替代品。宁可少卖一样，也不让你的厨房在傍晚六点才发现。"
+      "story2": "缺货我们当天就通知，并建议替代品。宁可少卖一样，也不让你的厨房在傍晚六点才发现。",
+      "facts": {
+        "registeredName": "注册名称",
+        "registrationNo": "公司注册号",
+        "warehouse": "仓库地址",
+        "warehouseValue": "吉隆坡 斯里白沙罗",
+        "deliveryArea": "配送范围",
+        "deliveryAreaValue": "巴生谷一带",
+        "payment": "付款方式",
+        "paymentValue": "现金、DuitNow、Touch 'n Go、QR Pay"
+      }
     },
     "ordering": {
       "title": "订货方式",
@@ -303,8 +321,9 @@
             "b1": "WhatsApp 或电话报货单给我们。",
             "b2": "首次订货我们会发价目表，并定下你的送货日。",
             "b3": "下午 4 点前下单，下一个工作日送达。",
-            "b4": "送货最低 RM300，自取不设最低消费。",
-            "b5": "散客：营业时间内直接上门即可，不必预先下单。"
+            "b4": "批发订单：送货最低 RM1000。",
+            "b5": "零售线上下单：满 RM300 免运费，未满则另计运费。",
+            "b6": "散客：营业时间内直接上门即可，不必预先下单。"
           }
         },
         "payment": {
@@ -357,29 +376,17 @@
       }
     },
     "contact": {
-      "title": "联系询价",
-      "description": "欢迎来电、WhatsApp 或直接到仓库。",
       "phone": "WhatsApp ／ 电话",
       "email": "电邮",
       "warehouse": "仓库",
       "hours": "下单与自取时间",
       "hoursOpen": "星期一至六 8:00am – 5:30pm",
       "hoursClosed": "星期日与公共假期休息",
-      "info": {
-        "registeredName": "注册名称",
-        "registrationNo": "公司注册号",
-        "warehouse": "仓库地址",
-        "warehouseValue": "吉隆坡 斯里白沙罗",
-        "deliveryArea": "配送范围",
-        "deliveryAreaValue": "巴生谷一带",
-        "payment": "付款方式",
-        "paymentValue": "现金、DuitNow、月结 30 天"
-      },
       "copyright": "© {year} LB Frozen Food Marketing Sdn Bhd",
       "tagline": "廖兄弟冷藏食品有限公司 · 马来西亚吉隆坡"
     },
-    "quoteButton": {
-      "label": "报价清单（{count}）"
+    "cartButton": {
+      "label": "购物车（{count}）"
     }
   }
 }

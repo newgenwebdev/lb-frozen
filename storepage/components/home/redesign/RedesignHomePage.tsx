@@ -5,14 +5,12 @@ import ProductRangeSection from "./ProductRangeSection";
 import FlashDealsSection from "./FlashDealsSection";
 import ProcessSection from "./ProcessSection";
 import DeliveryCheckSection from "./DeliveryCheckSection";
-import CustomersSection from "./CustomersSection";
 import AboutSection from "./AboutSection";
 import OrderingSection from "./OrderingSection";
-import QuoteFormSection from "./QuoteFormSection";
 import ContactSection from "./ContactSection";
-import QuoteListButton from "./QuoteListButton";
+import CartButton from "./CartButton";
 
-// Redesigned homepage (see REDESIGN_HOMEPAGE_PLAN.md)
+// Redesigned homepage (see REDESIGN_HOMEPAGE_PLAN.md; colours/layout follow the 网站 guideline)
 export default function RedesignHomePage() {
   return (
     <div
@@ -25,13 +23,11 @@ export default function RedesignHomePage() {
         <FlashDealsSection />
         <ProcessSection />
         <DeliveryCheckSection />
-        <CustomersSection />
         <AboutSection />
         <OrderingSection />
-        <QuoteFormSection />
         <ContactSection />
       </main>
-      <QuoteListButton />
+      <CartButton />
     </div>
   );
 }

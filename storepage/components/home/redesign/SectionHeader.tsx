@@ -14,7 +14,7 @@ export default function SectionHeader({
 
   return (
     <div
-      className={`flex flex-col gap-3 pb-5 lg:pb-6 mb-8 lg:mb-12 border-b-[3px] md:flex-row md:items-end md:justify-between md:gap-10 ${
+      className={`flex flex-col gap-3 pb-5 lg:pb-6 mb-8 lg:mb-12 border-b-2 md:flex-row md:items-end md:justify-between md:gap-10 ${
         isDark ? "border-lb-navy-line" : "border-lb-navy"
       }`}
     >
@@ -28,7 +28,7 @@ export default function SectionHeader({
       {description && (
         <p
           className={`text-sm lg:text-base leading-relaxed md:max-w-xl ${
-            isDark ? "text-white/70" : "text-lb-muted"
+            isDark ? "text-lb-sky" : "text-lb-muted"
           }`}
         >
           {description}

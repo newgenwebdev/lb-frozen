@@ -3,7 +3,7 @@ import SectionHeader from "./SectionHeader";
 import { CONTAINER, SECTION_IDS } from "./layout";
 
 const COLUMNS = [
-  { key: "order", items: ["b1", "b2", "b3", "b4", "b5"] },
+  { key: "order", items: ["b1", "b2", "b3", "b4", "b5", "b6"] },
   { key: "payment", items: ["b1", "b2", "b3", "b4"] },
   { key: "delivery", items: ["b1", "b2", "b3", "b4"] },
 ] as const;
@@ -19,7 +19,7 @@ export default function OrderingSection() {
   const t = useTranslations("HomeRedesign.ordering");
 
   return (
-    <section id={SECTION_IDS.ordering} className="scroll-mt-20 py-16 lg:py-24">
+    <section id={SECTION_IDS.ordering} className="scroll-mt-20 bg-lb-paper py-16 lg:py-24">
       <div className={CONTAINER}>
         <SectionHeader title={t("title")} description={t("description")} />
 
@@ -36,7 +36,7 @@ export default function OrderingSection() {
                     className="relative pl-6 text-base leading-relaxed text-lb-muted"
                   >
                     <span
-                      className="absolute left-0 top-[0.6em] w-2 h-2 bg-lb-navy"
+                      className="absolute left-0 top-[0.6em] w-1.5 h-1.5 bg-lb-cold"
                       aria-hidden
                     />
                     {t(itemKey(column, item))}

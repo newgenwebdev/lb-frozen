@@ -14,7 +14,6 @@ import { CONTAINER, SECTION_IDS, scrollToSection } from "./layout";
 const NAV_ITEMS = [
   { key: "products", id: SECTION_IDS.products },
   { key: "process", id: SECTION_IDS.process },
-  { key: "deliveryCheck", id: SECTION_IDS.deliveryCheck },
   { key: "customers", id: SECTION_IDS.customers },
   { key: "ordering", id: SECTION_IDS.ordering },
   { key: "about", id: SECTION_IDS.about },
@@ -55,7 +54,7 @@ export default function HomeHeader() {
             <span className="text-sm lg:text-base font-bold text-lb-navy">
               {COMPANY.brandName}
             </span>
-            <span className="text-[11px] lg:text-xs text-lb-muted tracking-wide">
+            <span className="text-[11px] lg:text-xs text-lb-steel tracking-wide">
               {t("brandSubtitle")}
             </span>
           </span>
@@ -68,7 +67,7 @@ export default function HomeHeader() {
               key={item.key}
               href={`#${item.id}`}
               onClick={(e) => handleNavClick(e, item.id)}
-              className="text-[15px] text-lb-navy/80 hover:text-lb-navy transition-colors whitespace-nowrap"
+              className="py-1 text-[15px] text-lb-muted border-b border-transparent hover:text-lb-navy hover:border-lb-red transition-colors whitespace-nowrap"
             >
               {t(`nav.${item.key}`)}
             </a>

@@ -8,7 +8,7 @@ export default function ProcessSection() {
   const t = useTranslations("HomeRedesign.process");
 
   return (
-    <section id={SECTION_IDS.process} className="scroll-mt-20 bg-lb-paper py-16 lg:py-24">
+    <section id={SECTION_IDS.process} className="scroll-mt-20 bg-white border-y border-lb-line py-16 lg:py-24">
       <div className={CONTAINER}>
         <SectionHeader title={t("title")} description={t("description")} />
 

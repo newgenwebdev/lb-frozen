@@ -44,7 +44,7 @@ export const useQuoteListStore = create<QuoteListState & QuoteListActions>()(
     }),
     {
       name: "quote-list",
-      // Rehydrated after mount (see QuoteListButton) to avoid SSR hydration mismatches
+      // Rehydrated after mount (see QuoteForm) to avoid SSR hydration mismatches
       skipHydration: true,
     }
   )

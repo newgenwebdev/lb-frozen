@@ -1,26 +1,31 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ChevronDown, X } from "lucide-react";
 import { whatsappUrl } from "@/lib/data/company";
 import { PRODUCT_RANGE_KEYS, type ProductRangeKey } from "@/lib/data/productRange";
 import { useQuoteListStore } from "@/lib/stores";
-import SectionHeader from "./SectionHeader";
-import { CONTAINER, SECTION_IDS } from "./layout";
 
 type FormField = "name" | "company" | "phone" | "notes";
 type FormErrors = Partial<Record<"name" | "phone", string>>;
 
 const inputClass =
-  "w-full h-14 px-5 bg-lb-navy-deep border border-lb-navy-line text-white text-base placeholder:text-white/35 outline-none focus:border-lb-sky transition-colors";
+  "w-full h-12 px-3.5 rounded-xs bg-lb-navy-deep border border-lb-navy-line text-[#F7FBFF] text-[15px] placeholder:text-[#93B7E0] outline-none focus:border-white transition-colors";
 
-export default function QuoteFormSection() {
+// Quote request form, rendered inside the blue contact section. Nothing is stored:
+// submitting opens WhatsApp with the message filled in.
+export default function QuoteForm() {
   const t = useTranslations("HomeRedesign.quote");
   const tp = useTranslations("HomeRedesign.products");
   const categories = useQuoteListStore((state) => state.categories);
   const addCategory = useQuoteListStore((state) => state.add);
   const removeCategory = useQuoteListStore((state) => state.remove);
+
+  // The quote list store skips automatic hydration; load the saved categories once mounted
+  useEffect(() => {
+    useQuoteListStore.persist.rehydrate();
+  }, []);
 
   const [form, setForm] = useState<Record<FormField, string>>({
     name: "",
@@ -71,11 +76,7 @@ export default function QuoteFormSection() {
   };
 
   return (
-    <section id={SECTION_IDS.quote} className="scroll-mt-20 bg-lb-navy text-white py-16 lg:py-24">
-      <div className={CONTAINER}>
-        <SectionHeader title={t("title")} description={t("description")} tone="dark" />
-
-        <form onSubmit={handleSubmit} noValidate className="grid gap-6 md:grid-cols-2">
+        <form onSubmit={handleSubmit} noValidate className="grid gap-4 sm:grid-cols-2">
           <Field label={t("name")} htmlFor="quote-name" error={errors.name}>
             <input
               id="quote-name"
@@ -133,20 +134,20 @@ export default function QuoteFormSection() {
                 ))}
               </select>
               <ChevronDown
-                className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/80"
+                className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-lb-sky"
                 aria-hidden
               />
             </div>
 
-            {/* Selected categories (shared with the product-range "add to list" buttons) */}
-            <div className="mt-3 flex flex-wrap gap-2 min-h-9">
+            {/* Selected categories (kept in the persisted quote-list store) */}
+            <div className="mt-2.5 flex flex-wrap gap-2 min-h-8">
               {categories.length === 0 ? (
-                <span className="text-sm text-white/45 self-center">{t("noCategories")}</span>
+                <span className="text-[13px] text-[#93B7E0] self-center">{t("noCategories")}</span>
               ) : (
                 categories.map((key) => (
                   <span
                     key={key}
-                    className="inline-flex items-center gap-1.5 h-9 pl-3 pr-1.5 border border-lb-navy-line bg-lb-navy-deep text-sm"
+                    className="inline-flex items-center gap-1.5 h-8 pl-3 pr-1.5 rounded-xs border border-lb-navy-line bg-lb-navy-deep text-[13px] text-[#F7FBFF]"
                   >
                     {categoryName(key)}
                     <button
@@ -163,29 +164,27 @@ export default function QuoteFormSection() {
             </div>
           </Field>
 
-          <Field label={t("notes")} htmlFor="quote-notes" className="md:col-span-2">
+          <Field label={t("notes")} htmlFor="quote-notes" className="sm:col-span-2">
             <textarea
               id="quote-notes"
-              rows={5}
+              rows={4}
               value={form.notes}
               onChange={handleChange("notes")}
               placeholder={t("notesPlaceholder")}
-              className={`${inputClass} h-auto py-4 resize-y`}
+              className={`${inputClass} h-auto py-3 resize-y`}
             />
           </Field>
 
-          <div className="md:col-span-2">
+          <div className="sm:col-span-2">
             <button
               type="submit"
-              className="h-14 px-10 bg-lb-red hover:bg-lb-red-dark text-white text-base font-medium transition-colors cursor-pointer"
+              className="h-12 px-6 rounded-xs bg-lb-red hover:bg-lb-red-dark text-white text-[15px] font-medium transition-colors cursor-pointer"
             >
               {t("submit")}
             </button>
-            <p className="mt-5 text-sm text-white/55">{t("privacy")}</p>
+            <p className="mt-3.5 text-[12.5px] text-lb-sky">{t("privacy")}</p>
           </div>
         </form>
-      </div>
-    </section>
   );
 }
 
@@ -204,11 +203,11 @@ function Field({
 }) {
   return (
     <div className={className}>
-      <label htmlFor={htmlFor} className="block mb-3 text-sm text-white/70">
+      <label htmlFor={htmlFor} className="block mb-1.5 text-[13px] text-lb-sky">
         {label}
       </label>
       {children}
-      {error && <p className="mt-2 text-sm text-[#ff8a80]">{error}</p>}
+      {error && <p className="mt-1.5 text-[13px] text-[#FFC2BA]">{error}</p>}
     </div>
   );
 }
