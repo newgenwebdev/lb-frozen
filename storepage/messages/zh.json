@@ -188,38 +188,8 @@
       "description": "常备品项约 400 种，完整价目表可向我们索取，注明需要的类别即可。",
       "shopNow": "Shop Now",
       "photoPlaceholder": "产品图片\nPhoto",
-      "items": {
-        "steamboat": {
-          "name": "火锅料 / 鱼丸类",
-          "subtitle": "Steamboat & surimi",
-          "examples": "鱼丸、腐竹卷、芝士豆腐、龙虾丸、炸云吞、贡丸。"
-        },
-        "dimsum": {
-          "name": "点心类",
-          "subtitle": "Dim sum",
-          "examples": "烧卖、虾饺、叉烧包、春卷、咖喱角。"
-        },
-        "fries": {
-          "name": "薯类炸物",
-          "subtitle": "Fries & snacks",
-          "examples": "直切薯条、细薯条、薯饼、鸡块、洋葱圈。"
-        },
-        "seafood": {
-          "name": "冷冻海鲜",
-          "subtitle": "Seafood",
-          "examples": "白虾、苏东圈、多利鱼柳、巴沙鱼片、青口、蟹柳。"
-        },
-        "meat": {
-          "name": "肉类家禽",
-          "subtitle": "Meat & poultry",
-          "examples": "全鸡与分割鸡、牛羊肉片、香肠、腌制肉品。"
-        },
-        "chilled": {
-          "name": "冷藏与干货",
-          "subtitle": "Chilled & dry goods",
-          "examples": "酱料、火锅蘸酱、食用油、包装与一次性餐具。"
-        }
-      }
+      "empty": "后台还没有产品类别。",
+      "browseAll": "查看全部产品"
     },
     "specials": {
       "title": "本周特价",

@@ -33,7 +33,7 @@ Order follows the mockups. Each section has an anchor so the header navigation c
 |---|---------|--------|---------|
 | 0 | **Header** (sticky) | – | Logo, "LB Frozen Food", subtitle "廖兄弟冷藏食品 · 批发零售". Anchor nav: 产品系列 · 冷链流程 · 服务对象 · 订货方式 · 关于我们 · 联系询价. EN/中文 toggle. Cart and login/account icons kept so shoppers can still check out |
 | 1 | **Hero** (navy) | `#top` | Eyebrow "**批发** 供应餐饮商家 • **零售** 也欢迎散客自取". H1 "冷冻食品批发配送 / 让厨房不再担心断货". Company name, intro paragraph. CTAs: 索取报价单 (→ `#quote`) and 查看产品系列 (→ `#products`). Footnote: 批发送货最低 RM300 · 零售自取不设最低消费 · 当天确认. 2×2 feature grid: 全程冷链, 准时配送, 批发零售皆可, 认证合规 |
-| 2 | **产品系列** (product range) | `#products` | Intro "常备品项约 400 种…". Six rows, each with a storage temperature, Chinese name + English subtitle, example items, and a **加入清单** (add to list) button |
+| 2 | **产品系列** (product range) | `#products` | Intro "常备品项约 400 种…". One row per top-level product category from the admin (category photo, name, description) with a **Shop Now** link to `/products?category=<handle>` |
 | 3 | **Today's flash deals** | `#flash-sale` | Live flash-sale products from the backend, kept in the current site's red style (countdown, product cards, add to cart) |
 | 4 | **冷链流程** (delivery process) | `#process` | "一张订单怎么配送?" and four numbered steps: 收到订单 → 准备送往运输中心 → 运输中心按地区安排配送 → 包裹安全送达 |
 | 5 | **服务对象** (who we serve) | `#customers` | Eight customer-type chips, plus four stats: 2005 创立年份 · 400+ 常备品项 · 20+ 入行年数 · 300+ 长期客户 |
@@ -88,7 +88,7 @@ storepage/
 ├── app/page.tsx                         # Thin switch: redesign or legacy
 ├── lib/config/home.ts                   # HOME_VARIANT = "redesign" | "legacy"
 ├── lib/data/company.ts                  # Phone, email, address, reg. no., WhatsApp helper
-├── lib/data/productRange.ts             # The 6 product-range categories
+├── lib/useProductRange.ts               # Top-level admin categories for the product range
 ├── lib/stores/quoteListStore.ts         # Quote list (Zustand + persist)
 ├── lib/fonts.ts                         # Noto Sans SC
 ├── components/home/legacy/

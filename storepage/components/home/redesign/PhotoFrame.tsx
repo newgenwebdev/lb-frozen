@@ -12,7 +12,7 @@ export default function PhotoFrame({ src, alt, placeholder, className = "" }: Ph
   if (src) {
     return (
       <div className={`relative overflow-hidden rounded-[3px] border border-lb-line bg-white ${className}`}>
-        <Image src={src} alt={alt} fill sizes="112px" className="object-cover" />
+        <Image src={src} alt={alt} fill sizes="112px" unoptimized className="object-cover" />
       </div>
     );
   }

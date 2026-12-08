@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ChevronDown, X } from "lucide-react";
 import { whatsappUrl } from "@/lib/data/company";
-import { PRODUCT_RANGE_KEYS, type ProductRangeKey } from "@/lib/data/productRange";
+import { useProductRange } from "@/lib/useProductRange";
 import { useQuoteListStore } from "@/lib/stores";
 
 type FormField = "name" | "company" | "phone" | "notes";
@@ -17,8 +17,8 @@ const inputClass =
 // submitting opens WhatsApp with the message filled in.
 export default function QuoteForm() {
   const t = useTranslations("HomeRedesign.quote");
-  const tp = useTranslations("HomeRedesign.products");
-  const categories = useQuoteListStore((state) => state.categories);
+  const { categories: productRange } = useProductRange();
+  const savedCategories = useQuoteListStore((state) => state.categories);
   const addCategory = useQuoteListStore((state) => state.add);
   const removeCategory = useQuoteListStore((state) => state.remove);
 
@@ -35,8 +35,10 @@ export default function QuoteForm() {
   });
   const [errors, setErrors] = useState<FormErrors>({});
 
-  const categoryName = (key: ProductRangeKey) => tp(`items.${key}.name`);
-  const availableCategories = PRODUCT_RANGE_KEYS.filter((key) => !categories.includes(key));
+  // Category names from the admin; saved picks that no longer exist are ignored
+  const rangeNames = productRange.map((category) => category.name);
+  const categories = savedCategories.filter((name) => rangeNames.includes(name));
+  const availableCategories = rangeNames.filter((name) => !categories.includes(name));
 
   const handleChange =
     (field: FormField) =>
@@ -55,7 +57,7 @@ export default function QuoteForm() {
     if (categories.length > 0) {
       lines.push(
         t("message.categories", {
-          value: categories.map(categoryName).join(t("listSeparator")),
+          value: categories.join(t("listSeparator")),
         })
       );
     }
@@ -121,15 +123,15 @@ export default function QuoteForm() {
                 id="quote-category"
                 value=""
                 onChange={(e) => {
-                  if (e.target.value) addCategory(e.target.value as ProductRangeKey);
+                  if (e.target.value) addCategory(e.target.value);
                 }}
                 disabled={availableCategories.length === 0}
                 className={`${inputClass} appearance-none cursor-pointer pr-12 disabled:cursor-not-allowed disabled:opacity-60`}
               >
                 <option value="">{t("addCategory")}</option>
-                {availableCategories.map((key) => (
-                  <option key={key} value={key} className="text-lb-navy">
-                    {categoryName(key)}
+                {availableCategories.map((name) => (
+                  <option key={name} value={name} className="text-lb-navy">
+                    {name}
                   </option>
                 ))}
               </select>
@@ -144,16 +146,16 @@ export default function QuoteForm() {
               {categories.length === 0 ? (
                 <span className="text-[13px] text-[#93B7E0] self-center">{t("noCategories")}</span>
               ) : (
-                categories.map((key) => (
+                categories.map((name) => (
                   <span
-                    key={key}
+                    key={name}
                     className="inline-flex items-center gap-1.5 h-8 pl-3 pr-1.5 rounded-xs border border-lb-navy-line bg-lb-navy-deep text-[13px] text-[#F7FBFF]"
                   >
-                    {categoryName(key)}
+                    {name}
                     <button
                       type="button"
-                      onClick={() => removeCategory(key)}
-                      aria-label={t("removeCategory", { name: categoryName(key) })}
+                      onClick={() => removeCategory(name)}
+                      aria-label={t("removeCategory", { name })}
                       className="w-6 h-6 flex items-center justify-center text-white/60 hover:text-white cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />

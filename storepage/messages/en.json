@@ -188,38 +188,8 @@
       "description": "Around 400 items in regular stock. Ask us for the full price list and tell us which categories you need.",
       "shopNow": "Shop Now",
       "photoPlaceholder": "产品图片\nPhoto",
-      "items": {
-        "steamboat": {
-          "name": "Steamboat & surimi",
-          "subtitle": "火锅料 / 鱼丸类",
-          "examples": "Fish balls, beancurd rolls, cheese tofu, lobster balls, fried wonton, meatballs."
-        },
-        "dimsum": {
-          "name": "Dim sum",
-          "subtitle": "点心类",
-          "examples": "Siu mai, har gow, char siu bao, spring rolls, curry puffs."
-        },
-        "fries": {
-          "name": "Fries & snacks",
-          "subtitle": "薯类炸物",
-          "examples": "Straight-cut fries, shoestring fries, hash browns, chicken nuggets, onion rings."
-        },
-        "seafood": {
-          "name": "Seafood",
-          "subtitle": "冷冻海鲜",
-          "examples": "White prawns, squid rings, dory fillets, basa fillets, mussels, crab sticks."
-        },
-        "meat": {
-          "name": "Meat & poultry",
-          "subtitle": "肉类家禽",
-          "examples": "Whole and cut chicken, sliced beef and lamb, sausages, marinated meats."
-        },
-        "chilled": {
-          "name": "Chilled & dry goods",
-          "subtitle": "冷藏与干货",
-          "examples": "Sauces, steamboat dips, cooking oil, packaging and disposable tableware."
-        }
-      }
+      "empty": "No product categories yet.",
+      "browseAll": "Browse all products"
     },
     "specials": {
       "title": "This week's offers",

@@ -1,17 +1,16 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { ProductRangeKey } from "@/lib/data/productRange";
 
-// Quote list state - product-range categories the visitor wants a quote for
+// Quote list state - names of the product categories the visitor wants a quote for
 interface QuoteListState {
-  categories: ProductRangeKey[];
+  categories: string[];
 }
 
 // Quote list actions
 interface QuoteListActions {
-  toggle: (key: ProductRangeKey) => void;
-  add: (key: ProductRangeKey) => void;
-  remove: (key: ProductRangeKey) => void;
+  toggle: (key: string) => void;
+  add: (key: string) => void;
+  remove: (key: string) => void;
   clear: () => void;
 }
 
