@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import ProtectedNavbar from "@/components/layout/ProtectedNavbar";
-import NewsletterFooter from "@/components/shared/NewsletterFooter";
+import SiteFooter from "@/components/shared/SiteFooter";
 import { useToast } from "@/components/ui/toast";
 import Breadcrumb from "@/components/shared/Breadcrumb";
 import {
@@ -73,8 +73,8 @@ export default function ContactUsPage() {
   };
 
   const inputClass =
-    "w-full px-4 py-3 bg-gray-100 rounded-lg text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#23429B]";
-  const labelClass = "block text-sm font-medium text-gray-700 mb-1.5";
+    "w-full px-4 py-3 bg-lb-paper rounded-xs text-sm text-lb-navy placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-lb-panel";
+  const labelClass = "block text-sm font-medium text-lb-muted mb-1.5";
 
   return (
     <div className="min-h-screen bg-white">
@@ -82,7 +82,7 @@ export default function ContactUsPage() {
 
       <div className="mx-auto px-4 lg:px-6 pt-4 lg:pt-6">
         <Breadcrumb
-          className="flex items-center gap-2 text-xs sm:text-sm text-gray-600"
+          className="flex items-center gap-2 text-xs sm:text-sm text-lb-muted"
           items={[
             { label: "Home", href: "/" },
             { label: "Contact Us" },
@@ -92,10 +92,10 @@ export default function ContactUsPage() {
 
       {/* Hero */}
       <div className="px-4 lg:px-6 py-10 lg:py-16 text-center">
-        <p className="text-[#C52129] text-sm font-semibold tracking-wider uppercase mb-3">
+        <p className="text-lb-red text-sm font-semibold tracking-wider uppercase mb-3">
           Contact Us
         </p>
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight max-w-3xl mx-auto">
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-lb-navy leading-tight max-w-3xl mx-auto">
           Get In Touch With Us For Further Information.
         </h1>
       </div>
@@ -202,7 +202,7 @@ export default function ContactUsPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center gap-2 bg-[#C52129] text-white px-6 py-3 rounded-full font-semibold hover:bg-[#a51b22] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+              className="inline-flex items-center gap-2 bg-lb-red text-white px-6 py-3 rounded-xs font-semibold hover:bg-lb-red-dark transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {submitting ? "Sending..." : "Send Message"}
               {!submitting && <Send className="w-4 h-4" />}
@@ -211,7 +211,7 @@ export default function ContactUsPage() {
 
           <div className="space-y-4 lg:space-y-0">
             {/* Support Hours — inline on mobile/tablet, overlay on lg+ */}
-            <div className="rounded-2xl bg-linear-to-b from-[#C52129] via-[#8B3A8F] to-[#23429B] p-5 text-white shadow-xl lg:hidden">
+            <div className="rounded-xs bg-lb-panel p-5 text-white shadow-xl lg:hidden">
               <h3 className="text-lg font-bold mb-3">Support Hours</h3>
               <div className="space-y-2.5">
                 <div className="flex justify-between items-center pb-2.5 border-b border-white/20">
@@ -230,7 +230,7 @@ export default function ContactUsPage() {
             </div>
 
             {/* Map */}
-            <div className="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+            <div className="bg-white rounded-xs overflow-hidden border border-lb-line shadow-sm">
               <div className="relative aspect-video lg:aspect-auto lg:h-[420px] w-full">
                 <iframe
                   title="LB Frozen Food location"
@@ -244,7 +244,7 @@ export default function ContactUsPage() {
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                 />
-                <div className="hidden lg:block absolute top-4 right-4 w-72 rounded-2xl bg-linear-to-b from-[#C52129] via-[#8B3A8F] to-[#23429B] p-5 text-white shadow-xl">
+                <div className="hidden lg:block absolute top-4 right-4 w-72 rounded-xs bg-lb-panel p-5 text-white shadow-xl">
                   <h3 className="text-lg font-bold mb-3">Support Hours</h3>
                   <div className="space-y-2.5">
                     <div className="flex justify-between items-center pb-2.5 border-b border-white/20">
@@ -263,10 +263,10 @@ export default function ContactUsPage() {
                 </div>
               </div>
               <div className="p-5">
-                <p className="text-sm font-semibold text-gray-900 mb-1">
+                <p className="text-sm font-semibold text-lb-navy mb-1">
                   LB Frozen Food Marketing Sdn. Bhd.
                 </p>
-                <p className="text-xs text-gray-600 mb-3 leading-relaxed">
+                <p className="text-xs text-lb-muted mb-3 leading-relaxed">
                   {BUSINESS_ADDRESS}
                 </p>
                 <a
@@ -275,7 +275,7 @@ export default function ContactUsPage() {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-[#23429B] hover:text-[#1a3478]"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-lb-panel hover:text-lb-navy-deep"
                 >
                   Get directions
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -293,37 +293,37 @@ export default function ContactUsPage() {
             <PopoverTrigger asChild>
               <button
                 type="button"
-                className="bg-gray-50 rounded-2xl p-8 text-center hover:shadow-md transition-shadow w-full"
+                className="bg-lb-paper rounded-xs p-8 text-center hover:shadow-md transition-shadow w-full"
               >
-                <div className="w-14 h-14 rounded-full bg-[#C52129] flex items-center justify-center mx-auto mb-4">
+                <div className="w-14 h-14 rounded-full bg-lb-red flex items-center justify-center mx-auto mb-4">
                   <Phone className="w-6 h-6 text-white" />
                 </div>
-                <p className="text-lg font-bold text-gray-900 mb-3">
+                <p className="text-lg font-bold text-lb-navy mb-3">
                   Call & WhatsApp
                 </p>
-                <p className="text-sm text-gray-600">{BUSINESS_PHONE}</p>
+                <p className="text-sm text-lb-muted">{BUSINESS_PHONE}</p>
               </button>
             </PopoverTrigger>
             <PopoverContent className="w-56 p-2" align="center">
               <a
                 href={`tel:${BUSINESS_PHONE.replace(/[^0-9]/g, "")}`}
-                className="flex items-center gap-3 px-3 py-2.5 rounded-md hover:bg-gray-100 transition-colors"
+                className="flex items-center gap-3 px-3 py-2.5 rounded-xs hover:bg-lb-paper transition-colors"
               >
-                <div className="w-8 h-8 rounded-full bg-[#C52129] flex items-center justify-center">
+                <div className="w-8 h-8 rounded-full bg-lb-red flex items-center justify-center">
                   <Phone className="w-4 h-4 text-white" />
                 </div>
-                <span className="text-sm font-medium text-gray-900">Call</span>
+                <span className="text-sm font-medium text-lb-navy">Call</span>
               </a>
               <a
                 href={`https://wa.me/6${BUSINESS_PHONE.replace(/[^0-9]/g, "")}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 px-3 py-2.5 rounded-md hover:bg-gray-100 transition-colors"
+                className="flex items-center gap-3 px-3 py-2.5 rounded-xs hover:bg-lb-paper transition-colors"
               >
                 <div className="w-8 h-8 rounded-full bg-[#25D366] flex items-center justify-center">
                   <MessageCircle className="w-4 h-4 text-white" />
                 </div>
-                <span className="text-sm font-medium text-gray-900">
+                <span className="text-sm font-medium text-lb-navy">
                   WhatsApp
                 </span>
               </a>
@@ -334,13 +334,13 @@ export default function ContactUsPage() {
             <PopoverTrigger asChild>
               <button
                 type="button"
-                className="bg-gray-50 rounded-2xl p-8 text-center hover:shadow-md transition-shadow w-full"
+                className="bg-lb-paper rounded-xs p-8 text-center hover:shadow-md transition-shadow w-full"
               >
-                <div className="w-14 h-14 rounded-full bg-[#23429B] flex items-center justify-center mx-auto mb-4">
+                <div className="w-14 h-14 rounded-full bg-lb-panel flex items-center justify-center mx-auto mb-4">
                   <Mail className="w-6 h-6 text-white" />
                 </div>
-                <p className="text-lg font-bold text-gray-900 mb-3">Email Us</p>
-                <p className="text-sm text-gray-600 break-all">
+                <p className="text-lg font-bold text-lb-navy mb-3">Email Us</p>
+                <p className="text-sm text-lb-muted break-all">
                   {BUSINESS_EMAIL}
                 </p>
               </button>
@@ -348,12 +348,12 @@ export default function ContactUsPage() {
             <PopoverContent className="w-56 p-2" align="center">
               <a
                 href={`mailto:${BUSINESS_EMAIL}`}
-                className="flex items-center gap-3 px-3 py-2.5 rounded-md hover:bg-gray-100 transition-colors"
+                className="flex items-center gap-3 px-3 py-2.5 rounded-xs hover:bg-lb-paper transition-colors"
               >
-                <div className="w-8 h-8 rounded-full bg-[#23429B] flex items-center justify-center">
+                <div className="w-8 h-8 rounded-full bg-lb-panel flex items-center justify-center">
                   <Mail className="w-4 h-4 text-white" />
                 </div>
-                <span className="text-sm font-medium text-gray-900">
+                <span className="text-sm font-medium text-lb-navy">
                   Mail App
                 </span>
               </a>
@@ -361,12 +361,12 @@ export default function ContactUsPage() {
                 href={`https://mail.google.com/mail/?view=cm&fs=1&to=${BUSINESS_EMAIL}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 px-3 py-2.5 rounded-md hover:bg-gray-100 transition-colors"
+                className="flex items-center gap-3 px-3 py-2.5 rounded-xs hover:bg-lb-paper transition-colors"
               >
                 <div className="w-8 h-8 rounded-full bg-[#EA4335] flex items-center justify-center">
                   <Mail className="w-4 h-4 text-white" />
                 </div>
-                <span className="text-sm font-medium text-gray-900">Gmail</span>
+                <span className="text-sm font-medium text-lb-navy">Gmail</span>
               </a>
               <button
                 type="button"
@@ -374,31 +374,31 @@ export default function ContactUsPage() {
                   navigator.clipboard.writeText(BUSINESS_EMAIL);
                   showToast("Email copied to clipboard", "success");
                 }}
-                className="flex items-center gap-3 px-3 py-2.5 rounded-md hover:bg-gray-100 transition-colors w-full text-left"
+                className="flex items-center gap-3 px-3 py-2.5 rounded-xs hover:bg-lb-paper transition-colors w-full text-left"
               >
-                <div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center">
-                  <Copy className="w-4 h-4 text-gray-700" />
+                <div className="w-8 h-8 rounded-full bg-lb-line flex items-center justify-center">
+                  <Copy className="w-4 h-4 text-lb-muted" />
                 </div>
-                <span className="text-sm font-medium text-gray-900">
+                <span className="text-sm font-medium text-lb-navy">
                   Copy email
                 </span>
               </button>
             </PopoverContent>
           </Popover>
 
-          <div className="bg-gray-50 rounded-2xl p-8 text-center">
-            <div className="w-14 h-14 rounded-full bg-[#C52129] flex items-center justify-center mx-auto mb-4">
+          <div className="bg-lb-paper rounded-xs p-8 text-center">
+            <div className="w-14 h-14 rounded-full bg-lb-red flex items-center justify-center mx-auto mb-4">
               <Home className="w-6 h-6 text-white" />
             </div>
-            <p className="text-lg font-bold text-gray-900 mb-3">Address</p>
-            <p className="text-sm text-gray-600 leading-relaxed">
+            <p className="text-lg font-bold text-lb-navy mb-3">Address</p>
+            <p className="text-sm text-lb-muted leading-relaxed">
               {BUSINESS_ADDRESS}
             </p>
           </div>
         </div>
       </div>
 
-      <NewsletterFooter />
+      <SiteFooter />
     </div>
   );
 }

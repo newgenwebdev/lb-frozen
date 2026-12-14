@@ -63,12 +63,7 @@ export default function AboutSection() {
         </div>
 
         {/* Who we supply */}
-        <h3
-          id={SECTION_IDS.customers}
-          className="scroll-mt-24 mt-14 mb-4 text-base font-bold text-lb-navy"
-        >
-          {tc("title")}
-        </h3>
+        <h3 className="mt-14 mb-4 text-base font-bold text-lb-navy">{tc("title")}</h3>
         <ul className="flex flex-wrap gap-2.5">
           {CUSTOMER_TYPES.map((key) => (
             <li

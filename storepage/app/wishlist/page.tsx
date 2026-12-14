@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Heart, Trash2, ShoppingCart, ArrowLeft } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import ProtectedNavbar from "@/components/layout/ProtectedNavbar";
-import NewsletterFooter from "@/components/shared/NewsletterFooter";
+import SiteFooter from "@/components/shared/SiteFooter";
 import { useWishlist, WishlistItem } from "@/lib/WishlistContext";
 import { useCartContext } from "@/lib/CartContext";
 import { useAuthContext } from "@/lib/AuthContext";
@@ -64,21 +64,21 @@ export default function WishlistPage() {
       <div className="min-h-screen bg-white">
         <ProtectedNavbar />
         <div className=" mx-auto px-4 py-16 text-center">
-          <Heart className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">
+          <Heart className="w-16 h-16 text-lb-steel mx-auto mb-4" />
+          <h1 className="text-2xl font-bold text-lb-navy mb-2">
             Your wishlist is empty
           </h1>
-          <p className="text-gray-600 mb-6">
+          <p className="text-lb-muted mb-6">
             Start adding your favorite items to keep track of them.
           </p>
           <Link
             href="/products"
-            className="inline-flex items-center gap-2 bg-[#23429B] text-white px-6 py-3 rounded-full font-semibold hover:bg-[#1a3178] transition-colors"
+            className="inline-flex items-center gap-2 bg-lb-panel text-white px-6 py-3 rounded-xs font-semibold hover:bg-lb-navy-deep transition-colors"
           >
             Browse Products
           </Link>
         </div>
-        <NewsletterFooter />
+        <SiteFooter />
       </div>
     );
   }
@@ -93,15 +93,15 @@ export default function WishlistPage() {
           <div className="flex items-center gap-4">
             <button
               onClick={() => router.back()}
-              className="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm hover:bg-gray-50 transition-colors"
+              className="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm hover:bg-lb-paper transition-colors"
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
             <div>
-              <h1 className="text-2xl lg:text-3xl font-bold text-gray-900">
+              <h1 className="text-2xl lg:text-3xl font-bold text-lb-navy">
                 My Wishlist
               </h1>
-              <p className="text-gray-600">
+              <p className="text-lb-muted">
                 {items.length} {items.length === 1 ? "item" : "items"}
               </p>
             </div>
@@ -124,13 +124,13 @@ export default function WishlistPage() {
             {[...Array(4)].map((_, i) => (
               <div
                 key={i}
-                className="bg-white rounded-2xl overflow-hidden shadow-sm animate-pulse"
+                className="bg-white rounded-xs overflow-hidden shadow-sm animate-pulse"
               >
-                <div className="aspect-square bg-gray-200"></div>
+                <div className="aspect-square bg-lb-line"></div>
                 <div className="p-4">
-                  <div className="h-5 bg-gray-200 rounded mb-2 w-3/4"></div>
-                  <div className="h-4 bg-gray-200 rounded mb-3 w-1/2"></div>
-                  <div className="h-10 bg-gray-200 rounded"></div>
+                  <div className="h-5 bg-lb-line rounded mb-2 w-3/4"></div>
+                  <div className="h-4 bg-lb-line rounded mb-3 w-1/2"></div>
+                  <div className="h-10 bg-lb-line rounded"></div>
                 </div>
               </div>
             ))}
@@ -138,19 +138,19 @@ export default function WishlistPage() {
         ) : items.length === 0 ? (
           // Empty state
           <div className="text-center py-16">
-            <div className="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
-              <Heart className="w-12 h-12 text-gray-300" />
+            <div className="w-24 h-24 bg-lb-paper rounded-full flex items-center justify-center mx-auto mb-6">
+              <Heart className="w-12 h-12 text-lb-steel" />
             </div>
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+            <h2 className="text-xl font-semibold text-lb-navy mb-2">
               Your wishlist is empty
             </h2>
-            <p className="text-gray-600 mb-6 max-w-md mx-auto">
+            <p className="text-lb-muted mb-6 max-w-md mx-auto">
               Start adding items you love by clicking the heart icon on any
               product.
             </p>
             <Link
               href="/products"
-              className="inline-flex items-center gap-2 bg-[#23429B] text-white px-6 py-3 rounded-full font-semibold hover:bg-[#1a3178] transition-colors"
+              className="inline-flex items-center gap-2 bg-lb-panel text-white px-6 py-3 rounded-xs font-semibold hover:bg-lb-navy-deep transition-colors"
             >
               Browse Products
             </Link>
@@ -171,16 +171,16 @@ export default function WishlistPage() {
               return (
                 <div
                   key={item.id}
-                  className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow group"
+                  className="bg-white rounded-xs overflow-hidden shadow-sm hover:shadow-lg transition-shadow group"
                 >
                   {/* Product Image */}
                   <Link
                     href={`/product/${item.handle}`}
                     className="block relative"
                   >
-                    <div className="relative aspect-square bg-gray-50">
+                    <div className="relative aspect-square bg-lb-paper">
                       {discount > 0 && (
-                        <div className="absolute top-3 left-3 bg-[#C52129] text-white text-xs font-semibold px-3 py-1 rounded-full z-10">
+                        <div className="absolute top-3 left-3 bg-lb-red text-white text-xs font-semibold px-3 py-1 rounded-xs z-10">
                           {discount}% OFF
                         </div>
                       )}
@@ -209,7 +209,7 @@ export default function WishlistPage() {
                           className="object-contain p-4"
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-gray-400">
+                        <div className="w-full h-full flex items-center justify-center text-lb-steel">
                           No Image
                         </div>
                       )}
@@ -219,24 +219,24 @@ export default function WishlistPage() {
                   {/* Product Info */}
                   <div className="p-4">
                     <Link href={`/product/${item.handle}`}>
-                      <h3 className="font-semibold text-gray-900 mb-1 line-clamp-2 hover:text-[#23429B] transition-colors">
+                      <h3 className="font-semibold text-lb-navy mb-1 line-clamp-2 hover:text-lb-panel transition-colors">
                         {item.title}
                       </h3>
                     </Link>
 
                     {item.variant_title && item.variant_title !== "Default" && (
-                      <p className="text-sm text-gray-500 mb-2">
+                      <p className="text-sm text-lb-muted mb-2">
                         {item.variant_title}
                       </p>
                     )}
 
                     <div className="flex items-baseline gap-2 mb-4">
-                      <span className="text-xl font-bold text-gray-900">
+                      <span className="text-xl font-bold text-lb-navy">
                         RM{(item.price / 100).toFixed(2)}
                       </span>
                       {item.original_price &&
                         item.original_price > item.price && (
-                          <span className="text-sm text-gray-400 line-through">
+                          <span className="text-sm text-lb-steel line-through">
                             RM{(item.original_price / 100).toFixed(2)}
                           </span>
                         )}
@@ -246,10 +246,10 @@ export default function WishlistPage() {
                     <button
                       onClick={() => handleAddToCart(item)}
                       disabled={addingToCart === item.product_id}
-                      className="w-full flex items-center justify-center gap-2 text-white py-2.5 rounded-full font-medium hover:bg-[#1a3178] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full flex items-center justify-center gap-2 text-white py-2.5 rounded-xs font-medium hover:bg-lb-navy-deep transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                       style={{
                         background:
-                          "linear-gradient(to right, #23429B, #C52129)",
+                          "#E8453C",
                       }}
                     >
                       {addingToCart === item.product_id ? (
@@ -273,7 +273,7 @@ export default function WishlistPage() {
           <div className="mt-12 text-center">
             <Link
               href="/products"
-              className="inline-flex items-center gap-2 text-[#23429B] font-medium hover:underline"
+              className="inline-flex items-center gap-2 text-lb-panel font-medium hover:underline"
             >
               <ArrowLeft className="w-4 h-4" />
               Continue Shopping
@@ -282,15 +282,15 @@ export default function WishlistPage() {
         )}
       </div>
 
-      <NewsletterFooter />
+      <SiteFooter />
 
       {/* Clear All Confirmation Dialog */}
       <Dialog open={clearAllDialogOpen} onOpenChange={setClearAllDialogOpen}>
-        <DialogContent className="sm:max-w-md p-0 rounded-2xl overflow-hidden">
+        <DialogContent className="sm:max-w-md p-0 rounded-xs overflow-hidden">
           <DialogTitle className="sr-only">Clear wishlist confirmation</DialogTitle>
           <button
             onClick={() => setClearAllDialogOpen(false)}
-            className="absolute right-4 top-4 text-gray-400 hover:text-gray-600 z-10"
+            className="absolute right-4 top-4 text-lb-steel hover:text-lb-muted z-10"
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -303,8 +303,8 @@ export default function WishlistPage() {
               <Heart className="w-10 h-10 text-red-500" />
             </div>
 
-            <h2 className="text-xl font-bold text-gray-900 mb-2">Clear your wishlist?</h2>
-            <p className="text-gray-500 mb-6">
+            <h2 className="text-xl font-bold text-lb-navy mb-2">Clear your wishlist?</h2>
+            <p className="text-lb-muted mb-6">
               Are you sure you want to remove all {items.length} items from your wishlist? This action cannot be undone.
             </p>
 
@@ -312,7 +312,7 @@ export default function WishlistPage() {
               <button
                 onClick={handleClearAll}
                 disabled={clearing}
-                className="w-full py-3.5 rounded-full font-medium text-white bg-red-600 hover:bg-red-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="w-full py-3.5 rounded-xs font-medium text-white bg-red-600 hover:bg-red-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {clearing ? (
                   <>
@@ -326,7 +326,7 @@ export default function WishlistPage() {
               <button
                 onClick={() => setClearAllDialogOpen(false)}
                 disabled={clearing}
-                className="w-full py-3.5 rounded-full font-medium text-gray-700 border border-gray-300 hover:bg-gray-50 transition-colors disabled:opacity-50"
+                className="w-full py-3.5 rounded-xs font-medium text-lb-muted border border-lb-line hover:bg-lb-paper transition-colors disabled:opacity-50"
               >
                 Cancel
               </button>

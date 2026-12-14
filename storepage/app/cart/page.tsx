@@ -204,8 +204,8 @@ export default function CartPage() {
     return (
       <div className="flex items-center justify-center min-h-100">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#23429B] mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading cart...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-lb-panel mx-auto mb-4"></div>
+          <p className="text-lb-muted">Loading cart...</p>
         </div>
       </div>
     );
@@ -227,14 +227,14 @@ export default function CartPage() {
       {/* Border vertical yang nyambung dari navbar */}
       <div className="hidden lg:block absolute left-0 right-0 top-0 bottom-0 mx-auto pr-6">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 h-full">
-          <div className="lg:col-span-2 border-r border-gray-200" />
+          <div className="lg:col-span-2 border-r border-lb-line" />
         </div>
       </div>
 
       {/* Content */}
-      <div className="relative mx-auto px-4 lg:px-0 lg:pr-6 pt-4">
+      <div className="relative mx-auto px-4 lg:px-0 lg:pr-6 pt-4 pb-12 lg:pb-16">
         <div className="flex items-center align-middle justify-between mb-6 lg:mb-8 lg:ml-10 lg:mr-8">
-          <h1 className="text-xl lg:text-3xl font-bold text-gray-900">
+          <h1 className="text-xl lg:text-3xl font-bold text-lb-navy">
             Your cart ({cartItems.length} items)
           </h1>
           {cartItems.length > 0 && (
@@ -251,7 +251,7 @@ export default function CartPage() {
         {cartItems.length === 0 ? (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
             {/* Left Column - Empty Cart Illustration */}
-            <div className="lg:col-span-2 lg:border lg:border-gray-200 flex flex-col items-center justify-center py-16 lg:py-24">
+            <div className="lg:col-span-2 lg:border lg:border-lb-line flex flex-col items-center justify-center py-16 lg:py-24">
               <Image
                 src="/illustration-cart-empty.png"
                 alt="Empty cart"
@@ -259,11 +259,11 @@ export default function CartPage() {
                 height={200}
                 className="mb-6"
               />
-              <h2 className="text-xl lg:text-2xl font-bold text-gray-900 mb-2">No products yet</h2>
-              <p className="text-gray-500 mb-6">Added products will appear here</p>
+              <h2 className="text-xl lg:text-2xl font-bold text-lb-navy mb-2">No products yet</h2>
+              <p className="text-lb-muted mb-6">Added products will appear here</p>
               <button
                 onClick={() => router.push("/")}
-                className="border border-gray-300 text-gray-700 px-6 py-2.5 rounded-full hover:bg-gray-50 transition-colors font-medium"
+                className="border border-lb-line text-lb-muted px-6 py-2.5 rounded-xs hover:bg-lb-paper transition-colors font-medium"
               >
                 Explore products
               </button>
@@ -271,19 +271,19 @@ export default function CartPage() {
 
             {/* Right Column - Order Summary */}
             <div className="lg:col-span-1">
-              <div className="bg-gray-50 rounded-2xl p-4 lg:p-6 sticky top-4">
+              <div className="bg-lb-paper rounded-xs p-4 lg:p-6 sticky top-4">
                 {/* Shipping Address - Only show if authenticated and has addresses */}
                 {isAuthenticated && customer?.addresses && customer.addresses.length > 0 && (
-                  <div className="flex items-start gap-3 pb-4 border-b border-gray-200 mb-4">
-                    <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center border border-gray-200">
-                      <svg className="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="flex items-start gap-3 pb-4 border-b border-lb-line mb-4">
+                    <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center border border-lb-line">
+                      <svg className="w-5 h-5 text-lb-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                       </svg>
                     </div>
                     <div className="flex-1">
-                      <p className="font-medium text-gray-900">Shipping to</p>
-                      <p className="text-sm text-gray-500">
+                      <p className="font-medium text-lb-navy">Shipping to</p>
+                      <p className="text-sm text-lb-muted">
                         {(() => {
                           const defaultAddress = customer.addresses.find(a => a.is_default_shipping) || customer.addresses[0];
                           const parts = [
@@ -295,7 +295,7 @@ export default function CartPage() {
                         })()}
                       </p>
                     </div>
-                    <button className="text-gray-400">
+                    <button className="text-lb-steel">
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                       </svg>
@@ -305,15 +305,15 @@ export default function CartPage() {
 
                 {/* Order Summary */}
                 <div className={isAuthenticated && customer?.addresses && customer.addresses.length > 0 ? "" : "pt-0"}>
-                  <h3 className="font-semibold text-gray-900 mb-4">Order summary</h3>
+                  <h3 className="font-semibold text-lb-navy mb-4">Order summary</h3>
                   
                   <div className="space-y-3 text-sm">
                     <div className="flex justify-between">
-                      <span className="text-gray-500">Subtotal (0 items)</span>
+                      <span className="text-lb-muted">Subtotal (0 items)</span>
                       <span className="font-medium">RM0.00</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-gray-500 flex items-center gap-1">
+                      <span className="text-lb-muted flex items-center gap-1">
                         Savings
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <circle cx="12" cy="12" r="10" strokeWidth={1.5} />
@@ -324,26 +324,26 @@ export default function CartPage() {
                     </div>
                     {/* HIDDEN_SHIPPING: see other HIDDEN_SHIPPING blocks in this file. */}
                     {false && (
-                      <div className="flex justify-between border-t border-gray-200 pt-3">
-                        <span className="text-gray-500">Shipping</span>
+                      <div className="flex justify-between border-t border-lb-line pt-3">
+                        <span className="text-lb-muted">Shipping</span>
                         <span className="font-medium text-green-600">RM0</span>
                       </div>
                     )}
                   </div>
 
-                  <div className="flex justify-between items-center mt-4 pt-4 border-t border-gray-200">
-                    <span className="font-semibold text-gray-900">Estimated total</span>
-                    <span className="text-xl font-bold text-[#23429B]">RM0.00</span>
+                  <div className="flex justify-between items-center mt-4 pt-4 border-t border-lb-line">
+                    <span className="font-semibold text-lb-navy">Estimated total</span>
+                    <span className="text-xl font-bold text-lb-panel">RM0.00</span>
                   </div>
 
                   <button
                     disabled
-                    className="w-full mt-4 py-3.5 rounded-full font-medium text-white bg-linear-to-r from-[#23429B] to-[#C52129] opacity-50 cursor-not-allowed"
+                    className="w-full mt-4 py-3.5 rounded-xs font-medium text-white bg-lb-red opacity-50 cursor-not-allowed"
                   >
                     Proceed to Checkout
                   </button>
 
-                  <p className="text-xs text-gray-500 text-center mt-3 flex items-center justify-center gap-1">
+                  <p className="text-xs text-lb-muted text-center mt-3 flex items-center justify-center gap-1">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <circle cx="12" cy="12" r="10" strokeWidth={1.5} />
                       <path strokeLinecap="round" strokeWidth={1.5} d="M12 16v-4m0-4h.01" />
@@ -353,18 +353,18 @@ export default function CartPage() {
                 </div>
 
                 {/* Premium Member Banner */}
-                <div className="mt-6 bg-linear-to-r from-[#8B1538] to-[#C52129] rounded-2xl p-4 text-white relative overflow-hidden">
+                <div className="mt-6 bg-lb-panel rounded-xs p-4 text-white relative overflow-hidden">
                   <div className="absolute top-0 right-0 w-24 h-24 opacity-20">
                     <svg viewBox="0 0 100 100" fill="currentColor">
                       <circle cx="80" cy="20" r="60" />
                     </svg>
                   </div>
-                  <span className="inline-block bg-yellow-400 text-yellow-900 text-xs font-semibold px-3 py-1 rounded-full mb-2">
+                  <span className="inline-block bg-yellow-400 text-yellow-900 text-xs font-semibold px-3 py-1 rounded-xs mb-2">
                     Premium member
                   </span>
                   <h4 className="font-semibold mb-1">Save more with LB Frozen Premium</h4>
                   <p className="text-sm text-white/80 mb-3">More discount, more benefits, just for you</p>
-                  <button className="bg-white text-gray-900 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-100 transition-colors">
+                  <button className="bg-white text-lb-navy px-4 py-2 rounded-xs text-sm font-medium hover:bg-lb-paper transition-colors">
                     Learn more
                   </button>
                 </div>
@@ -374,7 +374,7 @@ export default function CartPage() {
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
             {/* Left Column - Cart Items */}
-            <div className="lg:col-span-2 lg:border lg:border-gray-200">
+            <div className="lg:col-span-2 lg:border lg:border-lb-line">
               <div className="space-y-6 px-4 py-4 lg:px-6 lg:py-6">
                 {cartItems.map((item) => {
                   const variant = item.variant;
@@ -391,10 +391,10 @@ export default function CartPage() {
                   return (
                     <div
                       key={item.id}
-                      className="flex items-start lg:items-center gap-3 lg:gap-6 bg-white lg:bg-transparent p-4 lg:p-0 rounded-2xl lg:rounded-none border lg:border-0 border-gray-200"
+                      className="flex items-start lg:items-center gap-3 lg:gap-6 bg-white lg:bg-transparent p-4 lg:p-0 rounded-xs lg:rounded-none border lg:border-0 border-lb-line"
                     >
                       {/* Product Image */}
-                      <div className="w-20 h-20 lg:w-65 lg:h-50 bg-gray-100 rounded-2xl lg:rounded-3xl flex items-center justify-center shrink-0 overflow-hidden">
+                      <div className="w-20 h-20 lg:w-65 lg:h-50 bg-lb-paper rounded-xs lg:rounded-xs flex items-center justify-center shrink-0 overflow-hidden">
                         {product?.thumbnail ? (
                           <Image
                             src={product.thumbnail}
@@ -404,20 +404,20 @@ export default function CartPage() {
                             className="object-contain"
                           />
                         ) : (
-                          <div className="text-gray-400 text-xs lg:text-sm">No Image</div>
+                          <div className="text-lb-steel text-xs lg:text-sm">No Image</div>
                         )}
                       </div>
 
                       {/* Product Details */}
                       <div className="flex-1 flex flex-col justify-between min-h-20 lg:min-h-50">
                         <div>
-                          <h3 className="text-base lg:text-xl font-semibold text-gray-900 mb-2 lg:mb-4">
+                          <h3 className="text-base lg:text-xl font-semibold text-lb-navy mb-2 lg:mb-4">
                             {item.title}
                           </h3>
                           
                           {/* Variant Info */}
                           {variant?.title && variant.title !== "Default Variant" && (
-                            <div className="px-3 lg:px-4 py-2 lg:py-2.5 border border-gray-300 rounded-full text-xs lg:text-sm bg-white inline-block">
+                            <div className="px-3 lg:px-4 py-2 lg:py-2.5 border border-lb-line rounded-xs text-xs lg:text-sm bg-white inline-block">
                               {variant.title}
                             </div>
                           )}
@@ -427,7 +427,7 @@ export default function CartPage() {
                         <div className="flex items-center justify-between mt-auto">
                           {/* Price */}
                           <div>
-                            <div className="text-lg lg:text-2xl font-bold text-gray-900 mb-0.5 lg:mb-1">
+                            <div className="text-lg lg:text-2xl font-bold text-lb-navy mb-0.5 lg:mb-1">
                               RM{(unitPrice / 100).toFixed(2)}
                             </div>
                             {originalPrice > unitPrice && (
@@ -447,9 +447,9 @@ export default function CartPage() {
                             {item.quantity > 1 ? (
                               <button 
                                 onClick={() => handleQuantityChange(item.id, item.quantity - 1)}
-                                className="w-8 h-8 lg:w-10 lg:h-10 bg-gray-100 rounded-lg lg:rounded-xl flex items-center justify-center hover:bg-gray-200 transition-colors"
+                                className="w-8 h-8 lg:w-10 lg:h-10 bg-lb-paper rounded-xs lg:rounded-xs flex items-center justify-center hover:bg-lb-line transition-colors"
                               >
-                                <span className="text-lg lg:text-xl text-gray-600">−</span>
+                                <span className="text-lg lg:text-xl text-lb-muted">−</span>
                               </button>
                             ) : (
                               <button
@@ -459,7 +459,7 @@ export default function CartPage() {
                                   price: unitPrice,
                                   image: product?.thumbnail,
                                 })}
-                                className="w-8 h-8 lg:w-10 lg:h-10 bg-red-50 rounded-lg lg:rounded-xl flex items-center justify-center hover:bg-red-100 transition-colors"
+                                className="w-8 h-8 lg:w-10 lg:h-10 bg-red-50 rounded-xs lg:rounded-xs flex items-center justify-center hover:bg-red-100 transition-colors"
                               >
                                 <svg className="w-4 h-4 lg:w-5 lg:h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -471,9 +471,9 @@ export default function CartPage() {
                             </span>
                             <button 
                               onClick={() => handleQuantityChange(item.id, item.quantity + 1)}
-                              className="w-8 h-8 lg:w-10 lg:h-10 bg-gray-100 rounded-lg lg:rounded-xl flex items-center justify-center hover:bg-gray-200 transition-colors"
+                              className="w-8 h-8 lg:w-10 lg:h-10 bg-lb-paper rounded-xs lg:rounded-xs flex items-center justify-center hover:bg-lb-line transition-colors"
                             >
-                              <span className="text-lg lg:text-xl text-gray-600">+</span>
+                              <span className="text-lg lg:text-xl text-lb-muted">+</span>
                             </button>
                           </div>
                         </div>
@@ -486,17 +486,17 @@ export default function CartPage() {
 
           {/* Right Column - Order Summary */}
           <div className="lg:col-span-1">
-            <div className="bg-gray-50 rounded-2xl p-3 lg:p-4 mb-4">
+            <div className="bg-lb-paper rounded-xs p-3 lg:p-4 mb-4">
               {/* Shipping Address - Only show if authenticated and has addresses */}
               {isAuthenticated && customer?.addresses && customer.addresses.length > 0 && (
-                <div className="bg-white rounded-2xl p-4 mb-4">
+                <div className="bg-white rounded-xs p-4 mb-4">
                   <button
                     onClick={() => setIsShippingOpen(!isShippingOpen)}
                     className="w-full flex items-start gap-3 text-left"
                   >
-                    <div className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center shrink-0 mt-1">
+                    <div className="w-10 h-10 bg-lb-paper rounded-full flex items-center justify-center shrink-0 mt-1">
                       <svg
-                        className="w-5 h-5 text-gray-700"
+                        className="w-5 h-5 text-lb-muted"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -517,11 +517,11 @@ export default function CartPage() {
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center justify-between">
-                        <h3 className="font-semibold text-gray-900">
+                        <h3 className="font-semibold text-lb-navy">
                           Shipping to
                         </h3>
                         <svg
-                          className={`w-5 h-5 text-gray-400 transition-transform ${
+                          className={`w-5 h-5 text-lb-steel transition-transform ${
                             isShippingOpen ? "rotate-180" : ""
                           }`}
                           fill="none"
@@ -536,7 +536,7 @@ export default function CartPage() {
                           />
                         </svg>
                       </div>
-                      <p className="text-sm text-gray-600 mt-1">
+                      <p className="text-sm text-lb-muted mt-1">
                         {(() => {
                           const defaultAddress = customer.addresses.find(a => a.is_default_shipping) || customer.addresses[0];
                           const parts = [
@@ -554,15 +554,15 @@ export default function CartPage() {
 
               {/* Promo Code Section - Members Only */}
               {isAuthenticated ? (
-                <div className="bg-gray-50 rounded-2xl p-4 mb-4">
-                  <h3 className="font-semibold text-gray-900 mb-3">Member Exclusive Promo</h3>
-                  <p className="text-sm text-gray-600 mb-3">
+                <div className="bg-lb-paper rounded-xs p-4 mb-4">
+                  <h3 className="font-semibold text-lb-navy mb-3">Member Exclusive Promo</h3>
+                  <p className="text-sm text-lb-muted mb-3">
                     Click below to automatically apply the best available membership promo to your cart
                   </p>
                   <button
                     onClick={applyPromo}
                     disabled={applyingPromo || appliedPromo}
-                    className="w-full px-6 py-2.5 bg-[#23429B] text-white rounded-lg font-medium hover:bg-[#1a3275] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    className="w-full px-6 py-2.5 bg-lb-panel text-white rounded-xs font-medium hover:bg-lb-navy-deep disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                   >
                     {applyingPromo ? 'Applying...' : appliedPromo ? 'Promo Applied ✓' : 'Apply Member Promo'}
                   </button>
@@ -570,7 +570,7 @@ export default function CartPage() {
                     <p className="text-red-500 text-sm mt-2">{promoError}</p>
                   )}
                   {appliedPromo && (
-                    <div className="bg-green-50 border border-green-200 rounded-lg p-3 mt-3">
+                    <div className="bg-green-50 border border-green-200 rounded-xs p-3 mt-3">
                       <div className="flex justify-between items-center">
                         <div>
                           <p className="text-green-800 font-medium">{appliedPromo.code}</p>
@@ -592,21 +592,21 @@ export default function CartPage() {
                   )}
                 </div>
               ) : (
-                <div className="bg-blue-50 border border-blue-200 rounded-2xl p-4 mb-4">
+                <div className="bg-lb-paper border border-lb-sky rounded-xs p-4 mb-4">
                   <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center shrink-0">
-                      <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div className="w-10 h-10 bg-lb-sky/40 rounded-full flex items-center justify-center shrink-0">
+                      <svg className="w-5 h-5 text-lb-cold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1" />
                       </svg>
                     </div>
                     <div className="flex-1">
-                      <h3 className="font-semibold text-blue-900 mb-1">Exclusive Member Perks</h3>
-                      <p className="text-blue-700 text-sm mb-3">
+                      <h3 className="font-semibold text-lb-panel mb-1">Exclusive Member Perks</h3>
+                      <p className="text-lb-cold text-sm mb-3">
                         Join our membership to unlock promo codes and special discounts on your favorite products.
                       </p>
                       <button
                         onClick={() => router.push('/login?redirect=/cart')}
-                        className="inline-flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors"
+                        className="inline-flex items-center gap-2 bg-lb-panel text-white px-4 py-2 rounded-xs text-sm font-medium hover:bg-lb-navy-deep transition-colors"
                       >
                         Join Membership
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -625,13 +625,13 @@ export default function CartPage() {
               />
 
               {/* Order Summary */}
-              <div className="bg-white rounded-2xl p-6">
-                <h3 className="font-bold text-gray-900 text-lg mb-6">
+              <div className="bg-white rounded-xs p-6">
+                <h3 className="font-bold text-lb-navy text-lg mb-6">
                   Order summary
                 </h3>
 
                 <div className="space-y-4 mb-4">
-                  <div className="flex justify-between text-gray-700">
+                  <div className="flex justify-between text-lb-muted">
                     <span>Subtotal ({cartItems.length} items)</span>
                     <span className="font-medium">RM{(subtotal / 100).toFixed(2)}</span>
                   </div>
@@ -645,12 +645,12 @@ export default function CartPage() {
                     </div>
                   )}
 
-                  <div className="border-t border-dotted border-gray-300 my-4"></div>
+                  <div className="border-t border-dotted border-lb-line my-4"></div>
 
                   {/* HIDDEN_SHIPPING: client handles delivery manually offline,
                       so no shipping cost is shown. Restore by flipping the flag. */}
                   {false && (
-                    <div className="flex justify-between text-gray-700">
+                    <div className="flex justify-between text-lb-muted">
                       <span>Shipping</span>
                       <span className="font-medium text-green-600">
                         Free
@@ -659,12 +659,12 @@ export default function CartPage() {
                   )}
                 </div>
 
-                <div className="border-t border-dotted border-gray-300 pt-4 mb-6">
+                <div className="border-t border-dotted border-lb-line pt-4 mb-6">
                   <div className="flex justify-between items-center">
-                    <span className="text-gray-700 font-semibold">
+                    <span className="text-lb-muted font-semibold">
                       Estimated total
                     </span>
-                    <span className="text-2xl font-bold text-[#23429B]">
+                    <span className="text-2xl font-bold text-lb-panel">
                       RM{(total / 100).toFixed(2)}
                     </span>
                   </div>
@@ -675,15 +675,15 @@ export default function CartPage() {
                   onClick={() => {
                     router.push("/checkout");
                   }}
-                  className="w-full py-3.5 rounded-full font-semibold text-white mb-3"
+                  className="w-full py-3.5 rounded-xs font-semibold text-white mb-3"
                   style={{
-                    background: "linear-gradient(to bottom, #23429B, #C52129)",
+                    background: "#E8453C",
                   }}
                 >
                   Proceed to Checkout
                 </button>
 
-                <div className="flex items-start gap-2 text-xs text-gray-500">
+                <div className="flex items-start gap-2 text-xs text-lb-muted">
                   <svg
                     className="w-4 h-4 shrink-0 mt-0.5"
                     fill="currentColor"
@@ -704,14 +704,14 @@ export default function CartPage() {
 
             {/* Premium Banner */}
             <div
-              className="mt-4 rounded-2xl p-6 relative overflow-hidden"
+              className="mt-4 rounded-xs p-6 relative overflow-hidden"
               style={{
                 background:
-                  "linear-gradient(135deg, #23429B 0%, #8B3A8F 50%, #C52129 100%)",
+                  "#1D5EA8",
               }}
             >
               <div className="relative z-10">
-                <div className="inline-block bg-yellow-400 text-gray-900 text-xs font-bold px-3 py-1 rounded-full mb-3">
+                <div className="inline-block bg-yellow-400 text-lb-navy text-xs font-bold px-3 py-1 rounded-xs mb-3">
                   Premium member
                 </div>
                 <h4 className="text-white font-bold text-lg mb-1">
@@ -720,7 +720,7 @@ export default function CartPage() {
                 <p className="text-white/80 text-sm mb-4">
                   More discount, more benefits, just for you
                 </p>
-                <button className="bg-white text-gray-900 px-6 py-2 rounded-full text-sm font-semibold hover:bg-gray-100 transition-colors">
+                <button className="bg-white text-lb-navy px-6 py-2 rounded-xs text-sm font-semibold hover:bg-lb-paper transition-colors">
                   Learn more
                 </button>
               </div>
@@ -736,13 +736,13 @@ export default function CartPage() {
 
       {/* Remove Item Dialog */}
       <Dialog open={removeDialogOpen} onOpenChange={setRemoveDialogOpen}>
-        <DialogContent className="sm:max-w-md p-6 rounded-3xl">
+        <DialogContent className="sm:max-w-md p-6 rounded-xs">
           <DialogTitle className="sr-only">Remove item from cart</DialogTitle>
           <div className="flex flex-col items-center text-center">
             {/* Close Button */}
             <button
               onClick={() => setRemoveDialogOpen(false)}
-              className="absolute right-4 top-4 text-gray-400 hover:text-gray-600"
+              className="absolute right-4 top-4 text-lb-steel hover:text-lb-muted"
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -761,15 +761,15 @@ export default function CartPage() {
             </div>
 
             {/* Title */}
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">Remove item from cart?</h2>
-            <p className="text-gray-500 mb-6">
+            <h2 className="text-2xl font-bold text-lb-navy mb-2">Remove item from cart?</h2>
+            <p className="text-lb-muted mb-6">
               Remove this item? You can add it again later if you change your mind.
             </p>
 
             {/* Product Info */}
             {itemToRemove && (
-              <div className="w-full bg-gray-50 rounded-2xl p-4 flex items-center gap-4 mb-6">
-                <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center overflow-hidden shrink-0">
+              <div className="w-full bg-lb-paper rounded-xs p-4 flex items-center gap-4 mb-6">
+                <div className="w-16 h-16 bg-white rounded-xs flex items-center justify-center overflow-hidden shrink-0">
                   {itemToRemove.image ? (
                     <Image
                       src={itemToRemove.image}
@@ -779,12 +779,12 @@ export default function CartPage() {
                       className="object-contain"
                     />
                   ) : (
-                    <div className="text-gray-400 text-xs">No Image</div>
+                    <div className="text-lb-steel text-xs">No Image</div>
                   )}
                 </div>
                 <div className="text-left">
-                  <p className="font-medium text-gray-900 line-clamp-1">{itemToRemove.title}</p>
-                  <p className="text-lg font-bold text-gray-900">RM{(itemToRemove.price / 100).toFixed(2)}</p>
+                  <p className="font-medium text-lb-navy line-clamp-1">{itemToRemove.title}</p>
+                  <p className="text-lg font-bold text-lb-navy">RM{(itemToRemove.price / 100).toFixed(2)}</p>
                 </div>
               </div>
             )}
@@ -793,13 +793,13 @@ export default function CartPage() {
             <div className="w-full space-y-3">
               <button
                 onClick={() => itemToRemove && handleRemoveItem(itemToRemove.id)}
-                className="w-full py-3.5 rounded-full font-medium text-white bg-[#C52129] hover:bg-[#a51b22] transition-colors"
+                className="w-full py-3.5 rounded-xs font-medium text-white bg-lb-red hover:bg-lb-red-dark transition-colors"
               >
                 Remove
               </button>
               <button
                 onClick={() => setRemoveDialogOpen(false)}
-                className="w-full py-3.5 rounded-full font-medium text-gray-700 border border-gray-300 hover:bg-gray-50 transition-colors"
+                className="w-full py-3.5 rounded-xs font-medium text-lb-muted border border-lb-line hover:bg-lb-paper transition-colors"
               >
                 No, keep this
               </button>
@@ -810,11 +810,11 @@ export default function CartPage() {
 
       {/* Clear All Confirmation Dialog */}
       <Dialog open={clearAllDialogOpen} onOpenChange={setClearAllDialogOpen}>
-        <DialogContent className="sm:max-w-md p-0 rounded-2xl overflow-hidden">
+        <DialogContent className="sm:max-w-md p-0 rounded-xs overflow-hidden">
           <DialogTitle className="sr-only">Clear cart confirmation</DialogTitle>
           <button
             onClick={() => setClearAllDialogOpen(false)}
-            className="absolute right-4 top-4 text-gray-400 hover:text-gray-600 z-10"
+            className="absolute right-4 top-4 text-lb-steel hover:text-lb-muted z-10"
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -829,8 +829,8 @@ export default function CartPage() {
               </svg>
             </div>
 
-            <h2 className="text-xl font-bold text-gray-900 mb-2">Clear your cart?</h2>
-            <p className="text-gray-500 mb-6">
+            <h2 className="text-xl font-bold text-lb-navy mb-2">Clear your cart?</h2>
+            <p className="text-lb-muted mb-6">
               Are you sure you want to remove all {cartItems.length} items from your cart? This action cannot be undone.
             </p>
 
@@ -838,7 +838,7 @@ export default function CartPage() {
               <button
                 onClick={handleClearAll}
                 disabled={clearingAll}
-                className="w-full py-3.5 rounded-full font-medium text-white bg-red-600 hover:bg-red-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="w-full py-3.5 rounded-xs font-medium text-white bg-red-600 hover:bg-red-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {clearingAll ? (
                   <>
@@ -852,7 +852,7 @@ export default function CartPage() {
               <button
                 onClick={() => setClearAllDialogOpen(false)}
                 disabled={clearingAll}
-                className="w-full py-3.5 rounded-full font-medium text-gray-700 border border-gray-300 hover:bg-gray-50 transition-colors disabled:opacity-50"
+                className="w-full py-3.5 rounded-xs font-medium text-lb-muted border border-lb-line hover:bg-lb-paper transition-colors disabled:opacity-50"
               >
                 Cancel
               </button>

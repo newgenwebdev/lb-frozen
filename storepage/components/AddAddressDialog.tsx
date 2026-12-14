@@ -365,7 +365,7 @@ export function AddAddressDialog({
               Phone number
             </Label>
             <div className="flex gap-2">
-              <div className="flex items-center gap-2 px-2 lg:px-3 border rounded-lg bg-gray-50 h-10 lg:h-12">
+              <div className="flex items-center gap-2 px-2 lg:px-3 border rounded-xs bg-lb-paper h-10 lg:h-12">
                 <span className="text-base lg:text-lg">🇲🇾</span>
                 <span className="text-xs lg:text-sm font-medium">+60</span>
               </div>
@@ -431,9 +431,9 @@ export function AddAddressDialog({
             </Label>
           </div>
           <Button
-            className="w-full lg:w-auto px-6 lg:px-8 py-5 lg:py-6 text-sm lg:text-base text-white font-semibold rounded-full disabled:opacity-50"
+            className="w-full lg:w-auto px-6 lg:px-8 py-5 lg:py-6 text-sm lg:text-base text-white font-semibold rounded-xs disabled:opacity-50"
             style={{
-              background: "linear-gradient(to bottom, #23429B, #C52129)",
+              background: "#E8453C",
             }}
             onClick={handleSubmit(onSubmit)}
             disabled={isSubmitting}
@@ -450,7 +450,7 @@ export function AddAddressDialog({
       {!isControlled && (
         <DialogTrigger asChild>
           {children || (
-            <button className="text-blue-600 font-medium hover:text-blue-700 flex items-center gap-1 text-sm lg:text-base">
+            <button className="text-lb-cold font-medium hover:text-lb-cold flex items-center gap-1 text-sm lg:text-base">
               <span className="text-xl">+</span> New address
             </button>
           )}

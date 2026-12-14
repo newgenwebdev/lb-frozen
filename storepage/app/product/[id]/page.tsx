@@ -42,17 +42,17 @@ function ProductSkeleton() {
     <div className="max-w-7xl mx-auto px-4 lg:px-6 py-4 lg:py-8 animate-pulse">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12">
         <div className="space-y-4">
-          <div className="bg-gray-200 rounded-2xl lg:rounded-3xl aspect-square"></div>
-          <div className="bg-gray-200 rounded-2xl lg:rounded-3xl h-64"></div>
+          <div className="bg-lb-line rounded-xs lg:rounded-xs aspect-square"></div>
+          <div className="bg-lb-line rounded-xs lg:rounded-xs h-64"></div>
         </div>
         <div className="space-y-4 lg:space-y-6">
-          <div className="h-6 bg-gray-200 rounded w-32"></div>
-          <div className="h-10 bg-gray-200 rounded w-3/4"></div>
-          <div className="h-8 bg-gray-200 rounded w-1/2"></div>
-          <div className="h-6 bg-gray-200 rounded w-1/3"></div>
-          <div className="h-12 bg-gray-200 rounded"></div>
-          <div className="h-14 bg-gray-200 rounded"></div>
-          <div className="h-14 bg-gray-200 rounded"></div>
+          <div className="h-6 bg-lb-line rounded w-32"></div>
+          <div className="h-10 bg-lb-line rounded w-3/4"></div>
+          <div className="h-8 bg-lb-line rounded w-1/2"></div>
+          <div className="h-6 bg-lb-line rounded w-1/3"></div>
+          <div className="h-12 bg-lb-line rounded"></div>
+          <div className="h-14 bg-lb-line rounded"></div>
+          <div className="h-14 bg-lb-line rounded"></div>
         </div>
       </div>
     </div>
@@ -283,10 +283,10 @@ export default function ProductDetailPage() {
   if (error || !product) {
     return (
       <div className="mx-auto px-4 lg:px-6 py-8 text-center">
-        <h1 className="text-2xl font-bold text-gray-900 mb-4">
+        <h1 className="text-2xl font-bold text-lb-navy mb-4">
           Product Not Found
         </h1>
-        <p className="text-gray-600 mb-6">
+        <p className="text-lb-muted mb-6">
           {error || "The product you're looking for doesn't exist."}
         </p>
         <Button onClick={() => router.push("/products")}>
@@ -340,14 +340,14 @@ export default function ProductDetailPage() {
           />
 
           {/* Tabs Section */}
-          <div className="mt-4 lg:mt-6 border border-gray-200 rounded-2xl lg:rounded-3xl">
-            <div className="flex justify-evenly border-b border-gray-200">
+          <div className="mt-4 lg:mt-6 border border-lb-line rounded-xs lg:rounded-xs">
+            <div className="flex justify-evenly border-b border-lb-line">
               <button
                 onClick={() => setActiveTab("about")}
                 className={`py-3 lg:py-4 px-2 text-sm lg:text-base font-medium border-b-2 transition-colors ${
                   activeTab === "about"
-                    ? "border-gray-900 text-gray-900"
-                    : "border-transparent text-gray-500 hover:text-gray-900"
+                    ? "border-lb-navy text-lb-navy"
+                    : "border-transparent text-lb-muted hover:text-lb-navy"
                 }`}
               >
                 About
@@ -356,8 +356,8 @@ export default function ProductDetailPage() {
                 onClick={() => setActiveTab("reviews")}
                 className={`py-4 px-2 font-medium border-b-2 transition-colors ${
                   activeTab === "reviews"
-                    ? "border-gray-900 text-gray-900"
-                    : "border-transparent text-gray-500 hover:text-gray-900"
+                    ? "border-lb-navy text-lb-navy"
+                    : "border-transparent text-lb-muted hover:text-lb-navy"
                 }`}
               >
                 Reviews
@@ -370,7 +370,7 @@ export default function ProductDetailPage() {
                   <h3 className="text-lg lg:text-xl font-semibold mb-3 lg:mb-4">
                     About this product
                   </h3>
-                  <p className="text-sm lg:text-base text-gray-600 leading-relaxed">
+                  <p className="text-sm lg:text-base text-lb-muted leading-relaxed">
                     {product.description || "No description available."}
                   </p>
                 </div>
@@ -394,7 +394,7 @@ export default function ProductDetailPage() {
             {metadata.onSale && (
               <Badge
                 variant="outline"
-                className="bg-[#C52129] text-white border-0 hover:bg-[#C52129] text-xs"
+                className="bg-lb-red text-white border-0 hover:bg-lb-red text-xs"
               >
                 <svg
                   className="w-3 h-3 lg:w-4 lg:h-4 mr-1"
@@ -408,24 +408,24 @@ export default function ProductDetailPage() {
               </Badge>
             )}
             {metadata.dealsRank && (
-              <span className="text-xs lg:text-sm text-gray-600">
+              <span className="text-xs lg:text-sm text-lb-muted">
                 No-{metadata.dealsRank} on Today Deals
               </span>
             )}
           </div>
 
           {/* Product Title */}
-          <h1 className="text-xl lg:text-3xl font-bold text-gray-900">
+          <h1 className="text-xl lg:text-3xl font-bold text-lb-navy">
             {product.title}
           </h1>
 
           {/* Price */}
           <div className="flex items-center gap-2 lg:gap-3">
-            <span className="text-2xl lg:text-3xl font-bold text-gray-900">
+            <span className="text-2xl lg:text-3xl font-bold text-lb-navy">
               RM{formatPrice(currentPrice)}
             </span>
             {discountAmount > 0 && (
-              <span className="text-base lg:text-lg text-[#C52129] line-through">
+              <span className="text-base lg:text-lg text-lb-red line-through">
                 RM{formatPrice(originalPrice)}
               </span>
             )}
@@ -451,13 +451,13 @@ export default function ProductDetailPage() {
                       </svg>
                     ))}
                   </div>
-                  <span className="text-sm text-gray-600">
+                  <span className="text-sm text-lb-muted">
                     {metadata.rating.toFixed(1)} ({metadata.reviewsCount} {metadata.reviewsCount === 1 ? 'review' : 'reviews'})
                   </span>
                 </>
               )}
               {metadata.soldCount > 0 && (
-                <span className="text-sm text-gray-500">
+                <span className="text-sm text-lb-muted">
                   {metadata.rating > 0 && ' · '}
                   {metadata.soldCount.toLocaleString()} sold
                 </span>
@@ -468,7 +468,7 @@ export default function ProductDetailPage() {
           {/* Variant Options (Weight, Size, etc.) */}
           {variantOptions.length > 0 && (
             <div className="space-y-2">
-              <label className="text-xs lg:text-sm font-semibold text-gray-900">
+              <label className="text-xs lg:text-sm font-semibold text-lb-navy">
                 {optionTypeName}
               </label>
               <div className="flex flex-wrap gap-2 lg:gap-3">
@@ -480,12 +480,12 @@ export default function ProductDetailPage() {
                       setQuantity(1); // Reset quantity when variant changes
                     }}
                     disabled={option.stock === 0}
-                    className={`px-4 lg:px-6 py-2 lg:py-3 rounded-lg border-2 transition-colors text-xs lg:text-sm ${
+                    className={`px-4 lg:px-6 py-2 lg:py-3 rounded-xs border-2 transition-colors text-xs lg:text-sm ${
                       selectedVariantId === option.id
-                        ? "border-gray-900 bg-gray-50"
+                        ? "border-lb-navy bg-lb-paper"
                         : option.stock === 0
-                        ? "border-gray-100 bg-gray-50 text-gray-400 cursor-not-allowed"
-                        : "border-gray-200 hover:border-gray-300"
+                        ? "border-lb-line bg-lb-paper text-lb-steel cursor-not-allowed"
+                        : "border-lb-line hover:border-lb-line"
                     }`}
                   >
                     <span className="font-medium">{option.label}</span>
@@ -501,7 +501,7 @@ export default function ProductDetailPage() {
               <button
                 onClick={decrementQuantity}
                 disabled={quantity <= 1}
-                className="w-8 h-8 lg:w-10 lg:h-10 rounded-lg border border-gray-200 flex items-center justify-center hover:bg-gray-50 text-base lg:text-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-8 h-8 lg:w-10 lg:h-10 rounded-xs border border-lb-line flex items-center justify-center hover:bg-lb-paper text-base lg:text-lg disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 −
               </button>
@@ -511,12 +511,12 @@ export default function ProductDetailPage() {
               <button
                 onClick={incrementQuantity}
                 disabled={quantity >= displayStock}
-                className="w-8 h-8 lg:w-10 lg:h-10 rounded-lg border border-gray-200 flex items-center justify-center hover:bg-gray-50 text-base lg:text-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-8 h-8 lg:w-10 lg:h-10 rounded-xs border border-lb-line flex items-center justify-center hover:bg-lb-paper text-base lg:text-lg disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 +
               </button>
             </div>
-            <span className="text-xs lg:text-sm text-gray-600">
+            <span className="text-xs lg:text-sm text-lb-muted">
               {displayStock} items in stock
             </span>
           </div>
@@ -526,13 +526,9 @@ export default function ProductDetailPage() {
             <Button
               onClick={handleBuyNow}
               disabled={addingToCart || displayStock === 0}
-              className="w-full py-4 lg:py-6 text-base lg:text-lg disabled:opacity-50"
-              style={{
-                background:
-                  displayStock === 0
-                    ? "#9ca3af"
-                    : "linear-gradient(to right, #23429B, #C52129)",
-              }}
+              className={`w-full py-4 lg:py-6 text-base lg:text-lg border-0 text-white disabled:opacity-50 ${
+                displayStock === 0 ? "bg-lb-steel" : "bg-lb-red hover:bg-lb-red-dark"
+              }`}
             >
               {displayStock === 0
                 ? "Out of Stock"
@@ -557,20 +553,20 @@ export default function ProductDetailPage() {
               {metadata.popularChoiceCount !== null && (
                 <div className="flex items-start gap-2 lg:gap-3">
                   <svg
-                    className="w-4 h-4 lg:w-5 lg:h-5 text-gray-600 mt-1"
+                    className="w-4 h-4 lg:w-5 lg:h-5 text-lb-muted mt-1"
                     fill="currentColor"
                     viewBox="0 0 20 20"
                   >
                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                   </svg>
                   <div>
-                    <div className="text-xs lg:text-sm font-semibold text-gray-900">
+                    <div className="text-xs lg:text-sm font-semibold text-lb-navy">
                       Popular choice
                     </div>
-                    <div className="text-xl lg:text-2xl font-bold text-gray-900">
+                    <div className="text-xl lg:text-2xl font-bold text-lb-navy">
                       {metadata.popularChoiceCount}
                     </div>
-                    <div className="text-[10px] lg:text-xs text-gray-600">
+                    <div className="text-[10px] lg:text-xs text-lb-muted">
                       {metadata.popularChoiceDescription}
                     </div>
                   </div>
@@ -579,17 +575,17 @@ export default function ProductDetailPage() {
               {metadata.trendingCount !== null && (
                 <div className="flex items-start gap-3">
                   <svg
-                    className="w-5 h-5 text-gray-600 mt-1"
+                    className="w-5 h-5 text-lb-muted mt-1"
                     fill="currentColor"
                     viewBox="0 0 20 20"
                   >
                     <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z" />
                   </svg>
                   <div>
-                    <div className="text-sm font-semibold text-gray-900">
+                    <div className="text-sm font-semibold text-lb-navy">
                       Trending
                     </div>
-                    <div className="text-2xl font-bold text-gray-900">
+                    <div className="text-2xl font-bold text-lb-navy">
                       {metadata.trendingCount}
                     </div>
                     {metadata.trendingGrowthPercent !== null ? (
@@ -597,7 +593,7 @@ export default function ProductDetailPage() {
                         ↑ {metadata.trendingGrowthPercent}% from last week
                       </div>
                     ) : (
-                      <div className="text-xs text-gray-600">
+                      <div className="text-xs text-lb-muted">
                         sold this week
                       </div>
                     )}
@@ -611,7 +607,7 @@ export default function ProductDetailPage() {
           <div className="space-y-3 pt-3 lg:pt-4 border-t">
             <div className="flex items-start gap-2 lg:gap-3">
               <svg
-                className="w-4 h-4 lg:w-5 lg:h-5 text-gray-600 mt-0.5"
+                className="w-4 h-4 lg:w-5 lg:h-5 text-lb-muted mt-0.5"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -624,11 +620,11 @@ export default function ProductDetailPage() {
                 />
               </svg>
               <div className="flex-1">
-                <div className="font-semibold text-xs lg:text-sm text-gray-900 mb-2">
+                <div className="font-semibold text-xs lg:text-sm text-lb-navy mb-2">
                   Payment options
                 </div>
                 <div className="flex gap-2">
-                  <div className="w-10 h-7 lg:w-12 lg:h-8 bg-white border border-gray-200 rounded flex items-center justify-center">
+                  <div className="w-10 h-7 lg:w-12 lg:h-8 bg-white border border-lb-line rounded flex items-center justify-center">
                     <svg
                       className="h-4"
                       viewBox="0 0 48 32"
@@ -642,7 +638,7 @@ export default function ProductDetailPage() {
                       />
                     </svg>
                   </div>
-                  <div className="w-12 h-8 bg-white border border-gray-200 rounded flex items-center justify-center">
+                  <div className="w-12 h-8 bg-white border border-lb-line rounded flex items-center justify-center">
                     <svg
                       className="h-4"
                       viewBox="0 0 48 32"
@@ -654,7 +650,7 @@ export default function ProductDetailPage() {
                       <circle cx="28" cy="16" r="8" fill="#F79E1B" />
                     </svg>
                   </div>
-                  <div className="w-12 h-8 bg-white border border-gray-200 rounded flex items-center justify-center">
+                  <div className="w-12 h-8 bg-white border border-lb-line rounded flex items-center justify-center">
                     <svg
                       className="h-4"
                       viewBox="0 0 48 32"

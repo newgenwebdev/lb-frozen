@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import ProtectedNavbar from "@/components/layout/ProtectedNavbar";
-import NewsletterFooter from "@/components/shared/NewsletterFooter";
+import SiteFooter from "@/components/shared/SiteFooter";
 import Breadcrumb from "@/components/shared/Breadcrumb";
 
 type ParagraphAnswer = { type: "paragraph"; text: string };
@@ -110,10 +110,10 @@ const refundItems: FAQItem[] = [
 function renderAnswer(content: AnswerContent): React.JSX.Element {
   switch (content.type) {
     case "paragraph":
-      return <p className="text-sm text-gray-600 leading-relaxed">{content.text}</p>;
+      return <p className="text-sm text-lb-muted leading-relaxed">{content.text}</p>;
     case "numbered":
       return (
-        <ol className="space-y-1.5 text-sm text-gray-600 leading-relaxed list-decimal list-inside">
+        <ol className="space-y-1.5 text-sm text-lb-muted leading-relaxed list-decimal list-inside">
           {content.items.map((item, i) => (
             <li key={i}>{item}</li>
           ))}
@@ -121,7 +121,7 @@ function renderAnswer(content: AnswerContent): React.JSX.Element {
       );
     case "bullet":
       return (
-        <ul className="space-y-1.5 text-sm text-gray-600 leading-relaxed list-disc list-inside">
+        <ul className="space-y-1.5 text-sm text-lb-muted leading-relaxed list-disc list-inside">
           {content.items.map((item, i) => (
             <li key={i}>{item}</li>
           ))}
@@ -129,7 +129,7 @@ function renderAnswer(content: AnswerContent): React.JSX.Element {
       );
     case "mixed":
       return (
-        <div className="space-y-2 text-sm text-gray-600 leading-relaxed">
+        <div className="space-y-2 text-sm text-lb-muted leading-relaxed">
           {content.intro && <p>{content.intro}</p>}
           <ul className="space-y-1.5 list-disc list-inside">
             {content.items.map((item, i) => (
@@ -150,7 +150,7 @@ export default function RefundPolicyPage(): React.JSX.Element {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-lb-paper">
       <ProtectedNavbar />
 
       <div className="bg-white px-4 lg:px-6 pt-4">
@@ -161,19 +161,19 @@ export default function RefundPolicyPage(): React.JSX.Element {
 
       <div className="bg-white px-4 lg:px-6 py-10 lg:py-16">
         <div className="max-w-3xl mx-auto text-center">
-          <p className="text-[#C52129] text-sm font-semibold tracking-wider uppercase mb-3">
+          <p className="text-lb-red text-sm font-semibold tracking-wider uppercase mb-3">
             Returns
           </p>
-          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight mb-4">
+          <h1 className="text-3xl sm:text-4xl font-bold text-lb-navy tracking-tight mb-4">
             Refund Policy
           </h1>
-          <p className="text-sm text-gray-500">退款政策</p>
+          <p className="text-sm text-lb-muted">退款政策</p>
         </div>
       </div>
 
       <div className="px-4 lg:px-6 py-10 lg:py-16">
         <div className="max-w-3xl mx-auto">
-          <div className="divide-y divide-gray-200">
+          <div className="divide-y divide-lb-line">
             {refundItems.map((item, idx) => {
               const key = `${idx}`;
               const isOpen = openKey === key;
@@ -187,15 +187,15 @@ export default function RefundPolicyPage(): React.JSX.Element {
                     aria-expanded={isOpen}
                   >
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-semibold text-gray-900">
+                      <p className="text-sm font-semibold text-lb-navy">
                         {item.questionEn}
                       </p>
-                      <p className="text-sm text-gray-500 mt-0.5">
+                      <p className="text-sm text-lb-muted mt-0.5">
                         {item.questionZh}
                       </p>
                     </div>
                     <ChevronDown
-                      className={`w-4 h-4 text-gray-400 shrink-0 mt-0.5 transition-transform duration-300 ${
+                      className={`w-4 h-4 text-lb-steel shrink-0 mt-0.5 transition-transform duration-300 ${
                         isOpen ? "rotate-180" : ""
                       }`}
                     />
@@ -209,7 +209,7 @@ export default function RefundPolicyPage(): React.JSX.Element {
                     <div className="overflow-hidden">
                       <div className="pb-5">
                         <div lang="en">{renderAnswer(item.answer.en)}</div>
-                        <div className="border-t border-gray-200 my-3" />
+                        <div className="border-t border-lb-line my-3" />
                         <div lang="zh-CN">{renderAnswer(item.answer.zh)}</div>
                       </div>
                     </div>
@@ -221,7 +221,7 @@ export default function RefundPolicyPage(): React.JSX.Element {
         </div>
       </div>
 
-      <NewsletterFooter />
+      <SiteFooter />
     </div>
   );
 }

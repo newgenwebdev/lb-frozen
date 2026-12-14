@@ -47,7 +47,7 @@ export default function ImageLightbox({
       {/* Close Button */}
       <button
         onClick={onClose}
-        className="absolute top-4 right-4 p-2 text-white hover:bg-white/10 rounded-full transition z-10"
+        className="absolute top-4 right-4 p-2 text-white hover:bg-white/10 rounded-xs transition z-10"
       >
         <X className="w-6 h-6" />
       </button>
@@ -60,7 +60,7 @@ export default function ImageLightbox({
               e.stopPropagation();
               handlePrev();
             }}
-            className="absolute left-4 p-2 text-white hover:bg-white/10 rounded-full transition z-10"
+            className="absolute left-4 p-2 text-white hover:bg-white/10 rounded-xs transition z-10"
           >
             <ChevronLeft className="w-8 h-8" />
           </button>
@@ -69,7 +69,7 @@ export default function ImageLightbox({
               e.stopPropagation();
               handleNext();
             }}
-            className="absolute right-4 p-2 text-white hover:bg-white/10 rounded-full transition z-10"
+            className="absolute right-4 p-2 text-white hover:bg-white/10 rounded-xs transition z-10"
           >
             <ChevronRight className="w-8 h-8" />
           </button>
@@ -78,7 +78,7 @@ export default function ImageLightbox({
 
       {/* Counter */}
       {images.length > 1 && (
-        <div className="absolute top-4 left-1/2 -translate-x-1/2 px-4 py-2 bg-black/50 text-white rounded-full text-sm z-10">
+        <div className="absolute top-4 left-1/2 -translate-x-1/2 px-4 py-2 bg-black/50 text-white rounded-xs text-sm z-10">
           {currentIndex + 1} / {images.length}
         </div>
       )}
@@ -93,7 +93,7 @@ export default function ImageLightbox({
             src={currentUrl}
             controls
             autoPlay
-            className="max-w-full max-h-[90vh] rounded-lg"
+            className="max-w-full max-h-[90vh] rounded-xs"
           >
             Your browser does not support video playback.
           </video>
@@ -101,14 +101,14 @@ export default function ImageLightbox({
           <img
             src={currentUrl}
             alt={`Review image ${currentIndex + 1}`}
-            className="max-w-full max-h-[90vh] object-contain rounded-lg"
+            className="max-w-full max-h-[90vh] object-contain rounded-xs"
           />
         )}
       </div>
 
       {/* Thumbnails */}
       {images.length > 1 && (
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 max-w-[90vw] overflow-x-auto px-4 py-2 bg-black/50 rounded-lg">
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 max-w-[90vw] overflow-x-auto px-4 py-2 bg-black/50 rounded-xs">
           {images.map((url, idx) => (
             <button
               key={idx}
@@ -121,7 +121,7 @@ export default function ImageLightbox({
               }`}
             >
               {isVideo(url) ? (
-                <div className="w-full h-full bg-gray-800 flex items-center justify-center">
+                <div className="w-full h-full bg-lb-navy flex items-center justify-center">
                   <Play className="w-6 h-6 text-white" />
                 </div>
               ) : (

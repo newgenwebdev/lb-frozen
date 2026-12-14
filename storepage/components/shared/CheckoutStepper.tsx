@@ -60,7 +60,7 @@ export function CheckoutStepper({ currentStep }: CheckoutStepperProps) {
             <div key={step.id} className="flex flex-col items-start flex-1">
               <svg
                 className={`w-6 h-6 mb-2 ${
-                  isActive ? "text-gray-900" : "text-gray-400"
+                  isActive ? "text-lb-navy" : "text-lb-steel"
                 }`}
                 fill="none"
                 stroke="currentColor"
@@ -70,12 +70,12 @@ export function CheckoutStepper({ currentStep }: CheckoutStepperProps) {
               </svg>
               <div
                 className={`w-full h-1 mb-3 ${
-                  isCurrentOrPast ? "bg-gray-900" : "bg-gray-200"
+                  isCurrentOrPast ? "bg-lb-navy" : "bg-lb-line"
                 }`}
               />
               <span
                 className={`text-sm font-medium ${
-                  isActive ? "text-gray-900" : "text-gray-400"
+                  isActive ? "text-lb-navy" : "text-lb-steel"
                 }`}
               >
                 {step.label}

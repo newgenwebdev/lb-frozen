@@ -115,12 +115,12 @@ const MediaUploader = forwardRef<MediaUploaderRef, MediaUploaderProps>(
             type="button"
             onClick={() => fileInputRef.current?.click()}
             disabled={mediaFiles.length >= maxFiles || uploading}
-            className="flex items-center gap-2 px-4 py-2 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition"
+            className="flex items-center gap-2 px-4 py-2 text-sm border border-lb-line rounded-xs hover:bg-lb-paper disabled:opacity-50 disabled:cursor-not-allowed transition"
           >
             <Upload className="w-4 h-4" />
             Add Photos ({mediaFiles.length}/{maxFiles})
           </button>
-          <p className="text-xs text-gray-500 mt-1">
+          <p className="text-xs text-lb-muted mt-1">
             Max {maxFiles} photos, {maxSizeMB}MB each. Photos will be uploaded when you submit.
           </p>
         </div>
@@ -131,7 +131,7 @@ const MediaUploader = forwardRef<MediaUploaderRef, MediaUploaderProps>(
             {mediaFiles.map((media) => (
               <div
                 key={media.id}
-                className="relative aspect-square rounded-lg overflow-hidden border border-gray-200 bg-gray-50"
+                className="relative aspect-square rounded-xs overflow-hidden border border-lb-line bg-lb-paper"
               >
                 {/* Preview */}
                 <img
@@ -152,7 +152,7 @@ const MediaUploader = forwardRef<MediaUploaderRef, MediaUploaderProps>(
                   <button
                     type="button"
                     onClick={() => removeFile(media.id)}
-                    className="absolute top-2 right-2 p-1 bg-black/50 hover:bg-black/70 rounded-full text-white transition"
+                    className="absolute top-2 right-2 p-1 bg-black/50 hover:bg-black/70 rounded-xs text-white transition"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -169,7 +169,7 @@ const MediaUploader = forwardRef<MediaUploaderRef, MediaUploaderProps>(
 
         {/* Upload Status */}
         {uploading && (
-          <p className="text-sm text-gray-500 flex items-center gap-2">
+          <p className="text-sm text-lb-muted flex items-center gap-2">
             <Loader2 className="w-4 h-4 animate-spin" />
             Uploading {mediaFiles.length} photo{mediaFiles.length > 1 ? "s" : ""}...
           </p>

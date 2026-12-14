@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import ProtectedNavbar from "@/components/layout/ProtectedNavbar";
-import NewsletterFooter from "@/components/shared/NewsletterFooter";
+import SiteFooter from "@/components/shared/SiteFooter";
 import Breadcrumb from "@/components/shared/Breadcrumb";
 
 // --- Types ---
@@ -174,11 +174,11 @@ function renderAnswer(content: AnswerContent): React.JSX.Element {
   switch (content.type) {
     case "paragraph":
       return (
-        <p className="text-sm text-gray-600 leading-relaxed">{content.text}</p>
+        <p className="text-sm text-lb-muted leading-relaxed">{content.text}</p>
       );
     case "numbered":
       return (
-        <ol className="space-y-1.5 text-sm text-gray-600 leading-relaxed list-decimal list-inside">
+        <ol className="space-y-1.5 text-sm text-lb-muted leading-relaxed list-decimal list-inside">
           {content.items.map((item, i) => (
             <li key={i}>{item}</li>
           ))}
@@ -186,7 +186,7 @@ function renderAnswer(content: AnswerContent): React.JSX.Element {
       );
     case "bullet":
       return (
-        <ul className="space-y-1.5 text-sm text-gray-600 leading-relaxed list-disc list-inside">
+        <ul className="space-y-1.5 text-sm text-lb-muted leading-relaxed list-disc list-inside">
           {content.items.map((item, i) => (
             <li key={i}>{item}</li>
           ))}
@@ -194,7 +194,7 @@ function renderAnswer(content: AnswerContent): React.JSX.Element {
       );
     case "mixed":
       return (
-        <div className="space-y-2 text-sm text-gray-600 leading-relaxed">
+        <div className="space-y-2 text-sm text-lb-muted leading-relaxed">
           {content.intro && <p>{content.intro}</p>}
           <ul className="space-y-1.5 list-disc list-inside">
             {content.items.map((item, i) => (
@@ -217,7 +217,7 @@ export default function FaqsPage(): React.JSX.Element {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-lb-paper">
       <ProtectedNavbar />
 
       {/* Breadcrumb */}
@@ -230,13 +230,13 @@ export default function FaqsPage(): React.JSX.Element {
       {/* Hero */}
       <div className="bg-white px-4 lg:px-6 py-10 lg:py-16">
         <div className="max-w-3xl mx-auto text-center">
-          <p className="text-[#C52129] text-sm font-semibold tracking-wider uppercase mb-3">
+          <p className="text-lb-red text-sm font-semibold tracking-wider uppercase mb-3">
             FAQ
           </p>
-          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight mb-4">
+          <h1 className="text-3xl sm:text-4xl font-bold text-lb-navy tracking-tight mb-4">
             Frequently Asked Questions
           </h1>
-          <p className="text-sm text-gray-500">常见问题解答</p>
+          <p className="text-sm text-lb-muted">常见问题解答</p>
         </div>
       </div>
 
@@ -246,12 +246,12 @@ export default function FaqsPage(): React.JSX.Element {
           {faqData.map((section, sectionIdx) => (
             <div key={section.title}>
               {/* Section header */}
-              <p className="text-xs font-medium tracking-wide text-gray-900 uppercase mb-4 pb-3 border-b border-gray-200">
+              <p className="text-xs font-medium tracking-wide text-lb-navy uppercase mb-4 pb-3 border-b border-lb-line">
                 {section.title}
               </p>
 
               {/* Accordion items */}
-              <div className="divide-y divide-gray-200">
+              <div className="divide-y divide-lb-line">
                 {section.items.map((item, itemIdx) => {
                   const key = `${sectionIdx}-${itemIdx}`;
                   const isOpen = openKey === key;
@@ -266,15 +266,15 @@ export default function FaqsPage(): React.JSX.Element {
                         aria-expanded={isOpen}
                       >
                         <div className="flex-1 min-w-0">
-                          <p className="text-sm font-semibold text-gray-900">
+                          <p className="text-sm font-semibold text-lb-navy">
                             {item.questionEn}
                           </p>
-                          <p className="text-sm text-gray-500 mt-0.5">
+                          <p className="text-sm text-lb-muted mt-0.5">
                             {item.questionZh}
                           </p>
                         </div>
                         <ChevronDown
-                          className={`w-4 h-4 text-gray-400 shrink-0 mt-0.5 transition-transform duration-300 ${
+                          className={`w-4 h-4 text-lb-steel shrink-0 mt-0.5 transition-transform duration-300 ${
                             isOpen ? "rotate-180" : ""
                           }`}
                         />
@@ -292,7 +292,7 @@ export default function FaqsPage(): React.JSX.Element {
                             <div lang="en">{renderAnswer(item.answer.en)}</div>
 
                             {/* Divider */}
-                            <div className="border-t border-gray-200 my-3" />
+                            <div className="border-t border-lb-line my-3" />
 
                             {/* ZH answer */}
                             <div lang="zh-CN">
@@ -310,7 +310,7 @@ export default function FaqsPage(): React.JSX.Element {
         </div>
       </div>
 
-      <NewsletterFooter />
+      <SiteFooter />
     </div>
   );
 }

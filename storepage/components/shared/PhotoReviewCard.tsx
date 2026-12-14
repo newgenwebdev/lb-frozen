@@ -76,16 +76,16 @@ export default function PhotoReviewCard({ review }: PhotoReviewCardProps) {
         className={`w-4 h-4 ${
           i < Math.floor(rating)
             ? "text-yellow-400 fill-current"
-            : "text-gray-300"
+            : "text-lb-steel"
         }`}
       />
     ));
   };
 
   return (
-    <div className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
+    <div className="bg-white rounded-xs overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
       {/* Photo Section */}
-      <div className="relative aspect-square bg-gray-100 group">
+      <div className="relative aspect-square bg-lb-paper group">
         {photos.length > 0 ? (
           <Image
             src={photos[currentPhotoIndex]}
@@ -94,8 +94,8 @@ export default function PhotoReviewCard({ review }: PhotoReviewCardProps) {
             className="object-cover"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center bg-gray-200">
-            <span className="text-gray-400">{t("noPhoto")}</span>
+          <div className="w-full h-full flex items-center justify-center bg-lb-line">
+            <span className="text-lb-steel">{t("noPhoto")}</span>
           </div>
         )}
 
@@ -135,7 +135,7 @@ export default function PhotoReviewCard({ review }: PhotoReviewCardProps) {
         )}
 
         {/* Customer name badge */}
-        <div className="absolute top-3 left-3 bg-black/50 text-white text-sm px-3 py-1 rounded-full backdrop-blur-sm">
+        <div className="absolute top-3 left-3 bg-black/50 text-white text-sm px-3 py-1 rounded-xs backdrop-blur-sm">
           @{review.customer_name.toLowerCase().replace(/\s+/g, "_")}
         </div>
 
@@ -146,14 +146,14 @@ export default function PhotoReviewCard({ review }: PhotoReviewCardProps) {
         >
           <Heart
             className={`w-5 h-5 ${
-              isFavorite ? "text-red-500 fill-current" : "text-gray-600"
+              isFavorite ? "text-red-500 fill-current" : "text-lb-muted"
             }`}
           />
         </button>
 
         {/* Verified badge */}
         {review.is_verified_purchase && (
-          <div className="absolute bottom-3 left-3 bg-green-500 text-white text-xs px-2 py-1 rounded-full">
+          <div className="absolute bottom-3 left-3 bg-green-500 text-white text-xs px-2 py-1 rounded-xs">
             ✓ Verified Purchase
           </div>
         )}
@@ -165,39 +165,39 @@ export default function PhotoReviewCard({ review }: PhotoReviewCardProps) {
         className="block p-4"
       >
         {/* Product title */}
-        <h4 className="font-semibold text-gray-900 mb-2 line-clamp-1">
+        <h4 className="font-semibold text-lb-navy mb-2 line-clamp-1">
           {review.product?.title || review.title || "Product Review"}
         </h4>
 
         {/* Star rating */}
         <div className="flex items-center gap-1 mb-3">
           <div className="flex">{renderStars(review.rating)}</div>
-          <span className="text-sm text-gray-600">
+          <span className="text-sm text-lb-muted">
             {review.rating.toFixed(1)} ({review.helpful_count})
           </span>
         </div>
 
         {/* Review content preview */}
         {review.content && (
-          <p className="text-sm text-gray-600 line-clamp-2 mb-3">
+          <p className="text-sm text-lb-muted line-clamp-2 mb-3">
             "{review.content}"
           </p>
         )}
 
         {/* Product thumbnail and price */}
         {review.product && (
-          <div className="flex items-center gap-3 pt-3 border-t border-gray-100">
+          <div className="flex items-center gap-3 pt-3 border-t border-lb-line">
             {review.product.thumbnail && (
               <Image
                 src={review.product.thumbnail}
                 alt={review.product.title}
                 width={48}
                 height={48}
-                className="object-contain rounded bg-gray-50"
+                className="object-contain rounded bg-lb-paper"
               />
             )}
             <div>
-              <span className="text-lg font-bold text-gray-900">
+              <span className="text-lg font-bold text-lb-navy">
                 RM{review.product.price || "0.00"}
               </span>
             </div>

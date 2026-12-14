@@ -228,8 +228,8 @@ export default function CheckoutPage() {
     return (
       <div className="flex items-center justify-center min-h-100">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#23429B] mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading checkout...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-lb-panel mx-auto mb-4"></div>
+          <p className="text-lb-muted">Loading checkout...</p>
         </div>
       </div>
     );
@@ -243,16 +243,16 @@ export default function CheckoutPage() {
         <CheckoutStepper currentStep="shipping" />
 
         {/* Horizontal Border after steps */}
-        <div className="border-t border-gray-200"></div>
+        <div className="border-t border-lb-line"></div>
 
         {/* Main content grid with borders */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 lg:pr-6">
           {/* Left Column - Checkout Details */}
-          <div className="lg:col-span-2 lg:border-r border-gray-200 pt-4 lg:pt-8 lg:px-10">
+          <div className="lg:col-span-2 lg:border-r border-lb-line pt-4 lg:pt-8 lg:px-10">
             {/* Shipping Address */}
             <div className="mb-6 lg:mb-8">
               <div className="flex items-center justify-between mb-3 lg:mb-4">
-                <h2 className="text-lg lg:text-xl font-bold text-gray-900">
+                <h2 className="text-lg lg:text-xl font-bold text-lb-navy">
                   Shipping address
                 </h2>
                 {customer && <AddAddressDialog />}
@@ -264,43 +264,43 @@ export default function CheckoutPage() {
                       <div
                         key={address.id || index}
                         onClick={() => handleAddressSelect(address)}
-                        className={`border rounded-xl p-4 lg:p-6 cursor-pointer transition-colors ${
+                        className={`border rounded-xs p-4 lg:p-6 cursor-pointer transition-colors ${
                           selectedAddressId === address.id
-                            ? "border-blue-600 bg-blue-50"
-                            : "border-gray-200 hover:border-gray-300"
+                            ? "border-lb-cold bg-lb-paper"
+                            : "border-lb-line hover:border-lb-line"
                         }`}
                       >
                         <div className="flex items-start justify-between mb-3 lg:mb-4">
                           <div>
                             <div className="flex items-center gap-2 mb-2">
-                              <span className="font-bold text-gray-900 text-sm lg:text-base">
+                              <span className="font-bold text-lb-navy text-sm lg:text-base">
                                 {address.first_name} {address.last_name}
                               </span>
                               {index === 0 && (
-                                <span className="text-xs bg-blue-600 text-white px-2 py-0.5 rounded">
+                                <span className="text-xs bg-lb-panel text-white px-2 py-0.5 rounded">
                                   Default
                                 </span>
                               )}
                             </div>
                           </div>
-                          <button className="flex items-center gap-1 text-gray-600 hover:text-gray-900">
+                          <button className="flex items-center gap-1 text-lb-muted hover:text-lb-navy">
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                             </svg>
                             <span className="text-sm">Edit</span>
                           </button>
                         </div>
-                        <div className="text-gray-700 mb-3">
+                        <div className="text-lb-muted mb-3">
                           <div>{address.address_1}</div>
                           {address.address_2 && <div>{address.address_2}</div>}
                           <div>{address.city}, {address.postal_code}</div>
                           {address.metadata?.area && (
-                            <div className="text-xs text-neutral-500 mt-0.5">Area: {address.metadata.area as string}</div>
+                            <div className="text-xs text-lb-muted mt-0.5">Area: {address.metadata.area as string}</div>
                           )}
                           <div>{address.country_code?.toUpperCase()}</div>
                         </div>
                         {address.phone && (
-                          <div className="flex items-center gap-2 text-gray-600">
+                          <div className="flex items-center gap-2 text-lb-muted">
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                             </svg>
@@ -311,8 +311,8 @@ export default function CheckoutPage() {
                     ))}
                   </div>
                 ) : (
-                  <div className="border border-dashed border-gray-300 rounded-xl p-8 text-center">
-                    <p className="text-gray-600 mb-4">No shipping addresses found</p>
+                  <div className="border border-dashed border-lb-line rounded-xs p-8 text-center">
+                    <p className="text-lb-muted mb-4">No shipping addresses found</p>
                     <AddAddressDialog />
                   </div>
                 )
@@ -320,36 +320,36 @@ export default function CheckoutPage() {
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">First Name *</label>
-                      <input type="text" className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500" value={guestAddress.first_name} onChange={e => setGuestAddress({ first_name: e.target.value })} required />
+                      <label className="block text-sm font-medium text-lb-muted mb-1">First Name *</label>
+                      <input type="text" className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold" value={guestAddress.first_name} onChange={e => setGuestAddress({ first_name: e.target.value })} required />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">Last Name *</label>
-                      <input type="text" className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500" value={guestAddress.last_name} onChange={e => setGuestAddress({ last_name: e.target.value })} required />
+                      <label className="block text-sm font-medium text-lb-muted mb-1">Last Name *</label>
+                      <input type="text" className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold" value={guestAddress.last_name} onChange={e => setGuestAddress({ last_name: e.target.value })} required />
                     </div>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Address Line 1 *</label>
-                    <input type="text" className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500" value={guestAddress.address_1} onChange={e => setGuestAddress({ address_1: e.target.value })} required />
+                    <label className="block text-sm font-medium text-lb-muted mb-1">Address Line 1 *</label>
+                    <input type="text" className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold" value={guestAddress.address_1} onChange={e => setGuestAddress({ address_1: e.target.value })} required />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Address Line 2</label>
-                    <input type="text" className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500" value={guestAddress.address_2} onChange={e => setGuestAddress({ address_2: e.target.value })} />
+                    <label className="block text-sm font-medium text-lb-muted mb-1">Address Line 2</label>
+                    <input type="text" className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold" value={guestAddress.address_2} onChange={e => setGuestAddress({ address_2: e.target.value })} />
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">City *</label>
-                      <input type="text" className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500" value={guestAddress.city} onChange={e => setGuestAddress({ city: e.target.value })} required />
+                      <label className="block text-sm font-medium text-lb-muted mb-1">City *</label>
+                      <input type="text" className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold" value={guestAddress.city} onChange={e => setGuestAddress({ city: e.target.value })} required />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">Province/State</label>
-                      <input type="text" className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500" value={guestAddress.province} onChange={e => setGuestAddress({ province: e.target.value })} />
+                      <label className="block text-sm font-medium text-lb-muted mb-1">Province/State</label>
+                      <input type="text" className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold" value={guestAddress.province} onChange={e => setGuestAddress({ province: e.target.value })} />
                     </div>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Delivery Area *</label>
+                    <label className="block text-sm font-medium text-lb-muted mb-1">Delivery Area *</label>
                     <select
-                      className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white text-neutral-900 cursor-pointer"
+                      className="w-full px-4 py-3 rounded-xs border border-lb-line focus:outline-none focus:ring-2 focus:ring-lb-cold focus:border-lb-cold bg-white text-lb-navy cursor-pointer"
                       value={guestAddress.area || ""}
                       onChange={(e) => {
                         const areaData = findDeliveryArea(e.target.value);
@@ -380,13 +380,13 @@ export default function CheckoutPage() {
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">Postal Code *</label>
-                      <input type="text" className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500" value={guestAddress.postal_code} onChange={e => setGuestAddress({ postal_code: e.target.value })} required />
+                      <label className="block text-sm font-medium text-lb-muted mb-1">Postal Code *</label>
+                      <input type="text" className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold" value={guestAddress.postal_code} onChange={e => setGuestAddress({ postal_code: e.target.value })} required />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">Country *</label>
+                      <label className="block text-sm font-medium text-lb-muted mb-1">Country *</label>
                       <select 
-                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white" 
+                        className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold bg-white" 
                         value={guestAddress.country_code} 
                         onChange={e => setGuestAddress({ country_code: e.target.value })} 
                         required
@@ -396,8 +396,8 @@ export default function CheckoutPage() {
                     </div>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Phone</label>
-                    <input type="text" className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500" value={guestAddress.phone} onChange={e => setGuestAddress({ phone: e.target.value })} />
+                    <label className="block text-sm font-medium text-lb-muted mb-1">Phone</label>
+                    <input type="text" className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold" value={guestAddress.phone} onChange={e => setGuestAddress({ phone: e.target.value })} />
                   </div>
                   {guestAddressError && <div className="text-red-600 text-sm">{guestAddressError}</div>}
                 </div>
@@ -406,13 +406,13 @@ export default function CheckoutPage() {
 
             {/* Cart Items Preview */}
             <div className="mb-6 lg:mb-8">
-              <h2 className="text-lg lg:text-xl font-bold text-gray-900 mb-3 lg:mb-4">
+              <h2 className="text-lg lg:text-xl font-bold text-lb-navy mb-3 lg:mb-4">
                 Items in your cart ({cartItems.length})
               </h2>
               <div className="space-y-3">
                 {cartItems.map((item) => (
-                  <div key={item.id} className="flex items-center gap-4 p-3 bg-gray-50 rounded-xl">
-                    <div className="w-16 h-16 bg-white rounded-lg flex items-center justify-center overflow-hidden">
+                  <div key={item.id} className="flex items-center gap-4 p-3 bg-lb-paper rounded-xs">
+                    <div className="w-16 h-16 bg-white rounded-xs flex items-center justify-center overflow-hidden">
                       {item.variant?.product?.thumbnail ? (
                         <Image
                           src={item.variant.product.thumbnail}
@@ -422,15 +422,15 @@ export default function CheckoutPage() {
                           className="object-contain"
                         />
                       ) : (
-                        <div className="text-gray-400 text-xs">No Image</div>
+                        <div className="text-lb-steel text-xs">No Image</div>
                       )}
                     </div>
                     <div className="flex-1">
-                      <h3 className="font-medium text-gray-900 text-sm">{item.title}</h3>
-                      <p className="text-gray-600 text-xs">Qty: {item.quantity}</p>
+                      <h3 className="font-medium text-lb-navy text-sm">{item.title}</h3>
+                      <p className="text-lb-muted text-xs">Qty: {item.quantity}</p>
                     </div>
                     <div className="text-right">
-                      <div className="font-bold text-gray-900">
+                      <div className="font-bold text-lb-navy">
                         RM{(item.unit_price / 100).toFixed(2)}
                       </div>
                     </div>

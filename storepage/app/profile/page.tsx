@@ -299,7 +299,7 @@ export default function ProfilePage() {
     return (
       <div className="mx-auto px-4 sm:px-6 py-4 sm:py-8">
         <div className="flex items-center justify-center h-64">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600"></div>
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-lb-panel"></div>
         </div>
       </div>
     );
@@ -327,11 +327,11 @@ export default function ProfilePage() {
         {/* Main Content */}
         <div className="flex-1">
           {/* Header - spanning both columns */}
-          <div className="border-t border-l border-r rounded-t-lg border-b border-gray-200 p-4 sm:p-6 mb-0">
-            <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-1 sm:mb-2">
+          <div className="border-t border-l border-r rounded-t-xs border-b border-lb-line p-4 sm:p-6 mb-0">
+            <h2 className="text-xl sm:text-2xl font-bold text-lb-navy mb-1 sm:mb-2">
               My account
             </h2>
-            <p className="text-xs sm:text-sm text-gray-500">
+            <p className="text-xs sm:text-sm text-lb-muted">
               Edit or complete your account information, including your data
               security.
             </p>
@@ -340,13 +340,13 @@ export default function ProfilePage() {
           {/* Content Row */}
           <div className="flex flex-col lg:flex-row gap-0">
             {/* Form Section */}
-            <div className="flex-1 bg-white border-l border-r border-b lg:border-b border-gray-200 rounded-b-lg lg:rounded-bl-lg lg:rounded-br-none p-4 sm:p-6 lg:p-8">
+            <div className="flex-1 bg-white border-l border-r border-b lg:border-b border-lb-line rounded-b-xs lg:rounded-bl-xs lg:rounded-br-none p-4 sm:p-6 lg:p-8">
               <div className="space-y-4 sm:space-y-5">
                 {/* Full name */}
                 <div>
                   <Label
                     htmlFor="fullname"
-                    className="text-sm font-medium text-gray-700 mb-1.5 block"
+                    className="text-sm font-medium text-lb-muted mb-1.5 block"
                   >
                     Full name
                   </Label>
@@ -366,14 +366,14 @@ export default function ProfilePage() {
                 <div>
                   <Label
                     htmlFor="phone"
-                    className="text-sm font-medium text-gray-700 mb-1.5 block"
+                    className="text-sm font-medium text-lb-muted mb-1.5 block"
                   >
                     Phone number
                   </Label>
                   <div className="flex gap-2">
-                    <div className="flex items-center gap-2 px-3 border border-gray-200 rounded-lg bg-white h-12">
+                    <div className="flex items-center gap-2 px-3 border border-lb-line rounded-xs bg-white h-12">
                       <span className="text-lg">🇲🇾</span>
-                      <span className="text-sm text-gray-700 font-medium">
+                      <span className="text-sm text-lb-muted font-medium">
                         +60
                       </span>
                     </div>
@@ -394,7 +394,7 @@ export default function ProfilePage() {
                 <div>
                   <Label
                     htmlFor="gender"
-                    className="text-sm font-medium text-gray-700 mb-1.5 block"
+                    className="text-sm font-medium text-lb-muted mb-1.5 block"
                   >
                     Gender
                   </Label>
@@ -423,7 +423,7 @@ export default function ProfilePage() {
                 <div>
                   <Label
                     htmlFor="email"
-                    className="text-sm font-medium text-gray-700 mb-1.5 block"
+                    className="text-sm font-medium text-lb-muted mb-1.5 block"
                   >
                     Email
                   </Label>
@@ -434,14 +434,14 @@ export default function ProfilePage() {
                     className="h-12"
                     disabled
                   />
-                  <p className="text-xs text-gray-500 mt-1">
+                  <p className="text-xs text-lb-muted mt-1">
                     Email cannot be changed
                   </p>
                 </div>
 
                 {/* Date of birth */}
                 <div>
-                  <Label className="text-sm font-medium text-gray-700 mb-1.5 block">
+                  <Label className="text-sm font-medium text-lb-muted mb-1.5 block">
                     Date of birth
                   </Label>
                   <div className="grid grid-cols-3 gap-3">
@@ -495,12 +495,12 @@ export default function ProfilePage() {
 
               {/* Status Messages */}
               {saveError && (
-                <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm">
+                <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-xs text-red-600 text-sm">
                   {saveError}
                 </div>
               )}
               {saveSuccess && (
-                <div className="mt-4 p-3 bg-green-50 border border-green-200 rounded-lg text-green-600 text-sm">
+                <div className="mt-4 p-3 bg-green-50 border border-green-200 rounded-xs text-green-600 text-sm">
                   Profile updated successfully!
                 </div>
               )}
@@ -511,14 +511,14 @@ export default function ProfilePage() {
                   variant="outline"
                   onClick={handleReset}
                   disabled={isSubmitting}
-                  className="px-6 sm:px-8 h-11 sm:h-12 text-sm sm:text-base text-gray-700 border-gray-300 w-full sm:w-auto"
+                  className="px-6 sm:px-8 h-11 sm:h-12 text-sm sm:text-base text-lb-muted border-lb-line w-full sm:w-auto"
                 >
                   Reset all
                 </Button>
                 <Button
                   onClick={handleSubmit(onSubmit)}
                   disabled={isSubmitting || !isDirty}
-                  className="px-6 sm:px-8 h-11 sm:h-12 text-sm sm:text-base bg-linear-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white w-full sm:w-auto"
+                  className="px-6 sm:px-8 h-11 sm:h-12 text-sm sm:text-base bg-lb-red hover:bg-lb-red-dark text-white w-full sm:w-auto"
                 >
                   {isSubmitting ? "Saving..." : "Save changes"}
                 </Button>
@@ -526,7 +526,7 @@ export default function ProfilePage() {
             </div>
 
             {/* Right Sidebar */}
-            <div className="w-full lg:w-96 shrink-0 border-l lg:border-l-0 border-r border-b border-t lg:border-t-0 border-gray-200 rounded-b-lg lg:rounded-bl-none lg:rounded-br-lg overflow-hidden mt-0">
+            <div className="w-full lg:w-96 shrink-0 border-l lg:border-l-0 border-r border-b border-t lg:border-t-0 border-lb-line rounded-b-xs lg:rounded-bl-none lg:rounded-br-xs overflow-hidden mt-0">
               {/* Profile Card */}
               <div
                 className="bg-white p-4 sm:p-6 lg:p-8"
@@ -548,11 +548,11 @@ export default function ProfilePage() {
                     <button
                       onClick={() => fileInputRef.current?.click()}
                       disabled={uploadingImage}
-                      className="flex items-center gap-2 text-xs sm:text-sm font-medium text-gray-600 hover:text-gray-900 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="flex items-center gap-2 text-xs sm:text-sm font-medium text-lb-muted hover:text-lb-navy disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {uploadingImage ? (
                         <>
-                          <div className="w-3.5 h-3.5 sm:w-4 sm:h-4 border-2 border-gray-400 border-t-transparent rounded-full animate-spin" />
+                          <div className="w-3.5 h-3.5 sm:w-4 sm:h-4 border-2 border-lb-steel border-t-transparent rounded-full animate-spin" />
                           Uploading...
                         </>
                       ) : (
@@ -577,17 +577,11 @@ export default function ProfilePage() {
                   </div>
 
                   <div className="flex justify-center lg:justify-start">
-                    {/* Debug: show profileImage value */}
-                    {process.env.NODE_ENV === "development" && (
-                      <div className="absolute top-0 left-0 text-xs bg-black text-white p-1 max-w-50 truncate z-50">
-                        IMG: {profileImage || "empty"}
-                      </div>
-                    )}
                     <div className="relative w-32 h-32 sm:w-36 sm:h-36 lg:w-40 lg:h-40">
-                      <div className="w-full h-full rounded-full overflow-hidden border-4 border-dashed border-gray-300">
+                      <div className="w-full h-full rounded-full overflow-hidden border-4 border-dashed border-lb-line">
                         {uploadingImage ? (
-                          <div className="w-full h-full bg-gray-100 flex items-center justify-center">
-                            <div className="w-8 h-8 border-4 border-purple-400 border-t-transparent rounded-full animate-spin" />
+                          <div className="w-full h-full bg-lb-paper flex items-center justify-center">
+                            <div className="w-8 h-8 border-4 border-lb-panel border-t-transparent rounded-full animate-spin" />
                           </div>
                         ) : profileImage ? (
                           <div className="relative w-full h-full">
@@ -608,7 +602,7 @@ export default function ProfilePage() {
                             />
                           </div>
                         ) : (
-                          <div className="w-full h-full bg-linear-to-br from-purple-400 to-pink-400 flex items-center justify-center text-white text-4xl font-bold">
+                          <div className="w-full h-full bg-lb-panel flex items-center justify-center text-white text-4xl font-bold">
                             {fullName ? fullName.charAt(0).toUpperCase() : "?"}
                           </div>
                         )}
@@ -618,11 +612,11 @@ export default function ProfilePage() {
                 </div>
 
                 <div className="flex flex-col items-center lg:items-start mb-6 sm:mb-8">
-                  <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3 sm:mb-4 text-center lg:text-left">
+                  <h3 className="text-2xl sm:text-3xl font-bold text-lb-navy mb-3 sm:mb-4 text-center lg:text-left">
                     {fullName || "User"}
                   </h3>
 
-                  <div className="flex items-start gap-2 text-xs sm:text-sm text-gray-600 mb-2">
+                  <div className="flex items-start gap-2 text-xs sm:text-sm text-lb-muted mb-2">
                     <svg
                       className="w-5 h-5"
                       fill="none"
@@ -640,7 +634,7 @@ export default function ProfilePage() {
                   </div>
 
                   {roleInfo && (
-                    <div className="flex items-center gap-2 text-sm text-gray-600 mb-2">
+                    <div className="flex items-center gap-2 text-sm text-lb-muted mb-2">
                       <svg
                         className="w-5 h-5"
                         fill="none"
@@ -655,14 +649,14 @@ export default function ProfilePage() {
                         />
                       </svg>
                       <span
-                        className={`px-2 py-0.5 rounded-full text-xs font-medium ${
+                        className={`px-2 py-0.5 rounded-xs text-xs font-medium ${
                           role === "vip"
-                            ? "bg-purple-100 text-purple-800"
+                            ? "bg-lb-sky/40 text-lb-panel"
                             : role === "bulk"
-                            ? "bg-blue-100 text-blue-800"
+                            ? "bg-lb-sky/40 text-lb-panel"
                             : role === "supplier"
                             ? "bg-green-100 text-green-800"
-                            : "bg-gray-100 text-gray-800"
+                            : "bg-lb-paper text-lb-navy"
                         }`}
                       >
                         {roleInfo.name}
@@ -670,7 +664,7 @@ export default function ProfilePage() {
                     </div>
                   )}
 
-                  <div className="flex items-center gap-2 text-sm text-gray-600">
+                  <div className="flex items-center gap-2 text-sm text-lb-muted">
                     <svg
                       className="w-5 h-5"
                       fill="none"
@@ -688,22 +682,22 @@ export default function ProfilePage() {
                   </div>
                 </div>
 
-                <div className="bg-white rounded-lg border border-gray-200 mb-4 sm:mb-6">
+                <div className="bg-white rounded-xs border border-lb-line mb-4 sm:mb-6">
                   <div className="flex flex-col sm:flex-row">
                     <div className="p-4 sm:p-6 flex-1">
-                      <p className="text-xs text-gray-500 mb-1 sm:mb-2">
+                      <p className="text-xs text-lb-muted mb-1 sm:mb-2">
                         Product purchase
                       </p>
-                      <p className="text-base sm:text-lg font-bold text-gray-900">
+                      <p className="text-base sm:text-lg font-bold text-lb-navy">
                         {orderStats.totalProducts} Products
                       </p>
                     </div>
-                    <div className="border-t sm:border-t-0 sm:border-r border-gray-200" />
+                    <div className="border-t sm:border-t-0 sm:border-r border-lb-line" />
                     <div className="p-4 sm:p-6 flex-1">
-                      <p className="text-xs text-gray-500 mb-1 sm:mb-2">
+                      <p className="text-xs text-lb-muted mb-1 sm:mb-2">
                         Total Payment
                       </p>
-                      <p className="text-base sm:text-lg font-bold text-gray-900">
+                      <p className="text-base sm:text-lg font-bold text-lb-navy">
                         RM
                         {(orderStats.totalPayment / 100).toLocaleString(
                           "en-MY",
@@ -715,7 +709,7 @@ export default function ProfilePage() {
                 </div>
 
                 {/* Forgot Password Card */}
-                <div className="bg-white -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 border-t border-gray-200">
+                <div className="bg-white -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 border-t border-lb-line">
                   <div className="flex justify-center mb-4 sm:mb-6">
                     <div className="w-32 h-32 sm:w-36 sm:h-36 lg:w-40 lg:h-40">
                       <svg
@@ -728,10 +722,10 @@ export default function ProfilePage() {
                           cy="140"
                           rx="35"
                           ry="20"
-                          fill="#4F46E5"
+                          fill="#1D5EA8"
                           opacity="0.2"
                         />
-                        <circle cx="70" cy="85" r="35" fill="#4F46E5" />
+                        <circle cx="70" cy="85" r="35" fill="#1D5EA8" />
                         <ellipse cx="75" cy="95" rx="8" ry="12" fill="white" />
                         <ellipse cx="85" cy="95" rx="8" ry="12" fill="white" />
                         <path
@@ -750,11 +744,11 @@ export default function ProfilePage() {
                     </div>
                   </div>
 
-                  <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2 sm:mb-3 text-center lg:text-left">
+                  <h3 className="text-xl sm:text-2xl font-bold text-lb-navy mb-2 sm:mb-3 text-center lg:text-left">
                     Forgot password?
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-gray-500 mb-4 sm:mb-6 text-center lg:text-left">
+                  <p className="text-xs sm:text-sm text-lb-muted mb-4 sm:mb-6 text-center lg:text-left">
                     Don&apos;t worry, you can create a new password for your
                     account.
                   </p>
@@ -762,7 +756,7 @@ export default function ProfilePage() {
                   <Button
                     variant="outline"
                     onClick={() => router.push("/reset-password")}
-                    className="w-full h-11 sm:h-12 text-sm sm:text-base bg-gray-100 border-0 text-gray-900 hover:bg-gray-200 font-medium"
+                    className="w-full h-11 sm:h-12 text-sm sm:text-base bg-lb-paper border-0 text-lb-navy hover:bg-lb-line font-medium"
                   >
                     Reset password
                   </Button>

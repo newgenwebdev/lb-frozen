@@ -13,7 +13,7 @@ export default function ResetPasswordSuccessPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-lb-paper">
       <Navbar />
 
       <div className="flex items-center justify-center px-8 py-20">
@@ -30,12 +30,12 @@ export default function ResetPasswordSuccessPage() {
           </div>
 
           {/* Title */}
-          <h1 className="text-3xl font-semibold text-black mb-4">
+          <h1 className="text-3xl font-semibold text-lb-navy mb-4">
             Successfully changed
           </h1>
 
           {/* Description */}
-          <p className="text-base text-gray-500 mb-8">
+          <p className="text-base text-lb-muted mb-8">
             Now you can log in again with your
             <br />
             new password.

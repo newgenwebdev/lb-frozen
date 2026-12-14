@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { COMPANY, telUrl, whatsappUrl } from "@/lib/data/company";
+import { COMPANY, mapsUrl, telUrl, whatsappUrl } from "@/lib/data/company";
 import QuoteForm from "./QuoteForm";
 import SectionHeader from "./SectionHeader";
 import { CONTAINER, SECTION_IDS } from "./layout";
@@ -44,7 +44,17 @@ export default function ContactSection() {
             </dd>
 
             <dt className="mt-6 text-[13px] text-lb-sky">{t("warehouse")}</dt>
-            <dd className="mt-1 text-base leading-relaxed max-w-md">{COMPANY.address}</dd>
+            <dd className="mt-1 text-base leading-relaxed max-w-md">
+              {COMPANY.address}
+              <a
+                href={mapsUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block mt-1 text-sm text-lb-sky hover:text-white transition-colors"
+              >
+                {t("viewOnMap")} →
+              </a>
+            </dd>
 
             <dt className="mt-6 text-[13px] text-lb-sky">{t("hours")}</dt>
             <dd className="mt-1 text-[15px] leading-relaxed text-[#E8F2FC]">

@@ -90,18 +90,18 @@ export default function PriceDisplay({
     <div className={`flex flex-col ${className}`}>
       {/* Main price display */}
       <div className="flex items-center gap-2">
-        <span className={`${classes.main} text-gray-900`}>
+        <span className={`${classes.main} text-lb-navy`}>
           {formatPrice(displayPrice)}
         </span>
         
         {hasDiscount && (
-          <span className={`${classes.original} text-gray-400 line-through`}>
+          <span className={`${classes.original} text-lb-steel line-through`}>
             {formatPrice(originalPrice)}
           </span>
         )}
 
         {discountPercent > 0 && (
-          <span className={`${classes.badge} bg-[#C52129] text-white rounded-full font-semibold`}>
+          <span className={`${classes.badge} bg-lb-red text-white rounded-full font-semibold`}>
             {discountPercent}% OFF
           </span>
         )}
@@ -114,8 +114,8 @@ export default function PriceDisplay({
             role === CUSTOMER_ROLES.VIP 
               ? 'bg-amber-100 text-amber-800' 
               : role === CUSTOMER_ROLES.BULK 
-                ? 'bg-blue-100 text-blue-800'
-                : 'bg-gray-100 text-gray-800'
+                ? 'bg-lb-sky/40 text-lb-panel'
+                : 'bg-lb-paper text-lb-navy'
           }`}>
             {role === CUSTOMER_ROLES.VIP && '⭐ VIP Price'}
             {role === CUSTOMER_ROLES.BULK && '📦 Bulk Price'}
@@ -126,7 +126,7 @@ export default function PriceDisplay({
 
       {/* Show all prices comparison (optional) */}
       {showAllPrices && isAuthenticated && (
-        <div className="mt-2 text-xs text-gray-500 space-y-0.5">
+        <div className="mt-2 text-xs text-lb-muted space-y-0.5">
           <div className="flex justify-between">
             <span>Retail:</span>
             <span>{formatPrice(retailPrice)}</span>
@@ -134,7 +134,7 @@ export default function PriceDisplay({
           {canSeeBulkPrices && bulkPrice && (
             <div className="flex justify-between">
               <span>Bulk:</span>
-              <span className={role === CUSTOMER_ROLES.BULK ? 'font-semibold text-blue-600' : ''}>
+              <span className={role === CUSTOMER_ROLES.BULK ? 'font-semibold text-lb-cold' : ''}>
                 {formatPrice(bulkPrice)}
               </span>
             </div>
@@ -173,9 +173,9 @@ export function InlinePrice({
 
   return (
     <span className={className}>
-      <span className="font-bold text-gray-900">{formatPrice(price)}</span>
+      <span className="font-bold text-lb-navy">{formatPrice(price)}</span>
       {originalPrice && originalPrice > price && (
-        <span className="ml-1 text-gray-400 line-through text-sm">
+        <span className="ml-1 text-lb-steel line-through text-sm">
           {formatPrice(originalPrice)}
         </span>
       )}

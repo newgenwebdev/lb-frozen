@@ -11,12 +11,12 @@ import { useCartContext } from "@/lib/CartContext";
 import { COMPANY } from "@/lib/data/company";
 import { CONTAINER, SECTION_IDS, scrollToSection } from "./layout";
 
+// Same order as the sections on the page
 const NAV_ITEMS = [
   { key: "products", id: SECTION_IDS.products },
   { key: "process", id: SECTION_IDS.process },
-  { key: "customers", id: SECTION_IDS.customers },
-  { key: "ordering", id: SECTION_IDS.ordering },
   { key: "about", id: SECTION_IDS.about },
+  { key: "ordering", id: SECTION_IDS.ordering },
   { key: "contact", id: SECTION_IDS.contact },
 ] as const;
 

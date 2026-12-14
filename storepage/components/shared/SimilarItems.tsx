@@ -121,7 +121,7 @@ export function SimilarItems({
       <div className="flex gap-4 overflow-hidden">
         {[...Array(5)].map((_, i) => (
           <div key={i} className="shrink-0 w-50 lg:w-60">
-            <div className="bg-white/20 rounded-2xl aspect-square animate-pulse" />
+            <div className="bg-white/20 rounded-xs aspect-square animate-pulse" />
             <div className="mt-3 space-y-2">
               <div className="h-4 bg-white/20 rounded animate-pulse" />
               <div className="h-4 bg-white/20 rounded w-2/3 animate-pulse" />
@@ -150,7 +150,7 @@ export function SimilarItems({
               disabled={!canScrollLeft}
               className={`w-10 h-10 lg:w-12 lg:h-12 bg-white rounded-full flex items-center justify-center transition-all ${
                 canScrollLeft
-                  ? "hover:bg-gray-100 cursor-pointer"
+                  ? "hover:bg-lb-paper cursor-pointer"
                   : "opacity-50 cursor-not-allowed"
               }`}
             >
@@ -173,7 +173,7 @@ export function SimilarItems({
               disabled={!canScrollRight}
               className={`w-10 h-10 lg:w-12 lg:h-12 bg-white rounded-full flex items-center justify-center transition-all ${
                 canScrollRight
-                  ? "hover:bg-gray-100 cursor-pointer"
+                  ? "hover:bg-lb-paper cursor-pointer"
                   : "opacity-50 cursor-not-allowed"
               }`}
             >
@@ -224,12 +224,12 @@ export function SimilarItems({
             return (
               <div key={product.id} className="shrink-0 w-50 lg:w-60">
                 <Link href={`/product/${product.id}`}>
-                  <div className="bg-white rounded-2xl overflow-hidden hover:shadow-lg transition-shadow">
+                  <div className="bg-white rounded-xs overflow-hidden hover:shadow-lg transition-shadow">
                     {/* Image Container */}
                     <div className="relative aspect-square">
                       {/* Discount Badge */}
                       {discountPercent > 0 && (
-                        <div className="absolute top-3 left-3 bg-[#C52129] text-white text-xs font-semibold px-2 py-1 rounded-full z-10">
+                        <div className="absolute top-3 left-3 bg-lb-red text-white text-xs font-semibold px-2 py-1 rounded-xs z-10">
                           {discountPercent}% OFF
                         </div>
                       )}
@@ -237,7 +237,7 @@ export function SimilarItems({
                       {/* Trending Badge */}
                       {isTrending && (
                         <div className="absolute top-3 right-12 flex items-center gap-1">
-                          <span className="bg-[#23429B] text-white text-[10px] px-2 py-0.5 rounded-full flex items-center gap-1">
+                          <span className="bg-lb-panel text-white text-[10px] px-2 py-0.5 rounded-xs flex items-center gap-1">
                             📈 Trends
                           </span>
                         </div>
@@ -246,13 +246,13 @@ export function SimilarItems({
                       {/* Heart Button */}
                       <button
                         onClick={(e) => handleWishlistToggle(e, product)}
-                        className="absolute top-3 right-3 w-8 h-8 bg-white rounded-full flex items-center justify-center hover:bg-gray-100 z-10 shadow-sm"
+                        className="absolute top-3 right-3 w-8 h-8 bg-white rounded-full flex items-center justify-center hover:bg-lb-paper z-10 shadow-sm"
                       >
                         <svg
                           className={`w-4 h-4 transition-colors ${
                             isFavorite
-                              ? "text-[#C52129] fill-current"
-                              : "text-gray-400"
+                              ? "text-lb-red fill-current"
+                              : "text-lb-steel"
                           }`}
                           fill={isFavorite ? "currentColor" : "none"}
                           stroke="currentColor"
@@ -278,7 +278,7 @@ export function SimilarItems({
 
                     {/* Product Info */}
                     <div className="p-3 lg:p-4">
-                      <h3 className="font-semibold text-gray-900 text-sm line-clamp-2 min-h-10 mb-2">
+                      <h3 className="font-semibold text-lb-navy text-sm line-clamp-2 min-h-10 mb-2">
                         {product.title}
                       </h3>
 
@@ -298,7 +298,7 @@ export function SimilarItems({
                               </svg>
                             ))}
                           </div>
-                          <span className="text-xs text-gray-500">
+                          <span className="text-xs text-lb-muted">
                             {rating.toFixed(1)} (
                             {reviewCount > 1000
                               ? `${(reviewCount / 1000).toFixed(1)}k`
@@ -311,11 +311,11 @@ export function SimilarItems({
                       {/* Price Row */}
                       <div className="flex items-end justify-between">
                         <div className="flex-1 min-w-0">
-                          <div className="text-lg font-bold text-gray-900">
+                          <div className="text-lg font-bold text-lb-navy">
                             RM{(price / 100).toFixed(2)}
                           </div>
                           {originalPrice > price && (
-                            <div className="text-sm text-[#C52129] line-through">
+                            <div className="text-sm text-lb-red line-through">
                               RM{(originalPrice / 100).toFixed(2)}
                             </div>
                           )}
@@ -332,10 +332,10 @@ export function SimilarItems({
                                 price: price,
                               });
                             }}
-                            className="w-8 h-8 shrink-0 ml-3 border border-gray-200 rounded-full flex items-center justify-center hover:border-[#23429B] hover:text-[#23429B] transition-colors"
+                            className="w-8 h-8 shrink-0 ml-3 border border-lb-line rounded-full flex items-center justify-center hover:border-lb-panel hover:text-lb-panel transition-colors"
                           >
                             <svg
-                              className="w-4 h-4 text-gray-400"
+                              className="w-4 h-4 text-lb-steel"
                               fill="none"
                               stroke="currentColor"
                               viewBox="0 0 24 24"

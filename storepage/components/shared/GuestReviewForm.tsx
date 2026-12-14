@@ -124,10 +124,10 @@ export function GuestReviewForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="text-center mb-6">
-        <h3 className="text-lg font-semibold text-gray-900">
+        <h3 className="text-lg font-semibold text-lb-navy">
           Write a Review for
         </h3>
-        <p className="text-gray-600">{productName}</p>
+        <p className="text-lb-muted">{productName}</p>
       </div>
 
       {/* Star Rating */}
@@ -154,7 +154,7 @@ export function GuestReviewForm({
                 className={`w-8 h-8 ${
                   star <= (hoveredRating || rating)
                     ? "fill-yellow-400 text-yellow-400"
-                    : "text-gray-300"
+                    : "text-lb-steel"
                 }`}
               />
             </button>
@@ -246,7 +246,7 @@ export function GuestReviewForm({
           maxLength={5000}
           className={errors.content ? "border-red-500" : ""}
         />
-        <div className="flex justify-between text-xs text-gray-500">
+        <div className="flex justify-between text-xs text-lb-muted">
           {errors.content ? (
             <p className="text-red-500">{errors.content}</p>
           ) : (
@@ -263,8 +263,8 @@ export function GuestReviewForm({
       </div>
 
       {/* Notice */}
-      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-        <p className="text-sm text-blue-800">
+      <div className="bg-lb-paper border border-lb-sky rounded-xs p-4">
+        <p className="text-sm text-lb-panel">
           <strong>Note:</strong> Your review will be visible after our team
           reviews it. This usually takes 1-2 business days.
         </p>
@@ -285,7 +285,7 @@ export function GuestReviewForm({
         <Button
           type="submit"
           disabled={isSubmitting}
-          className="flex-1 bg-gradient-to-b from-[#23429B] to-[#C52129] text-white"
+          className="flex-1 bg-lb-red hover:bg-lb-red-dark text-white"
         >
           {isSubmitting ? (
             <>

@@ -65,7 +65,7 @@ export default function LanguageSwitcher({
         <button
           aria-label={t("label")}
           disabled={isPending}
-          className={`flex items-center gap-1 text-gray-600 hover:text-gray-900 transition-colors outline-none ${
+          className={`flex items-center gap-1 text-lb-muted hover:text-lb-navy transition-colors outline-none ${
             isPending ? "opacity-50" : ""
           }`}
         >
@@ -92,7 +92,7 @@ export default function LanguageSwitcher({
           <DropdownMenuItem
             key={item}
             onClick={() => handleChange(item)}
-            className={item === locale ? "font-semibold text-[#23429B]" : ""}
+            className={item === locale ? "font-semibold text-lb-panel" : ""}
           >
             <span className="flex-1">{t(item)}</span>
             {item === locale && (

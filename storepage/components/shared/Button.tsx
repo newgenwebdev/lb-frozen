@@ -18,9 +18,9 @@ export default function Button({
   
   const variantClasses = {
     primary: disabled 
-      ? 'bg-gradient-to-b from-[#6C80BC] to-[#DD7E83] text-white cursor-not-allowed'
-      : 'bg-gradient-to-b from-[#23429B] to-[#C52129] text-white hover:opacity-90',
-    secondary: 'bg-gray-100 text-gray-800 hover:bg-gray-200'
+      ? 'bg-lb-red/50 text-white cursor-not-allowed'
+      : 'bg-lb-red text-white hover:bg-lb-red-dark',
+    secondary: 'bg-lb-paper text-lb-navy hover:bg-lb-line'
   };
   
   const widthClass = fullWidth ? 'w-full' : '';

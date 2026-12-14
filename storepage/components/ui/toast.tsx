@@ -70,7 +70,7 @@ export function Toast({ message, type = "info", duration = 3000, onClose }: Toas
 
   return createPortal(
     <div
-      className={`fixed top-4 right-4 z-9999 flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg transition-all duration-300 ${
+      className={`fixed top-4 right-4 z-9999 flex items-center gap-3 px-4 py-3 rounded-xs shadow-lg transition-all duration-300 ${
         toastStyles[type]
       } ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-full"}`}
     >

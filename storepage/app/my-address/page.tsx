@@ -126,7 +126,7 @@ export default function MyAddressPage() {
     return (
       <div className="mx-auto px-4 sm:px-6 py-4 sm:py-8">
         <div className="flex items-center justify-center h-64">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600"></div>
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-lb-panel"></div>
         </div>
       </div>
     );
@@ -154,38 +154,38 @@ export default function MyAddressPage() {
         {/* Main Content */}
         <div className="flex-1">
           {/* Header */}
-          <div className="border rounded-t-lg border-gray-200 p-4 sm:p-6 mb-0">
-            <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">
+          <div className="border rounded-t-xs border-lb-line p-4 sm:p-6 mb-0">
+            <h2 className="text-xl sm:text-2xl font-bold text-lb-navy mb-2">
               My address
             </h2>
-            <p className="text-xs sm:text-sm text-gray-500">
+            <p className="text-xs sm:text-sm text-lb-muted">
               Manage your saved shipping address and add your new address for future orders
             </p>
           </div>
 
           {/* Your address section */}
-          <div className="bg-white border-l border-r border-b rounded-b-lg border-gray-200 p-4 sm:p-6">
-            <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-4">
+          <div className="bg-white border-l border-r border-b rounded-b-xs border-lb-line p-4 sm:p-6">
+            <h3 className="text-base sm:text-lg font-bold text-lb-navy mb-4">
               Your address ({addresses.length})
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Dynamic Address Cards */}
               {addresses.map((addr) => (
-                <div key={addr.id} className="border border-gray-200 rounded-lg p-4 sm:p-6">
+                <div key={addr.id} className="border border-lb-line rounded-xs p-4 sm:p-6">
                   <div className="flex items-start justify-between mb-4">
-                    <h4 className="text-sm sm:text-base font-semibold text-gray-900">
+                    <h4 className="text-sm sm:text-base font-semibold text-lb-navy">
                       {getAddressName(addr)}
                     </h4>
                     {addr.is_default_shipping && (
-                      <span className="text-xs font-medium text-blue-600 bg-blue-50 px-3 py-1 rounded-full">
+                      <span className="text-xs font-medium text-lb-cold bg-lb-paper px-3 py-1 rounded-xs">
                         Default
                       </span>
                     )}
                   </div>
 
                   <div className="space-y-3 mb-6">
-                    <div className="flex gap-3 text-gray-600">
+                    <div className="flex gap-3 text-lb-muted">
                       <svg
                         className="w-5 h-5 mt-0.5 shrink-0"
                         fill="none"
@@ -209,13 +209,13 @@ export default function MyAddressPage() {
                         {formatAddress(addr) || "No address details"}
                       </p>
                       {(addr.metadata as Record<string, string> | undefined)?.area && (
-                        <p className="text-xs text-neutral-500 mt-0.5">
+                        <p className="text-xs text-lb-muted mt-0.5">
                           Delivery area: {(addr.metadata as Record<string, string>).area}
                         </p>
                       )}
                     </div>
 
-                    <div className="flex gap-3 text-gray-600">
+                    <div className="flex gap-3 text-lb-muted">
                       <svg
                         className="w-5 h-5 shrink-0"
                         fill="none"
@@ -237,7 +237,7 @@ export default function MyAddressPage() {
                     {!addr.is_default_shipping && (
                       <Button 
                         variant="outline" 
-                        className="flex-1 text-gray-700 border-gray-300 hover:bg-gray-50"
+                        className="flex-1 text-lb-muted border-lb-line hover:bg-lb-paper"
                         onClick={() => handleSetDefault(addr.id)}
                         disabled={settingDefaultId === addr.id}
                       >
@@ -246,7 +246,7 @@ export default function MyAddressPage() {
                     )}
                     <Button 
                       variant="outline" 
-                      className="flex-1 text-gray-700 border-gray-300 hover:bg-gray-50"
+                      className="flex-1 text-lb-muted border-lb-line hover:bg-lb-paper"
                       onClick={() => openEditDialog(addr)}
                     >
                       <svg
@@ -265,7 +265,7 @@ export default function MyAddressPage() {
                       Edit
                     </Button>
                     <button 
-                      className="p-2.5 hover:bg-red-50 rounded-lg transition-colors border border-gray-300 disabled:opacity-50"
+                      className="p-2.5 hover:bg-red-50 rounded-xs transition-colors border border-lb-line disabled:opacity-50"
                       onClick={() => addr.id && openDeleteConfirm(addr.id)}
                       disabled={deletingId === addr.id}
                     >
@@ -293,9 +293,9 @@ export default function MyAddressPage() {
 
               {/* Empty State if no addresses */}
               {addresses.length === 0 && (
-                <div className="col-span-full text-center py-8 text-gray-500">
+                <div className="col-span-full text-center py-8 text-lb-muted">
                   <svg
-                    className="w-12 h-12 mx-auto mb-4 text-gray-300"
+                    className="w-12 h-12 mx-auto mb-4 text-lb-steel"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -320,12 +320,12 @@ export default function MyAddressPage() {
 
               {/* Add new address */}
               <div 
-                className="border border-dashed border-gray-300 rounded-lg p-6 flex flex-col items-center justify-center min-h-55 hover:border-gray-400 hover:bg-gray-50 transition-colors cursor-pointer"
+                className="border border-dashed border-lb-line rounded-xs p-6 flex flex-col items-center justify-center min-h-55 hover:border-lb-steel hover:bg-lb-paper transition-colors cursor-pointer"
                 onClick={openAddDialog}
               >
-                <div className="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center mb-3">
+                <div className="w-12 h-12 rounded-full bg-lb-paper flex items-center justify-center mb-3">
                   <svg
-                    className="w-6 h-6 text-gray-600"
+                    className="w-6 h-6 text-lb-muted"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -338,7 +338,7 @@ export default function MyAddressPage() {
                     />
                   </svg>
                 </div>
-                <p className="text-sm sm:text-base text-gray-900 font-medium">Add new address</p>
+                <p className="text-sm sm:text-base text-lb-navy font-medium">Add new address</p>
               </div>
             </div>
           </div>

@@ -5,11 +5,10 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { AddToCartSuccessDialog } from "@/components/shared/AddToCartSuccessDialog";
 import { getDisplayPrice } from "@/lib/pricing";
 import { useProductsQuery } from "@/lib/queries";
 import { useCartContext } from "@/lib/CartContext";
-import { useUIStore } from "@/lib/stores";
+import { useToast } from "@/components/ui/toast";
 import PhotoFrame from "./PhotoFrame";
 import { CONTAINER, SECTION_IDS } from "./layout";
 
@@ -47,7 +46,7 @@ export default function FlashDealsSection() {
   const t = useTranslations("HomeRedesign.specials");
   const tp = useTranslations("HomeRedesign.products");
   const { addItem } = useCartContext();
-  const { cartSuccessDialog, showCartSuccess, hideCartSuccess } = useUIStore();
+  const { showToast } = useToast();
 
   const { data, isLoading } = useProductsQuery({ flash_sale: true, limit: OFFER_COUNT });
   const offers = (data?.products || []).slice(0, OFFER_COUNT);
@@ -62,21 +61,15 @@ export default function FlashDealsSection() {
   }, []);
   const countdown = remaining === null ? null : splitDuration(remaining);
 
-  const handleAddToCart = async (
-    variantId: string,
-    product: { title: string; thumbnail?: string; price: number; variantTitle?: string }
-  ) => {
+  // Feedback is immediate: the cart badge counts the pending item (see CartContext) and the
+  // toast shows straight away; if the server rejects the item we say so.
+  const handleAddToCart = async (variantId: string, title: string) => {
+    showToast(t("addedToCart", { name: title }), "success");
     try {
       await addItem(variantId, 1);
-      showCartSuccess({
-        name: product.title,
-        price: product.price,
-        image: product.thumbnail,
-        quantity: 1,
-        variantTitle: product.variantTitle,
-      });
     } catch (error) {
       console.error("Failed to add to cart:", error);
+      showToast(t("addToCartFailed"), "error");
     }
   };
 
@@ -152,12 +145,7 @@ export default function FlashDealsSection() {
                       disabled={!variant?.id}
                       onClick={() => {
                         if (!variant?.id) return;
-                        handleAddToCart(variant.id, {
-                          title: product.title || "",
-                          thumbnail: product.thumbnail || undefined,
-                          price,
-                          variantTitle: variant.title || undefined,
-                        });
+                        handleAddToCart(variant.id, product.title || "");
                       }}
                       className="mt-4 w-full px-3.5 py-2 rounded-xs border border-lb-cold text-[13px] text-lb-cold hover:bg-lb-cold hover:text-white transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
                     >
@@ -177,12 +165,6 @@ export default function FlashDealsSection() {
           </div>
         </div>
       </div>
-
-      <AddToCartSuccessDialog
-        open={cartSuccessDialog.open}
-        onOpenChange={(open) => !open && hideCartSuccess()}
-        product={cartSuccessDialog.product}
-      />
     </section>
   );
 }

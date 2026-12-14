@@ -15,7 +15,7 @@ export default function Breadcrumb({ items, className }: BreadcrumbProps) {
     <div
       className={
         className ??
-        "flex items-center gap-2 text-xs sm:text-sm text-gray-600 mb-4 sm:mb-8"
+        "flex items-center gap-2 text-xs sm:text-sm text-lb-muted mb-4 sm:mb-8"
       }
     >
       {items.map((item, index) => {
@@ -23,11 +23,11 @@ export default function Breadcrumb({ items, className }: BreadcrumbProps) {
         return (
           <span key={`${item.label}-${index}`} className="flex items-center gap-2">
             {item.href && !isLast ? (
-              <Link href={item.href} className="hover:text-gray-900">
+              <Link href={item.href} className="hover:text-lb-navy">
                 {item.label}
               </Link>
             ) : (
-              <span className={isLast ? "text-gray-900 font-medium" : undefined}>
+              <span className={isLast ? "text-lb-navy font-medium" : undefined}>
                 {item.label}
               </span>
             )}

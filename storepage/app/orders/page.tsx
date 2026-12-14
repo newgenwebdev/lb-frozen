@@ -46,10 +46,10 @@ const getStatusBadge = (fulfillmentStatus: string, orderStatus: string) => {
   }
   switch (fulfillmentStatus?.toLowerCase()) {
     case "not_fulfilled":
-      return { label: "Waiting", className: "bg-gray-100 text-gray-600" };
+      return { label: "Waiting", className: "bg-lb-paper text-lb-muted" };
     case "packed":
     case "packing":
-      return { label: "Packing", className: "bg-blue-50 text-blue-600" };
+      return { label: "Packing", className: "bg-lb-paper text-lb-cold" };
     case "shipped":
     case "delivering":
       return { label: "Delivering", className: "bg-orange-50 text-orange-600" };
@@ -57,7 +57,7 @@ const getStatusBadge = (fulfillmentStatus: string, orderStatus: string) => {
     case "completed":
       return { label: "Completed", className: "bg-green-50 text-green-600" };
     default:
-      return { label: "Waiting", className: "bg-gray-100 text-gray-600" };
+      return { label: "Waiting", className: "bg-lb-paper text-lb-muted" };
   }
 };
 
@@ -94,8 +94,8 @@ export default function OrdersPage() {
       <div className="mx-auto px-4 sm:px-6 py-4 sm:py-8">
         <div className="flex items-center justify-center min-h-100">
           <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#23429B] mx-auto mb-4"></div>
-            <p className="text-gray-600">Loading orders...</p>
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-lb-panel mx-auto mb-4"></div>
+            <p className="text-lb-muted">Loading orders...</p>
           </div>
         </div>
       </div>
@@ -129,15 +129,15 @@ export default function OrdersPage() {
 
         {/* Main Content */}
         <div className="flex-1">
-          <div className="bg-white rounded-xl border border-gray-200">
+          <div className="bg-white rounded-xs border border-lb-line">
             {/* Header */}
-            <div className="p-4 sm:p-6 border-b border-gray-100">
-              <h1 className="text-xl sm:text-2xl font-bold text-gray-900 mb-1">My orders</h1>
-              <p className="text-sm text-gray-500">Monitor your current orders and ensure they match the delivery.</p>
+            <div className="p-4 sm:p-6 border-b border-lb-line">
+              <h1 className="text-xl sm:text-2xl font-bold text-lb-navy mb-1">My orders</h1>
+              <p className="text-sm text-lb-muted">Monitor your current orders and ensure they match the delivery.</p>
             </div>
 
             {/* Status Tabs */}
-            <div className="border-b border-gray-200">
+            <div className="border-b border-lb-line">
               <div className="flex overflow-x-auto scrollbar-hide">
                 {STATUS_TABS.map((tab) => (
                   <button
@@ -145,8 +145,8 @@ export default function OrdersPage() {
                     onClick={() => setActiveTab(tab.key)}
                     className={`px-4 sm:px-6 py-3 text-sm font-medium whitespace-nowrap border-b-2 transition-colors ${
                       activeTab === tab.key
-                        ? "border-blue-600 text-blue-600"
-                        : "border-transparent text-gray-500 hover:text-gray-700"
+                        ? "border-lb-cold text-lb-cold"
+                        : "border-transparent text-lb-muted hover:text-lb-muted"
                     }`}
                   >
                     {tab.label}
@@ -159,10 +159,10 @@ export default function OrdersPage() {
             <div className="p-4 sm:p-6">
               {filteredOrders.length === 0 ? (
                 <div className="text-center py-12">
-                  <div className="w-16 h-16 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
-                    <Package className="w-8 h-8 text-gray-400" />
+                  <div className="w-16 h-16 mx-auto mb-4 bg-lb-paper rounded-full flex items-center justify-center">
+                    <Package className="w-8 h-8 text-lb-steel" />
                   </div>
-                  <p className="text-gray-600 mb-4">No orders found</p>
+                  <p className="text-lb-muted mb-4">No orders found</p>
                   <Button onClick={() => window.location.href = "/"}>
                     Start Shopping
                   </Button>
@@ -176,34 +176,34 @@ export default function OrdersPage() {
                     return (
                       <div 
                         key={order.id}
-                        className="border border-gray-200 rounded-xl p-4 sm:p-5"
+                        className="border border-lb-line rounded-xs p-4 sm:p-5"
                       >
                         {/* Order Header */}
                         <div className="flex items-start justify-between mb-4">
                           <div className="flex items-start gap-3">
-                            <div className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center">
-                              <Package className="w-5 h-5 text-gray-500" />
+                            <div className="w-10 h-10 bg-lb-paper rounded-xs flex items-center justify-center">
+                              <Package className="w-5 h-5 text-lb-muted" />
                             </div>
                             <div>
-                              <p className="font-semibold text-gray-900">
+                              <p className="font-semibold text-lb-navy">
                                 ID : {formatOrderId(order.display_id, order.id)}
                               </p>
-                              <div className="flex items-center gap-1 text-sm text-gray-500 mt-0.5">
+                              <div className="flex items-center gap-1 text-sm text-lb-muted mt-0.5">
                                 <Calendar className="w-3.5 h-3.5" />
                                 <span>Est. Arrive at {getEstimatedArrival(order.created_at)}</span>
                               </div>
                             </div>
                           </div>
-                          <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium ${statusBadge.className}`}>
+                          <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xs text-sm font-medium ${statusBadge.className}`}>
                             <Calendar className="w-4 h-4" />
                             {statusBadge.label}
                           </div>
                         </div>
 
                         {/* Product Info */}
-                        <div className="bg-gray-50 rounded-xl p-4 mb-4">
+                        <div className="bg-lb-paper rounded-xs p-4 mb-4">
                           <div className="flex items-center gap-4">
-                            <div className="w-20 h-20 bg-white rounded-lg overflow-hidden border border-gray-200 shrink-0">
+                            <div className="w-20 h-20 bg-white rounded-xs overflow-hidden border border-lb-line shrink-0">
                               {firstItem?.thumbnail ? (
                                 <Image
                                   src={firstItem.thumbnail}
@@ -213,19 +213,19 @@ export default function OrdersPage() {
                                   className="w-full h-full object-cover"
                                 />
                               ) : (
-                                <div className="w-full h-full flex items-center justify-center text-gray-400">
+                                <div className="w-full h-full flex items-center justify-center text-lb-steel">
                                   <Package className="w-8 h-8" />
                                 </div>
                               )}
                             </div>
                             <div className="flex-1 min-w-0">
-                              <h3 className="font-semibold text-gray-900 mb-1">
+                              <h3 className="font-semibold text-lb-navy mb-1">
                                 {firstItem?.title || "Product"}
                                 {order.items?.length > 1 && (
-                                  <span className="text-gray-500 font-normal"> +{order.items.length - 1} more</span>
+                                  <span className="text-lb-muted font-normal"> +{order.items.length - 1} more</span>
                                 )}
                               </h3>
-                              <p className="text-blue-600 font-bold">
+                              <p className="text-lb-cold font-bold">
                                 Total : RM{((order.total || 0) / 100).toLocaleString("en-MY", { minimumFractionDigits: 2 })}
                               </p>
                             </div>
@@ -243,12 +243,12 @@ export default function OrdersPage() {
                                   <div className="w-2 h-2 bg-orange-400 rounded-full"></div>
                                 </div>
                               </div>
-                              <span className="font-medium text-gray-900">
+                              <span className="font-medium text-lb-navy">
                                 {order.payment_status === "captured" ? "Paid" : "Credit Card"}
                               </span>
                             </div>
                             {/* Shipping Address */}
-                            <p className="text-sm text-gray-500">
+                            <p className="text-sm text-lb-muted">
                               Penghantaran ke: {[
                                 order.shipping_address?.city,
                                 order.shipping_address?.province || order.shipping_address?.address_1,
@@ -280,7 +280,7 @@ export default function OrdersPage() {
                               <Link href="/help-support">
                                 <Button 
                                   variant="outline" 
-                                  className="border-gray-200 text-gray-700 hover:bg-gray-50 px-6"
+                                  className="border-lb-line text-lb-muted hover:bg-lb-paper px-6"
                                 >
                                   Contact admin
                                 </Button>

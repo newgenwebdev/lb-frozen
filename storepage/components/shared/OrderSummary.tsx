@@ -26,19 +26,19 @@ export function OrderSummary({
   disabledMessage,
 }: OrderSummaryProps) {
   return (
-    <div className="bg-white border rounded-2xl p-6">
-      <h3 className="font-bold text-gray-900 text-lg mb-6">Order summary</h3>
+    <div className="bg-white border rounded-xs p-6">
+      <h3 className="font-bold text-lb-navy text-lg mb-6">Order summary</h3>
 
       <div className="space-y-4 mb-4">
-        <div className="flex justify-between text-gray-700">
+        <div className="flex justify-between text-lb-muted">
           <span>Subtotal ({itemCount} items)</span>
           <span className="font-medium">RM{subtotal.toFixed(2)}</span>
         </div>
-        <div className="flex justify-between items-center text-gray-700">
+        <div className="flex justify-between items-center text-lb-muted">
           <div className="flex items-center gap-1">
             <span>Savings</span>
             <svg
-              className="w-4 h-4 text-gray-400"
+              className="w-4 h-4 text-lb-steel"
               fill="currentColor"
               viewBox="0 0 20 20"
             >
@@ -54,25 +54,25 @@ export function OrderSummary({
           </span>
         </div>
 
-        <div className="border-t border-dotted border-gray-300 my-4"></div>
+        <div className="border-t border-dotted border-lb-line my-4"></div>
 
-        <div className="flex justify-between text-neutral-700">
+        <div className="flex justify-between text-lb-muted">
           <span>Shipping</span>
-          <span className={`font-medium ${shippingCost === 0 ? 'text-neutral-400' : 'text-neutral-700'}`}>
+          <span className={`font-medium ${shippingCost === 0 ? 'text-lb-steel' : 'text-lb-muted'}`}>
             {shippingCost === 0 ? 'Select delivery area' : `RM${shippingCost.toFixed(2)}`}
           </span>
         </div>
 
-        <div className="flex justify-between text-gray-700">
+        <div className="flex justify-between text-lb-muted">
           <span>Taxes</span>
-          <span className="font-medium text-gray-700">Shown at checkout</span>
+          <span className="font-medium text-lb-muted">Shown at checkout</span>
         </div>
       </div>
 
-      <div className="border-t border-dotted border-gray-300 pt-4 mb-6">
+      <div className="border-t border-dotted border-lb-line pt-4 mb-6">
         <div className="flex justify-between items-center">
-          <span className="text-gray-700 font-semibold">Estimated total</span>
-          <span className="text-2xl font-bold text-[#23429B]">
+          <span className="text-lb-muted font-semibold">Estimated total</span>
+          <span className="text-2xl font-bold text-lb-panel">
             RM{estimatedTotal.toFixed(2)}
           </span>
         </div>
@@ -84,9 +84,9 @@ export function OrderSummary({
           <button
             onClick={onProceedToPayment}
             disabled={isProcessing || disabled}
-            className="w-full py-3.5 rounded-full font-semibold text-white mb-3 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+            className="w-full py-3.5 rounded-xs font-semibold text-white mb-3 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             style={{
-              background: disabled ? "#9CA3AF" : "linear-gradient(to bottom, #23429B, #C52129)",
+              background: disabled ? "#9CA3AF" : "#E8453C",
             }}
           >
             {isProcessing ? (
@@ -107,7 +107,7 @@ export function OrderSummary({
         </div>
       )}
 
-      <div className="flex items-start gap-2 text-xs text-gray-500">
+      <div className="flex items-start gap-2 text-xs text-lb-muted">
         <svg
           className="w-4 h-4 shrink-0 mt-0.5"
           fill="currentColor"

@@ -2,12 +2,18 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { COMPANY } from "@/lib/data/company";
 import Button from "@/components/shared/Button";
 import { useLoginForm } from "@/lib/forms";
 import { useLoginMutation } from "@/lib/queries";
 
+const FEATURES = ["coldChain", "onTime", "both", "certified"] as const;
+
 export default function LoginPage() {
+  const tHero = useTranslations("HomeRedesign.hero");
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
@@ -34,10 +40,10 @@ export default function LoginPage() {
   return (
     <div className="flex min-h-screen">
       {/* Left side - Login Form */}
-      <div className="flex w-full lg:w-1/2 items-center justify-center px-8 py-12 bg-white">
+      <div className="flex w-full lg:w-1/2 items-center justify-center px-8 py-12 bg-lb-paper">
         <div className="w-full max-w-md">
           {/* Logo */}
-          <div className="mb-16 flex justify-center">
+          <Link href="/" className="mb-16 flex justify-center">
             <Image
               src="/lb-logo.png"
               alt="LB Frozen Logo"
@@ -45,14 +51,14 @@ export default function LoginPage() {
               height={120}
               priority
             />
-          </div>
+          </Link>
 
           {/* Welcome Text */}
           <div className="mb-10 text-center">
-            <h1 className="text-3xl font-semibold text-black mb-3">
+            <h1 className="text-3xl font-black text-lb-navy mb-3">
               Welcome back!
             </h1>
-            <p className="text-gray-500">
+            <p className="text-lb-muted">
               Log in now and buy the items you have saved in your cart.
             </p>
           </div>
@@ -70,7 +76,7 @@ export default function LoginPage() {
             <div>
               <label
                 htmlFor="email"
-                className="block text-base font-normal text-black mb-2"
+                className="block text-base font-normal text-lb-navy mb-2"
               >
                 Email
               </label>
@@ -80,8 +86,8 @@ export default function LoginPage() {
                 {...register("email")}
                 placeholder="Enter your email"
                 className={`w-full px-4 py-3.5 border ${
-                  errors.email ? "border-red-500" : "border-gray-200"
-                } focus:ring-2 focus:ring-pink-400 focus:border-transparent outline-none transition bg-gray-50 text-gray-500 placeholder:text-gray-400`}
+                  errors.email ? "border-red-500" : "border-lb-line"
+                } focus:ring-2 focus:ring-lb-cold focus:border-transparent outline-none transition bg-white text-lb-navy placeholder:text-lb-steel`}
               />
               {errors.email && (
                 <p className="mt-1 text-sm text-red-500">{errors.email.message}</p>
@@ -92,7 +98,7 @@ export default function LoginPage() {
             <div>
               <label
                 htmlFor="password"
-                className="block text-base font-normal text-black mb-2"
+                className="block text-base font-normal text-lb-navy mb-2"
               >
                 Password
               </label>
@@ -103,13 +109,13 @@ export default function LoginPage() {
                   {...register("password")}
                   placeholder="Enter your password"
                   className={`w-full px-4 py-3.5 border ${
-                    errors.password ? "border-red-500" : "border-gray-200"
-                  } focus:ring-2 focus:ring-pink-400 focus:border-transparent outline-none transition pr-12 bg-gray-50 text-gray-500 placeholder:text-gray-400`}
+                    errors.password ? "border-red-500" : "border-lb-line"
+                  } focus:ring-2 focus:ring-lb-cold focus:border-transparent outline-none transition pr-12 bg-white text-lb-navy placeholder:text-lb-steel`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-lb-steel hover:text-lb-muted"
                 >
                   {showPassword ? (
                     <svg
@@ -156,13 +162,13 @@ export default function LoginPage() {
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="w-5 h-5 text-pink-500 border-gray-300 rounded focus:ring-pink-500 cursor-pointer"
+                  className="w-5 h-5 text-lb-panel border-lb-line rounded focus:ring-lb-cold cursor-pointer"
                 />
-                <span className="ml-2 text-sm text-gray-600">Remember me</span>
+                <span className="ml-2 text-sm text-lb-muted">Remember me</span>
               </label>
               <a
                 href="/reset-password"
-                className="text-sm text-blue-600 hover:text-blue-700"
+                className="text-sm text-lb-cold hover:text-lb-cold"
               >
                 Forgot password?
               </a>
@@ -176,57 +182,32 @@ export default function LoginPage() {
         </div>
       </div>
 
-      {/* Right side - Seafood Images */}
-      <div className="hidden lg:block lg:w-1/2 bg-gray-50 relative overflow-hidden">
-        <div className="grid grid-cols-2 gap-4 p-8 h-full">
-          <div className="relative h-48 bg-white rounded-2xl shadow-md overflow-hidden">
-            <Image
-              src="/crab.png"
-              alt="Fresh Crab"
-              fill
-              className="object-cover"
-            />
-          </div>
-          <div className="relative h-48 bg-white rounded-2xl shadow-md overflow-hidden mt-12">
-            <Image
-              src="/fish.png"
-              alt="Fresh Fish"
-              fill
-              className="object-cover"
-            />
-          </div>
-          <div className="relative h-48 bg-white rounded-2xl shadow-md overflow-hidden">
-            <Image
-              src="/lobster.png"
-              alt="Fresh Lobster"
-              fill
-              className="object-cover"
-            />
-          </div>
-          <div className="relative h-48 bg-white rounded-2xl shadow-md overflow-hidden mt-12">
-            <Image
-              src="/shrimp.png"
-              alt="Fresh Shrimp"
-              fill
-              className="object-cover"
-            />
-          </div>
-          <div className="relative h-48 bg-white rounded-2xl shadow-md overflow-hidden">
-            <Image
-              src="/salmon&fish.png"
-              alt="Salmon & Fish"
-              fill
-              className="object-cover"
-            />
-          </div>
-          <div className="relative h-48 bg-white rounded-2xl shadow-md overflow-hidden mt-12">
-            <Image
-              src="/octopus.png"
-              alt="Fresh Octopus"
-              fill
-              className="object-cover"
-            />
-          </div>
+      {/* Right side - brand panel in the homepage hero style */}
+      <div className="hidden lg:flex lg:w-1/2 bg-lb-panel text-white items-center">
+        <div className="w-full max-w-xl mx-auto px-12 py-16">
+          <p className="text-sm text-lb-sky tracking-wide mb-6">
+            <span className="px-2 py-0.5 rounded-xs bg-lb-red font-bold text-white">{tHero("wholesale")}</span>{" "}
+            {tHero("wholesaleText")}
+            <span className="mx-2">·</span>
+            <span className="px-2 py-0.5 rounded-xs bg-lb-red font-bold text-white">{tHero("retail")}</span>{" "}
+            {tHero("retailText")}
+          </p>
+          <h2 className="text-4xl xl:text-5xl font-black leading-[1.15] tracking-tight">
+            {tHero("titleLine1")}
+            <br />
+            {tHero("titleLine2")}
+          </h2>
+          <p className="mt-4 font-bold tracking-wide uppercase text-lb-sky">{COMPANY.registeredName}</p>
+          <ul className="mt-10 grid grid-cols-2 border-t border-l border-lb-panel-line">
+            {FEATURES.map((key) => (
+              <li key={key} className="border-r border-b border-lb-panel-line p-5">
+                <p className="font-bold">{tHero(`features.${key}.title`)}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-lb-sky">
+                  {tHero(`features.${key}.description`)}
+                </p>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </div>

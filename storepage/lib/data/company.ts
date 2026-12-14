@@ -20,3 +20,8 @@ export function whatsappUrl(text?: string) {
   const base = `https://wa.me/${COMPANY.whatsappNumber}`;
   return text ? `${base}?text=${encodeURIComponent(text)}` : base;
 }
+
+// Google Maps search for the warehouse address
+export function mapsUrl() {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(COMPANY.address)}`;
+}

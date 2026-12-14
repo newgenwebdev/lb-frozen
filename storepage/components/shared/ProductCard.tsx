@@ -52,18 +52,18 @@ export default function ProductCard({ product, onAddToCart, onClick, showDiscoun
   const soldCount = (product as any).sold_count || 0;
 
   return (
-    <div className="bg-white rounded-xl overflow-hidden hover:shadow-lg transition-shadow cursor-pointer">
+    <div className="bg-white rounded-xs overflow-hidden hover:shadow-lg transition-shadow cursor-pointer">
       <div 
         className="relative"
         onClick={() => onClick(product.id)}
       >
         {showDiscount && discountPercentage > 0 && (
-          <div className="absolute top-3 left-3 bg-[#C52129] text-white text-xs font-semibold px-3 py-1 rounded-full z-10">
+          <div className="absolute top-3 left-3 bg-lb-red text-white text-xs font-semibold px-3 py-1 rounded-xs z-10">
             {discountPercentage}% OFF
           </div>
         )}
         <button 
-          className="absolute top-3 right-3 w-8 h-8 bg-white rounded-full flex items-center justify-center hover:bg-gray-100 z-10"
+          className="absolute top-3 right-3 w-8 h-8 bg-white rounded-full flex items-center justify-center hover:bg-lb-paper z-10"
           onClick={handleWishlistToggle}
         >
           {isFavorite ? (
@@ -75,7 +75,7 @@ export default function ProductCard({ product, onAddToCart, onClick, showDiscoun
             </svg>
           ) : (
             <svg
-              className="w-5 h-5 text-gray-400"
+              className="w-5 h-5 text-lb-steel"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -89,7 +89,7 @@ export default function ProductCard({ product, onAddToCart, onClick, showDiscoun
             </svg>
           )}
         </button>
-        <div className="bg-gray-100 aspect-square flex items-center justify-center p-6">
+        <div className="bg-lb-paper aspect-square flex items-center justify-center p-6">
           <Image
             src={product.thumbnail || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect width='200' height='200' fill='%23e5e7eb'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%239ca3af'%3ENo Image%3C/text%3E%3C/svg%3E"}
             alt={product.title}
@@ -101,7 +101,7 @@ export default function ProductCard({ product, onAddToCart, onClick, showDiscoun
         </div>
       </div>
       <div className="p-4">
-        <h3 className="font-semibold text-gray-900 mb-2 line-clamp-2 min-h-12">
+        <h3 className="font-semibold text-lb-navy mb-2 line-clamp-2 min-h-12">
           {product.title}
         </h3>
         {(rating !== null && rating > 0) && (
@@ -119,28 +119,28 @@ export default function ProductCard({ product, onAddToCart, onClick, showDiscoun
                 </svg>
               ))}
             </div>
-            <span className="text-sm text-gray-600">{rating.toFixed(1)}</span>
+            <span className="text-sm text-lb-muted">{rating.toFixed(1)}</span>
             {reviewCount !== null && reviewCount > 0 && (
-              <span className="text-xs text-gray-500 ml-1">
+              <span className="text-xs text-lb-muted ml-1">
                 ({reviewCount})
               </span>
             )}
             {soldCount > 0 && (
-              <span className="text-xs text-gray-500 ml-1">• {soldCount} sold</span>
+              <span className="text-xs text-lb-muted ml-1">• {soldCount} sold</span>
             )}
           </div>
         )}
         {(!rating || rating === 0) && soldCount > 0 && (
           <div className="flex items-center gap-1 mb-2">
-            <span className="text-xs text-gray-500">{soldCount} sold</span>
+            <span className="text-xs text-lb-muted">{soldCount} sold</span>
           </div>
         )}
         <div className="flex items-baseline gap-2">
-          <span className="text-2xl font-bold text-gray-900">
+          <span className="text-2xl font-bold text-lb-navy">
             RM{(price / 100).toFixed(2)}
           </span>
           {originalPrice > price && (
-            <span className="text-sm text-gray-400 line-through">
+            <span className="text-sm text-lb-steel line-through">
               RM{(originalPrice / 100).toFixed(2)}
             </span>
           )}
@@ -153,7 +153,7 @@ export default function ProductCard({ product, onAddToCart, onClick, showDiscoun
               onAddToCart(variant.id);
             }
           }}
-          className="w-full mt-3 bg-gray-100 hover:bg-gray-200 text-gray-900 py-2 rounded-lg font-medium transition-colors"
+          className="w-full mt-3 bg-lb-paper hover:bg-lb-line text-lb-navy py-2 rounded-xs font-medium transition-colors"
         >
           +
         </button>

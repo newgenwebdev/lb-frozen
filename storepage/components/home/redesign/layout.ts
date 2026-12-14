@@ -9,8 +9,6 @@ export const SECTION_IDS = {
   flashSale: "flash-sale",
   process: "process",
   deliveryCheck: "delivery-check",
-  // "Who we supply" block inside the merged About section
-  customers: "customers",
   about: "about",
   ordering: "ordering",
   // Merged quote form + contact details section

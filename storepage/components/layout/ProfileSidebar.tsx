@@ -42,10 +42,10 @@ export default function ProfileSidebar({
       <nav className="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-x-visible pb-2 lg:pb-0">
         <Link
           href="/profile"
-          className={`flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
+          className={`flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xs text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
             activeMenu === "My account"
-              ? "bg-gray-100 text-gray-900"
-              : "text-gray-600 hover:bg-gray-50"
+              ? "bg-lb-paper text-lb-navy"
+              : "text-lb-muted hover:bg-lb-paper"
           }`}
         >
           <svg
@@ -66,10 +66,10 @@ export default function ProfileSidebar({
 
         <Link
           href="/orders"
-          className={`flex items-center justify-between gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
+          className={`flex items-center justify-between gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xs text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
             activeMenu === "My orders"
-              ? "bg-gray-100 text-gray-900"
-              : "text-gray-600 hover:bg-gray-50"
+              ? "bg-lb-paper text-lb-navy"
+              : "text-lb-muted hover:bg-lb-paper"
           }`}
         >
           <div className="flex items-center gap-2 sm:gap-3">
@@ -89,7 +89,7 @@ export default function ProfileSidebar({
             <span className="lg:inline">My orders</span>
           </div>
           {activeOrderCount > 0 && (
-            <span className="bg-[#23429B] text-white text-[10px] sm:text-xs font-bold px-1.5 sm:px-2 py-0.5 rounded-full">
+            <span className="bg-lb-panel text-white text-[10px] sm:text-xs font-bold px-1.5 sm:px-2 py-0.5 rounded-xs">
               {activeOrderCount}
             </span>
           )}
@@ -97,10 +97,10 @@ export default function ProfileSidebar({
 
         <Link
           href="/payment-method"
-          className={`flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
+          className={`flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xs text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
             activeMenu === "Payment method"
-              ? "bg-gray-100 text-gray-900"
-              : "text-gray-600 hover:bg-gray-50"
+              ? "bg-lb-paper text-lb-navy"
+              : "text-lb-muted hover:bg-lb-paper"
           }`}
         >
           <svg
@@ -121,10 +121,10 @@ export default function ProfileSidebar({
 
         <Link
           href="/my-address"
-          className={`flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
+          className={`flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xs text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
             activeMenu === "My address"
-              ? "bg-gray-100 text-gray-900"
-              : "text-gray-600 hover:bg-gray-50"
+              ? "bg-lb-paper text-lb-navy"
+              : "text-lb-muted hover:bg-lb-paper"
           }`}
         >
           <svg
@@ -151,10 +151,10 @@ export default function ProfileSidebar({
 
         <Link
           href="/help-support"
-          className={`flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
+          className={`flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xs text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${
             activeMenu === "Help and Support"
-              ? "bg-gray-100 text-gray-900"
-              : "text-gray-600 hover:bg-gray-50"
+              ? "bg-lb-paper text-lb-navy"
+              : "text-lb-muted hover:bg-lb-paper"
           }`}
         >
           <svg
@@ -177,7 +177,7 @@ export default function ProfileSidebar({
           type="button"
           onClick={handleLogout}
           disabled={loggingOut}
-          className="flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-medium text-red-600 hover:bg-red-50 transition-colors mt-2 lg:mt-4 whitespace-nowrap">
+          className="flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xs text-xs sm:text-sm font-medium text-red-600 hover:bg-red-50 transition-colors mt-2 lg:mt-4 whitespace-nowrap">
           <svg
             className="w-4 h-4 sm:w-5 sm:h-5 shrink-0"
             fill="none"

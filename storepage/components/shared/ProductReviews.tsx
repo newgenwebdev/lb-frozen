@@ -74,7 +74,7 @@ function StarRating({
             className={`${sizeClass} ${
               star <= (hoverRating || rating)
                 ? "text-yellow-400 fill-current"
-                : "text-gray-300 fill-current"
+                : "text-lb-steel fill-current"
             }`}
             viewBox="0 0 20 20"
           >
@@ -149,9 +149,9 @@ function ReviewCard({
   };
 
   return (
-    <div className="flex gap-3 lg:gap-4 pb-4 lg:pb-6 border-b border-gray-100">
+    <div className="flex gap-3 lg:gap-4 pb-4 lg:pb-6 border-b border-lb-line">
       {/* Avatar - show image if available, otherwise initials */}
-      <div className="w-10 h-10 lg:w-12 lg:h-12 bg-gray-100 rounded-full flex items-center justify-center shrink-0 overflow-hidden">
+      <div className="w-10 h-10 lg:w-12 lg:h-12 bg-lb-paper rounded-full flex items-center justify-center shrink-0 overflow-hidden">
         {review.customer_avatar ? (
           <Image
             src={review.customer_avatar}
@@ -161,7 +161,7 @@ function ReviewCard({
             className="w-full h-full object-cover"
           />
         ) : (
-          <span className="text-xs lg:text-sm font-semibold text-gray-600">
+          <span className="text-xs lg:text-sm font-semibold text-lb-muted">
             {getInitials(displayName)}
           </span>
         )}
@@ -169,37 +169,37 @@ function ReviewCard({
       <div className="flex-1">
         <div className="flex items-start justify-between mb-2">
           <div>
-            <div className="font-semibold text-gray-900 flex items-center gap-2">
+            <div className="font-semibold text-lb-navy flex items-center gap-2">
               {displayName}
               {review.is_verified_purchase && (
-                <span className="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">
+                <span className="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-xs">
                   Verified Purchase
                 </span>
               )}
               {isOwn && (
-                <span className="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">
+                <span className="text-xs bg-lb-sky/40 text-lb-cold px-2 py-0.5 rounded-xs">
                   Your Review
                 </span>
               )}
             </div>
             <div className="flex items-center gap-2 mt-1">
               <StarRating rating={review.rating} />
-              <span className="text-sm text-gray-900 font-semibold">
+              <span className="text-sm text-lb-navy font-semibold">
                 {review.rating.toFixed(1)}
               </span>
             </div>
           </div>
-          <span className="text-xs lg:text-sm text-gray-500">
+          <span className="text-xs lg:text-sm text-lb-muted">
             {formatDate(review.created_at)}
           </span>
         </div>
 
         {review.title && (
-          <h5 className="font-medium text-gray-900 mb-1">{review.title}</h5>
+          <h5 className="font-medium text-lb-navy mb-1">{review.title}</h5>
         )}
 
         {review.content && (
-          <p className="text-xs lg:text-sm text-gray-700 leading-relaxed mb-2 lg:mb-3">
+          <p className="text-xs lg:text-sm text-lb-muted leading-relaxed mb-2 lg:mb-3">
             &quot;{review.content}&quot;
           </p>
         )}
@@ -210,7 +210,7 @@ function ReviewCard({
               <button
                 key={idx}
                 onClick={() => openLightbox(idx)}
-                className="relative w-16 h-16 lg:w-20 lg:h-20 bg-gray-100 rounded-lg overflow-hidden hover:opacity-80 transition cursor-pointer"
+                className="relative w-16 h-16 lg:w-20 lg:h-20 bg-lb-paper rounded-xs overflow-hidden hover:opacity-80 transition cursor-pointer"
               >
                 {isVideo(url) ? (
                   <>
@@ -252,11 +252,11 @@ function ReviewCard({
           />
         )}
 
-        <div className="flex items-center gap-4 text-xs lg:text-sm text-gray-600">
+        <div className="flex items-center gap-4 text-xs lg:text-sm text-lb-muted">
           {!isOwn && (
             <button
               onClick={onHelpful}
-              className="flex items-center gap-1 hover:text-gray-900"
+              className="flex items-center gap-1 hover:text-lb-navy"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
@@ -345,12 +345,12 @@ export function ProductReviews({
   if (loading) {
     return (
       <div className="space-y-6 lg:space-y-8 animate-pulse">
-        <div className="h-8 bg-gray-200 rounded w-48"></div>
+        <div className="h-8 bg-lb-line rounded w-48"></div>
         <div className="flex gap-12">
-          <div className="w-32 h-32 bg-gray-200 rounded-xl"></div>
+          <div className="w-32 h-32 bg-lb-line rounded-xs"></div>
           <div className="flex-1 space-y-2">
             {[...Array(5)].map((_, i) => (
-              <div key={i} className="h-4 bg-gray-200 rounded"></div>
+              <div key={i} className="h-4 bg-lb-line rounded"></div>
             ))}
           </div>
         </div>
@@ -368,7 +368,7 @@ export function ProductReviews({
         <div className="flex flex-col lg:flex-row gap-6 lg:gap-12">
           {/* Rating Summary */}
           <div className="flex flex-col items-center justify-center">
-            <div className="w-12 h-12 lg:w-16 lg:h-16 bg-yellow-400 rounded-xl flex items-center justify-center mb-2 lg:mb-3">
+            <div className="w-12 h-12 lg:w-16 lg:h-16 bg-yellow-400 rounded-xs flex items-center justify-center mb-2 lg:mb-3">
               <svg
                 className="w-8 h-8 lg:w-10 lg:h-10 text-white fill-current"
                 viewBox="0 0 20 20"
@@ -376,10 +376,10 @@ export function ProductReviews({
                 <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
               </svg>
             </div>
-            <div className="text-2xl lg:text-3xl font-bold text-gray-900">
+            <div className="text-2xl lg:text-3xl font-bold text-lb-navy">
               {(stats?.average_rating || 0).toFixed(1)} of 5.0
             </div>
-            <div className="text-xs lg:text-sm text-gray-600 mt-1">
+            <div className="text-xs lg:text-sm text-lb-muted mt-1">
               {(stats?.total_reviews || 0).toLocaleString()} reviews
             </div>
           </div>
@@ -394,14 +394,14 @@ export function ProductReviews({
                   filterRating === stars ? "opacity-100" : "opacity-70 hover:opacity-100"
                 }`}
               >
-                <span className="text-sm text-gray-900 w-6">{stars}.0</span>
-                <div className="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden">
+                <span className="text-sm text-lb-navy w-6">{stars}.0</span>
+                <div className="flex-1 h-2 bg-lb-paper rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-[#23429B] rounded-full transition-all"
+                    className="h-full bg-lb-panel rounded-full transition-all"
                     style={{ width: getRatingWidth(stars) }}
                   />
                 </div>
-                <span className="text-sm text-gray-600 w-12 text-right">
+                <span className="text-sm text-lb-muted w-12 text-right">
                   {stats?.rating_breakdown[stars as keyof typeof stats.rating_breakdown] || 0}
                 </span>
               </button>
@@ -412,12 +412,12 @@ export function ProductReviews({
 
       {/* Write Review Info */}
       {isAuthenticated ? (
-        <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
-          <p className="text-sm text-blue-800">
+        <div className="bg-lb-paper border border-lb-sky rounded-xs p-4">
+          <p className="text-sm text-lb-panel">
             {myReview ? (
               <>
                 You have already reviewed this product.{" "}
-                <Link href="/orders" className="font-medium underline hover:text-blue-900">
+                <Link href="/orders" className="font-medium underline hover:text-lb-panel">
                   View your orders
                 </Link>{" "}
                 to manage your reviews.
@@ -425,7 +425,7 @@ export function ProductReviews({
             ) : (
               <>
                 To write a review, you need to have purchased this product.{" "}
-                <Link href="/orders" className="font-medium underline hover:text-blue-900">
+                <Link href="/orders" className="font-medium underline hover:text-lb-panel">
                   Go to My Orders
                 </Link>{" "}
                 to review products from your completed orders.
@@ -434,7 +434,7 @@ export function ProductReviews({
           </p>
         </div>
       ) : showGuestForm ? (
-        <div className="bg-white border border-gray-200 rounded-xl p-4 lg:p-6">
+        <div className="bg-white border border-lb-line rounded-xs p-4 lg:p-6">
           <GuestReviewForm
             productId={productId}
             productName={productName}
@@ -446,28 +446,28 @@ export function ProductReviews({
           />
         </div>
       ) : (
-        <div className="bg-linear-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-xl p-4 lg:p-6">
+        <div className="bg-lb-paper border border-lb-sky rounded-xs p-4 lg:p-6">
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
             <div className="flex-1">
-              <h4 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
-                <MessageSquare className="w-5 h-5 text-blue-600" />
+              <h4 className="font-semibold text-lb-navy mb-2 flex items-center gap-2">
+                <MessageSquare className="w-5 h-5 text-lb-cold" />
                 Share Your Experience
               </h4>
-              <p className="text-sm text-gray-700">
+              <p className="text-sm text-lb-muted">
                 Have you used this product? Share your thoughts and help others make informed decisions.
                 Your review will be visible after moderation.
               </p>
             </div>
             <button
               onClick={() => setShowGuestForm(true)}
-              className="w-full lg:w-auto px-6 py-2.5 bg-[#23429B] text-white rounded-lg hover:bg-[#1a3277] transition-colors text-sm font-medium whitespace-nowrap"
+              className="w-full lg:w-auto px-6 py-2.5 bg-lb-panel text-white rounded-xs hover:bg-lb-navy-deep transition-colors text-sm font-medium whitespace-nowrap"
             >
               Write a Review
             </button>
           </div>
-          <p className="text-xs text-gray-600 mt-3">
+          <p className="text-xs text-lb-muted mt-3">
             Already have an account?{" "}
-            <Link href="/otp" className="text-blue-600 hover:underline font-medium">
+            <Link href="/otp" className="text-lb-cold hover:underline font-medium">
               Log in
             </Link>{" "}
             to write reviews for your purchased products.
@@ -483,7 +483,7 @@ export function ProductReviews({
             {filterRating && (
               <button
                 onClick={() => setFilterRating(null)}
-                className="ml-2 text-sm text-blue-600 font-normal"
+                className="ml-2 text-sm text-lb-cold font-normal"
               >
                 Clear filter
               </button>
@@ -493,7 +493,7 @@ export function ProductReviews({
             <select
               value={filterRating || ""}
               onChange={(e) => setFilterRating(e.target.value ? Number(e.target.value) : null)}
-              className="px-3 lg:px-4 py-2 border border-gray-200 rounded-lg text-xs lg:text-sm"
+              className="px-3 lg:px-4 py-2 border border-lb-line rounded-xs text-xs lg:text-sm"
             >
               <option value="">All ratings</option>
               <option value="5">5 stars</option>
@@ -505,7 +505,7 @@ export function ProductReviews({
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-              className="px-3 lg:px-4 py-2 border border-gray-200 rounded-lg text-xs lg:text-sm"
+              className="px-3 lg:px-4 py-2 border border-lb-line rounded-xs text-xs lg:text-sm"
             >
               <option value="recent">Most recent</option>
               <option value="helpful">Most helpful</option>
@@ -518,7 +518,7 @@ export function ProductReviews({
         {/* Review Items */}
         <div className="space-y-4 lg:space-y-6">
           {displayedReviews.length === 0 ? (
-            <p className="text-gray-500 text-center py-8">
+            <p className="text-lb-muted text-center py-8">
               {filterRating
                 ? `No ${filterRating}-star reviews yet`
                 : "No reviews yet. Be the first to review this product!"}

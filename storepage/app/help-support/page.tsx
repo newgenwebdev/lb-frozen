@@ -23,20 +23,20 @@ export default function HelpSupportPage() {
         {/* Main Content */}
         <div className="flex-1">
           {/* Header */}
-          <div className="border rounded-t-lg border-gray-200 p-6 mb-0">
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">
+          <div className="border rounded-t-xs border-lb-line p-6 mb-0">
+            <h2 className="text-2xl font-bold text-lb-navy mb-2">
               Help and support
             </h2>
-            <p className="text-sm text-gray-500">
-              Get help with orders or matters related to Bartar
+            <p className="text-sm text-lb-muted">
+              Get help with orders or matters related to LB Frozen Food
             </p>
           </div>
 
           {/* Contact Cards */}
-          <div className="bg-white border-l border-r border-gray-200 p-6 mb-0">
+          <div className="bg-white border-l border-r border-lb-line p-6 mb-0">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Send Email Card */}
-              <div className="border border-gray-200 rounded-lg p-6 flex gap-6">
+              <div className="border border-lb-line rounded-xs p-6 flex gap-6">
                 <div className="shrink-0">
                   <div className="relative">
                     {/* Illustration - Person with phone */}
@@ -44,7 +44,7 @@ export default function HelpSupportPage() {
                       <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                         {/* Person */}
                         <ellipse cx="50" cy="75" rx="20" ry="8" fill="#E5E7EB" />
-                        <path d="M35 55C35 55 35 45 40 40C42 38 45 35 50 35C55 35 58 38 60 40C65 45 65 55 65 55V70C65 70 60 75 50 75C40 75 35 70 35 70V55Z" fill="#4F46E5" />
+                        <path d="M35 55C35 55 35 45 40 40C42 38 45 35 50 35C55 35 58 38 60 40C65 45 65 55 65 55V70C65 70 60 75 50 75C40 75 35 70 35 70V55Z" fill="#1D5EA8" />
                         {/* Head */}
                         <circle cx="50" cy="30" r="12" fill="#FCD9BD" />
                         {/* Hair */}
@@ -63,17 +63,14 @@ export default function HelpSupportPage() {
                   </div>
                 </div>
                 <div className="flex-1">
-                  <h3 className="font-semibold text-gray-900 mb-2">
+                  <h3 className="font-semibold text-lb-navy mb-2">
                     Need help? Send us an email
                   </h3>
-                  <p className="text-sm text-gray-500 mb-4">
+                  <p className="text-sm text-lb-muted mb-4">
                     Got a question? Message us, we&apos;ll reply within 24 hours.
                   </p>
-                  <Button 
-                    className="text-white"
-                    style={{
-                      background: "linear-gradient(90deg, #7c3aed 0%, #c026d3 100%)",
-                    }}
+                  <Button
+                    className="text-white border-0 bg-lb-red hover:bg-lb-red-dark"
                   >
                     <svg
                       className="w-4 h-4 mr-2"
@@ -94,7 +91,7 @@ export default function HelpSupportPage() {
               </div>
 
               {/* Call Us Card */}
-              <div className="border border-gray-200 rounded-lg p-6 flex gap-6">
+              <div className="border border-lb-line rounded-xs p-6 flex gap-6">
                 <div className="shrink-0">
                   <div className="relative">
                     {/* Illustration - Person with phone call */}
@@ -102,13 +99,13 @@ export default function HelpSupportPage() {
                       <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                         {/* Person */}
                         <ellipse cx="50" cy="75" rx="20" ry="8" fill="#E5E7EB" />
-                        <path d="M35 55C35 55 35 45 40 40C42 38 45 35 50 35C55 35 58 38 60 40C65 45 65 55 65 55V70C65 70 60 75 50 75C40 75 35 70 35 70V55Z" fill="#4F46E5" />
+                        <path d="M35 55C35 55 35 45 40 40C42 38 45 35 50 35C55 35 58 38 60 40C65 45 65 55 65 55V70C65 70 60 75 50 75C40 75 35 70 35 70V55Z" fill="#1D5EA8" />
                         {/* Head */}
                         <circle cx="50" cy="30" r="12" fill="#FCD9BD" />
                         {/* Hair */}
                         <path d="M38 28C38 22 42 18 50 18C58 18 62 22 62 28C62 30 61 32 60 33C58 27 55 25 50 25C45 25 42 27 40 33C39 32 38 30 38 28Z" fill="#1F2937" />
                         {/* Large Phone */}
-                        <rect x="58" y="40" width="20" height="32" rx="3" fill="#4F46E5" />
+                        <rect x="58" y="40" width="20" height="32" rx="3" fill="#1D5EA8" />
                         <rect x="60" y="43" width="16" height="24" rx="2" fill="#60A5FA" />
                         <circle cx="68" cy="70" r="2" fill="#E5E7EB" />
                         {/* Shine effect */}
@@ -120,17 +117,14 @@ export default function HelpSupportPage() {
                   </div>
                 </div>
                 <div className="flex-1">
-                  <h3 className="font-semibold text-gray-900 mb-2">
+                  <h3 className="font-semibold text-lb-navy mb-2">
                     Prefer to talk? Give us a call
                   </h3>
-                  <p className="text-sm text-gray-500 mb-4">
+                  <p className="text-sm text-lb-muted mb-4">
                     Our customer service line is open from Mon–Fri, 9AM–6PM (GMT+7).
                   </p>
-                  <Button 
-                    className="text-white"
-                    style={{
-                      background: "linear-gradient(90deg, #7c3aed 0%, #c026d3 100%)",
-                    }}
+                  <Button
+                    className="text-white border-0 bg-lb-red hover:bg-lb-red-dark"
                   >
                     <svg
                       className="w-4 h-4 mr-2"
@@ -153,13 +147,13 @@ export default function HelpSupportPage() {
           </div>
 
           {/* FAQ Section */}
-          <div className="bg-white border-l border-r border-b rounded-b-lg border-gray-200 p-6">
+          <div className="bg-white border-l border-r border-b rounded-b-xs border-lb-line p-6">
             <div className="flex items-center justify-between mb-6">
               <div>
-                <h3 className="text-lg font-bold text-gray-900 mb-1">
+                <h3 className="text-lg font-bold text-lb-navy mb-1">
                   What is your category of difficulty?
                 </h3>
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-lb-muted">
                   Find answers to frequently asked questions that may help you.
                 </p>
               </div>
@@ -170,7 +164,7 @@ export default function HelpSupportPage() {
                   className="pr-10"
                 />
                 <svg
-                  className="w-5 h-5 text-gray-400 absolute right-3 top-1/2 -translate-y-1/2"
+                  className="w-5 h-5 text-lb-steel absolute right-3 top-1/2 -translate-y-1/2"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -188,14 +182,14 @@ export default function HelpSupportPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {/* Account */}
               <div 
-                className="border border-gray-200 rounded-lg p-6"
+                className="border border-lb-line rounded-xs p-6"
                 style={{
                   background: "linear-gradient(to bottom, #EBF0FEB2, #EBF0FE00)",
                 }}
               >
-                <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center mb-4 shadow-sm">
+                <div className="w-12 h-12 bg-white rounded-xs flex items-center justify-center mb-4 shadow-sm">
                   <svg
-                    className="w-6 h-6 text-blue-600"
+                    className="w-6 h-6 text-lb-cold"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -208,25 +202,25 @@ export default function HelpSupportPage() {
                     />
                   </svg>
                 </div>
-                <h4 className="font-semibold text-gray-900 mb-2">Account</h4>
-                <p className="text-sm text-gray-500 mb-4">
+                <h4 className="font-semibold text-lb-navy mb-2">Account</h4>
+                <p className="text-sm text-lb-muted mb-4">
                   Billing, security, access control, and more account management features.
                 </p>
-                <Button variant="outline" className="w-full text-gray-700 border-gray-300 hover:bg-gray-50">
+                <Button variant="outline" className="w-full text-lb-muted border-lb-line hover:bg-lb-paper">
                   View all
                 </Button>
               </div>
 
               {/* Orders */}
               <div 
-                className="border border-gray-200 rounded-lg p-6"
+                className="border border-lb-line rounded-xs p-6"
                 style={{
                   background: "linear-gradient(to bottom, #EBF0FEB2, #EBF0FE00)",
                 }}
               >
-                <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center mb-4 shadow-sm">
+                <div className="w-12 h-12 bg-white rounded-xs flex items-center justify-center mb-4 shadow-sm">
                   <svg
-                    className="w-6 h-6 text-blue-600"
+                    className="w-6 h-6 text-lb-cold"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -239,25 +233,25 @@ export default function HelpSupportPage() {
                     />
                   </svg>
                 </div>
-                <h4 className="font-semibold text-gray-900 mb-2">Orders</h4>
-                <p className="text-sm text-gray-500 mb-4">
+                <h4 className="font-semibold text-lb-navy mb-2">Orders</h4>
+                <p className="text-sm text-lb-muted mb-4">
                   Order placement, tracking, cancellation, and order history management.
                 </p>
-                <Button variant="outline" className="w-full text-gray-700 border-gray-300 hover:bg-gray-50">
+                <Button variant="outline" className="w-full text-lb-muted border-lb-line hover:bg-lb-paper">
                   View all
                 </Button>
               </div>
 
               {/* Shipping & Delivery */}
               <div 
-                className="border border-gray-200 rounded-lg p-6"
+                className="border border-lb-line rounded-xs p-6"
                 style={{
                   background: "linear-gradient(to bottom, #EBF0FEB2, #EBF0FE00)",
                 }}
               >
-                <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center mb-4 shadow-sm">
+                <div className="w-12 h-12 bg-white rounded-xs flex items-center justify-center mb-4 shadow-sm">
                   <svg
-                    className="w-6 h-6 text-blue-600"
+                    className="w-6 h-6 text-lb-cold"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -270,25 +264,25 @@ export default function HelpSupportPage() {
                     />
                   </svg>
                 </div>
-                <h4 className="font-semibold text-gray-900 mb-2">Shipping & Delivery</h4>
-                <p className="text-sm text-gray-500 mb-4">
+                <h4 className="font-semibold text-lb-navy mb-2">Shipping & Delivery</h4>
+                <p className="text-sm text-lb-muted mb-4">
                   Shipping options, estimated delivery time, and tracking details.
                 </p>
-                <Button variant="outline" className="w-full text-gray-700 border-gray-300 hover:bg-gray-50">
+                <Button variant="outline" className="w-full text-lb-muted border-lb-line hover:bg-lb-paper">
                   View all
                 </Button>
               </div>
 
               {/* Payment & Billing */}
               <div 
-                className="border border-gray-200 rounded-lg p-6"
+                className="border border-lb-line rounded-xs p-6"
                 style={{
                   background: "linear-gradient(to bottom, #EBF0FEB2, #EBF0FE00)",
                 }}
               >
-                <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center mb-4 shadow-sm">
+                <div className="w-12 h-12 bg-white rounded-xs flex items-center justify-center mb-4 shadow-sm">
                   <svg
-                    className="w-6 h-6 text-blue-600"
+                    className="w-6 h-6 text-lb-cold"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -301,25 +295,25 @@ export default function HelpSupportPage() {
                     />
                   </svg>
                 </div>
-                <h4 className="font-semibold text-gray-900 mb-2">Payment & Billing</h4>
-                <p className="text-sm text-gray-500 mb-4">
+                <h4 className="font-semibold text-lb-navy mb-2">Payment & Billing</h4>
+                <p className="text-sm text-lb-muted mb-4">
                   Accepted payment methods, failed payments, and refund process.
                 </p>
-                <Button variant="outline" className="w-full text-gray-700 border-gray-300 hover:bg-gray-50">
+                <Button variant="outline" className="w-full text-lb-muted border-lb-line hover:bg-lb-paper">
                   View all
                 </Button>
               </div>
 
               {/* Returns */}
               <div 
-                className="border border-gray-200 rounded-lg p-6"
+                className="border border-lb-line rounded-xs p-6"
                 style={{
                   background: "linear-gradient(to bottom, #EBF0FEB2, #EBF0FE00)",
                 }}
               >
-                <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center mb-4 shadow-sm">
+                <div className="w-12 h-12 bg-white rounded-xs flex items-center justify-center mb-4 shadow-sm">
                   <svg
-                    className="w-6 h-6 text-blue-600"
+                    className="w-6 h-6 text-lb-cold"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -332,25 +326,25 @@ export default function HelpSupportPage() {
                     />
                   </svg>
                 </div>
-                <h4 className="font-semibold text-gray-900 mb-2">Returns</h4>
-                <p className="text-sm text-gray-500 mb-4">
+                <h4 className="font-semibold text-lb-navy mb-2">Returns</h4>
+                <p className="text-sm text-lb-muted mb-4">
                   All about the return policy, process, and refund timeline. Can help for future.
                 </p>
-                <Button variant="outline" className="w-full text-gray-700 border-gray-300 hover:bg-gray-50">
+                <Button variant="outline" className="w-full text-lb-muted border-lb-line hover:bg-lb-paper">
                   View all
                 </Button>
               </div>
 
               {/* Technical Support */}
               <div 
-                className="border border-gray-200 rounded-lg p-6"
+                className="border border-lb-line rounded-xs p-6"
                 style={{
                   background: "linear-gradient(to bottom, #EBF0FEB2, #EBF0FE00)",
                 }}
               >
-                <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center mb-4 shadow-sm">
+                <div className="w-12 h-12 bg-white rounded-xs flex items-center justify-center mb-4 shadow-sm">
                   <svg
-                    className="w-6 h-6 text-blue-600"
+                    className="w-6 h-6 text-lb-cold"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -369,11 +363,11 @@ export default function HelpSupportPage() {
                     />
                   </svg>
                 </div>
-                <h4 className="font-semibold text-gray-900 mb-2">Technical Support</h4>
-                <p className="text-sm text-gray-500 mb-4">
+                <h4 className="font-semibold text-lb-navy mb-2">Technical Support</h4>
+                <p className="text-sm text-lb-muted mb-4">
                   The FAQ for our app, website, and login troubleshooting.
                 </p>
-                <Button variant="outline" className="w-full text-gray-700 border-gray-300 hover:bg-gray-50">
+                <Button variant="outline" className="w-full text-lb-muted border-lb-line hover:bg-lb-paper">
                   View all
                 </Button>
               </div>

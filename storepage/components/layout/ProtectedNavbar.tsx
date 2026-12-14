@@ -1,10 +1,26 @@
 "use client";
 
+// Header for the store pages (products, product, cart, checkout, account...).
+// Same look as the homepage header (components/home/redesign/HomeHeader.tsx).
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { useRouter, usePathname } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import {
+  ChevronDown,
+  CreditCard,
+  Heart,
+  LifeBuoy,
+  LogOut,
+  MapPin,
+  Menu,
+  Package,
+  Search,
+  ShoppingCart,
+  User,
+  X,
+} from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -19,17 +35,35 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { Badge } from "@/components/ui/badge";
 import { useCategoriesQuery, useOrdersQuery } from "@/lib/queries";
 import { useAuthContext } from "@/lib/AuthContext";
 import { useCartContext } from "@/lib/CartContext";
 import { useWishlist } from "@/lib/WishlistContext";
+import { COMPANY } from "@/lib/data/company";
+import { categoryImage } from "@/lib/useProductRange";
 import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
+import PhotoFrame from "@/components/home/redesign/PhotoFrame";
+
+const CONTAINER = "mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-8";
+
+// Store menu. Offers / about / contact live on the homepage, so those link to its sections.
+const NAV_LINKS = [
+  { key: "allProducts", href: "/products" },
+  { key: "flashSale", href: "/#flash-sale" },
+  { key: "aboutUs", href: "/#about" },
+  { key: "contactUs", href: "/#contact" },
+] as const;
+
+const navLinkClass =
+  "py-1 text-[15px] text-lb-muted border-b border-transparent hover:text-lb-navy hover:border-lb-red transition-colors whitespace-nowrap cursor-pointer";
+const chipClass =
+  "relative w-9 h-9 border border-lb-line bg-white flex items-center justify-center text-lb-navy hover:border-lb-navy transition-colors";
 
 export default function ProtectedNavbar() {
   const t = useTranslations("Navbar");
+  const th = useTranslations("HomeRedesign.header");
+  const tp = useTranslations("HomeRedesign.products");
   const router = useRouter();
-  const pathname = usePathname();
   const [searchQuery, setSearchQuery] = useState("");
   const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -39,140 +73,89 @@ export default function ProtectedNavbar() {
   const { cartCount } = useCartContext();
   const { wishlistCount } = useWishlist();
   const { data: orders } = useOrdersQuery();
+  const { data: categoriesData, isLoading: categoriesLoading } = useCategoriesQuery();
+  const categories = categoriesData || [];
 
   const isLoggedIn = !!customer;
-  // Calculate dynamic counts
   const ordersCount = orders?.length || 0;
-
-  // Get user info from customer data
   const userName = customer?.first_name || t("user");
   const userFullName = customer
-    ? [customer.first_name, customer.last_name].filter(Boolean).join(" ") ||
-      t("user")
+    ? [customer.first_name, customer.last_name].filter(Boolean).join(" ") || t("user")
     : t("guest");
   const userEmail = customer?.email || "";
   const userInitials = customer
-    ? `${customer.first_name?.charAt(0) || ""}${
-        customer.last_name?.charAt(0) || ""
-      }`.toUpperCase() || "U"
+    ? `${customer.first_name?.charAt(0) || ""}${customer.last_name?.charAt(0) || ""}`.toUpperCase() ||
+      "U"
     : "U";
-  const profileImage = (customer?.metadata as any)?.profile_image || null;
+  const profileImage =
+    (customer?.metadata as { profile_image?: string } | undefined)?.profile_image || null;
 
-
-  const { data: categoriesData, isLoading: categoriesLoading } =
-    useCategoriesQuery();
-  const categories = categoriesData || [];
-
-  const seafoodTrends = [
-    { name: t("trends.salmon"), image: "/salmon&fish.png" },
-    { name: t("trends.tuna"), image: "/fish-fillets.png" },
-    { name: t("trends.barramundi"), image: "/whole-fish.png" },
-    { name: t("trends.cod"), image: "/fish.png" },
-    { name: t("trends.snapper"), image: "/shellfish-scallops.png" },
-  ];
-
-  // Keep the typed text in the navbar input; only navigate when the user
-  // submits (Enter / search icon). Navigating on focus/keystroke used to
-  // unmount the input and drop what was typed.
+  // Keep the typed text in the input; only navigate when the user submits (Enter / search icon)
   const submitSearch = () => {
     const q = searchQuery.trim();
     router.push(q ? `/search/results?q=${encodeURIComponent(q)}` : "/search");
   };
 
-  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchQuery(e.target.value);
+  const avatar = (size: "sm" | "lg") => {
+    const box = size === "sm" ? "w-7 h-7" : "w-11 h-11";
+    return profileImage ? (
+      <Image
+        src={profileImage}
+        alt={userFullName}
+        width={44}
+        height={44}
+        className={`${box} rounded-full object-cover`}
+      />
+    ) : (
+      <span
+        className={`${box} rounded-full bg-lb-panel text-white flex items-center justify-center font-bold ${
+          size === "sm" ? "text-[11px]" : "text-sm"
+        }`}
+      >
+        {userInitials}
+      </span>
+    );
   };
-
-  const isLandingPage = pathname === "/";
 
   return (
     <>
-      {/* Top Bar / Breadcrumbs */}
-      {/* <div className="bg-white border-b border-gray-200 px-4 lg:px-6 relative py-2 z-50">
-        <div className="flex items-center justify-between text-xs lg:text-sm">
-          <div className="flex items-center gap-3 lg:gap-6 text-gray-600">
-            <>
-              <a
-                href="#"
-                className="hover:text-gray-900 underline hidden lg:inline"
-              >
-                Free shipping
-              </a>
-              <span className="hidden lg:inline">•</span>
-              <a
-                href="#"
-                className="hover:text-gray-900 underline hidden lg:inline"
-              >
-                Free returns
-              </a>
-              <span className="lg:hidden">Free shipping & returns</span>
-            </>
-          </div>
-          <div className="flex items-center gap-2">
-            <svg
-              className="w-3 h-3 lg:w-4 lg:h-4"
-              fill="currentColor"
-              viewBox="0 0 20 20"
-            >
-              <path
-                fillRule="evenodd"
-                d="M10 18a8 8 0 100-16 8 8 0 000 16zM4.332 8.027a6.012 6.012 0 011.912-2.706C6.512 5.73 6.974 6 7.5 6A1.5 1.5 0 019 7.5V8a2 2 0 004 0 2 2 0 011.523-1.943A5.977 5.977 0 0116 10c0 .34-.028.675-.083 1H15a2 2 0 00-2 2v2.197A5.973 5.973 0 0110 16v-2a2 2 0 00-2-2 2 2 0 01-2-2 2 2 0 00-1.668-1.973z"
-                clipRule="evenodd"
-              />
-            </svg>
-            <span className="font-medium">EN</span>
-          </div>
-        </div>
-      </div> */}
-
-      <nav className="bg-white border-b border-gray-200 px-4 lg:px-6 py-3 relative z-50">
-        <div className="flex items-center gap-3 xl:gap-5">
-          {/* Mobile Menu Button */}
+      <header className="sticky top-0 z-50 bg-lb-paper/95 backdrop-blur border-b border-lb-line">
+        <div className={`${CONTAINER} flex items-center gap-4 h-16 lg:h-20`}>
+          {/* Mobile menu toggle */}
           <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden text-gray-600 hover:text-gray-900"
+            type="button"
+            onClick={() => setIsMobileMenuOpen(true)}
+            aria-label={t("menu")}
+            className="xl:hidden w-9 h-9 -ml-2 flex items-center justify-center text-lb-navy cursor-pointer"
           >
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-            </svg>
+            <Menu className="w-5 h-5" />
           </button>
 
-          {/* Language Switcher - Mobile (left side, clear of the centered logo) */}
-          <div className="lg:hidden">
-            <LanguageSwitcher />
-          </div>
-
-          {/* Logo - far left on desktop, centered on mobile */}
-          <Link
-            href="/"
-            className="absolute left-1/2 -translate-x-1/2 lg:static lg:translate-x-0 shrink-0"
-          >
+          {/* Brand */}
+          <Link href="/" className="flex items-center gap-3 shrink-0">
             <Image
               src="/lb-logo.png"
               alt={t("logoAlt")}
-              width={60}
-              height={60}
+              width={72}
+              height={48}
               priority
+              className="h-9 lg:h-11 w-auto"
             />
+            <span className="hidden sm:flex flex-col leading-tight">
+              <span className="text-sm lg:text-base font-bold text-lb-navy">{COMPANY.brandName}</span>
+              <span className="text-[11px] lg:text-xs text-lb-steel tracking-wide">
+                {th("brandSubtitle")}
+              </span>
+            </span>
           </Link>
 
           {/* Search */}
-          <div className="hidden lg:block flex-1 max-w-60 xl:max-w-xs">
+          <div className="hidden 2xl:block flex-1 max-w-xs">
             <div className="relative">
               <input
                 type="text"
                 value={searchQuery}
-                onChange={handleSearchChange}
+                onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {
                     e.preventDefault();
@@ -180,611 +163,292 @@ export default function ProtectedNavbar() {
                   }
                 }}
                 placeholder={t("searchPlaceholder")}
-                className="w-full pl-4 pr-10 py-2 bg-white border border-gray-200 rounded-full text-sm text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+                className="w-full h-10 pl-3.5 pr-10 rounded-xs bg-white border border-lb-line text-sm text-lb-navy placeholder:text-lb-steel focus:border-lb-cold outline-none transition-colors"
               />
               <button
                 type="button"
                 onClick={submitSearch}
-                aria-label="Search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                aria-label={t("searchPlaceholder")}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-lb-steel hover:text-lb-navy cursor-pointer"
               >
-                <svg
-                  className="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                  />
-                </svg>
+                <Search className="w-4 h-4" />
               </button>
             </div>
           </div>
 
-          {/* Desktop Navigation Links */}
-          <div className="hidden lg:flex items-center gap-4 xl:gap-6 shrink-0">
+          {/* Desktop navigation */}
+          <nav className="hidden xl:flex items-center gap-7 ml-auto">
+            <Link href={NAV_LINKS[0].href} className={navLinkClass}>
+              {t(NAV_LINKS[0].key)}
+            </Link>
             <button
-              onClick={() => setIsCategoriesOpen(!isCategoriesOpen)}
-              className="flex items-center gap-1.5 text-xs xl:text-sm font-medium text-gray-700 hover:text-gray-900 hover:cursor-pointer whitespace-nowrap"
+              type="button"
+              onClick={() => setIsCategoriesOpen((open) => !open)}
+              aria-expanded={isCategoriesOpen}
+              className={`${navLinkClass} flex items-center gap-1`}
             >
               {t("categories")}
-              <svg
-                className={`w-3.5 h-3.5 transition-transform ${
-                  isCategoriesOpen ? "rotate-180" : ""
-                }`}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M19 9l-7 7-7-7"
-                />
-              </svg>
+              <ChevronDown
+                className={`w-4 h-4 transition-transform ${isCategoriesOpen ? "rotate-180" : ""}`}
+              />
             </button>
-            <button
-              onClick={() => {
-                if (pathname === "/") {
-                  document
-                    .getElementById("flash-sale")
-                    ?.scrollIntoView({ behavior: "smooth" });
-                } else {
-                  router.push("/#flash-sale");
-                }
-              }}
-              className="text-xs xl:text-sm font-medium text-gray-700 hover:text-gray-900 cursor-pointer whitespace-nowrap"
-            >
-              {t("flashSale")}
-            </button>
-            <button
-              onClick={() => {
-                if (pathname === "/") {
-                  document
-                    .getElementById("trending")
-                    ?.scrollIntoView({ behavior: "smooth" });
-                } else {
-                  router.push("/#trending");
-                }
-              }}
-              className="text-xs xl:text-sm font-medium text-gray-700 hover:text-gray-900 cursor-pointer whitespace-nowrap"
-            >
-              {t("topSales")}
-            </button>
-            <Link
-              href="/about-us"
-              className="text-xs xl:text-sm font-medium text-gray-700 hover:text-gray-900 cursor-pointer whitespace-nowrap"
-            >
-              {t("aboutUs")}
-            </Link>
-            <Link
-              href="/contact-us"
-              className="text-xs xl:text-sm font-medium text-gray-700 hover:text-gray-900 cursor-pointer whitespace-nowrap"
-            >
-              {t("contactUs")}
-            </Link>
-          </div>
+            {NAV_LINKS.slice(1).map((link) => (
+              <Link key={link.key} href={link.href} className={navLinkClass}>
+                {t(link.key)}
+              </Link>
+            ))}
+          </nav>
 
-          {/* Right side - Icons and User */}
-          <div className="ml-auto flex items-center gap-3 lg:gap-8">
-            {/* Search Icon - Mobile Only */}
+          {/* Actions */}
+          <div className="flex items-center gap-2 ml-auto xl:ml-4">
             <button
+              type="button"
               onClick={() => router.push("/search")}
-              className="lg:hidden text-gray-600 hover:text-gray-900 transition-colors"
+              aria-label={t("searchPlaceholder")}
+              className={`2xl:hidden ${chipClass} cursor-pointer`}
             >
-              <svg
-                className="w-5 h-5"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                />
-              </svg>
+              <Search className="w-4 h-4" />
             </button>
 
-            {/* Language Switcher - Desktop */}
-            <div className="hidden lg:block">
-              <LanguageSwitcher />
-            </div>
+            <LanguageSwitcher variant="toggle" />
 
-            {/* Wishlist */}
-            <Link
-              href="/wishlist"
-              className="relative text-gray-600 hover:text-gray-900 transition-colors hidden lg:block"
-            >
-              <svg
-                className="w-6 h-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
-                />
-              </svg>
+            <Link href="/wishlist" aria-label={t("wishlist")} className={`hidden sm:flex ${chipClass}`}>
+              <Heart className="w-4 h-4" />
               {wishlistCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 bg-[#23429B] text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                <span className="absolute -top-1.5 -right-1.5 min-w-4.5 h-4.5 px-1 bg-lb-red text-white text-[10px] font-bold rounded-full flex items-center justify-center">
                   {wishlistCount}
                 </span>
               )}
             </Link>
 
-            {/* Cart */}
-            <Link
-              href="/cart"
-              className="relative text-gray-600 hover:text-gray-900 transition-colors"
-            >
-              <svg
-                className="w-5 h-5 lg:w-6 lg:h-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
-                />
-              </svg>
+            <Link href="/cart" aria-label={t("cart")} className={chipClass}>
+              <ShoppingCart className="w-4 h-4" />
               {cartCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 bg-[#23429B] text-white text-xs font-bold rounded-full w-4 h-4 lg:w-5 lg:h-5 flex items-center justify-center text-[10px] lg:text-xs">
+                <span className="absolute -top-1.5 -right-1.5 min-w-4.5 h-4.5 px-1 bg-lb-red text-white text-[10px] font-bold rounded-full flex items-center justify-center">
                   {cartCount}
                 </span>
               )}
             </Link>
 
-            {/* User Profile / Login */}
             {isLoggedIn ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <button className="flex items-center gap-1.5 lg:gap-2.5 hover:bg-gray-50 rounded-full pl-0.5 pr-2 lg:pr-3 py-0.5 transition-colors outline-none">
-                    {profileImage ? (
-                      <Image
-                        src={profileImage}
-                        alt={userName}
-                        width={36}
-                        height={36}
-                        className="w-7 h-7 lg:w-9 lg:h-9 rounded-full object-cover"
-                      />
-                    ) : (
-                      <div className="w-7 h-7 lg:w-9 lg:h-9 bg-orange-300 rounded-full flex items-center justify-center">
-                        <span className="text-white font-semibold text-xs lg:text-sm">
-                          {userInitials}
-                        </span>
-                      </div>
-                    )}
-                    <span className="text-xs lg:text-sm font-medium text-gray-800 hidden md:inline">
-                      {userName}
-                    </span>
-                    <svg
-                      className="w-3 h-3 lg:w-4 lg:h-4 text-gray-500 transition-transform hidden md:block"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M19 9l-7 7-7-7"
-                      />
-                    </svg>
+                  <button
+                    type="button"
+                    className="h-9 pl-1 pr-2.5 border border-lb-line bg-white flex items-center gap-2 text-sm text-lb-navy hover:border-lb-navy transition-colors outline-none cursor-pointer"
+                  >
+                    {avatar("sm")}
+                    <span className="hidden md:inline max-w-28 truncate">{userName}</span>
+                    <ChevronDown className="hidden md:block w-3.5 h-3.5 text-lb-muted" />
                   </button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-64 p-0">
-                  {/* User Header */}
-                  <div className="px-4 py-3 border-b">
-                    <div className="flex items-center gap-3">
-                      {profileImage ? (
-                        <Image
-                          src={profileImage}
-                          alt={userFullName}
-                          width={48}
-                          height={48}
-                          className="w-12 h-12 rounded-full object-cover border-2 border-dashed border-gray-300"
-                        />
-                      ) : (
-                        <div className="w-12 h-12 bg-orange-300 rounded-full flex items-center justify-center border-2 border-dashed border-gray-300">
-                          <span className="text-white font-semibold text-lg">
-                            {userInitials}
-                          </span>
-                        </div>
-                      )}
-                      <div className="flex flex-col">
-                        <span className="text-sm font-semibold text-gray-900">
-                          {userFullName}
-                        </span>
-                        <span className="text-xs text-gray-500">
-                          {userEmail}
-                        </span>
-                      </div>
+                <DropdownMenuContent align="end" className="w-64 p-0 rounded-xs border-lb-line">
+                  <div className="px-4 py-3 border-b border-lb-line flex items-center gap-3">
+                    {avatar("lg")}
+                    <div className="flex flex-col min-w-0">
+                      <span className="text-sm font-bold text-lb-navy truncate">{userFullName}</span>
+                      <span className="text-xs text-lb-muted truncate">{userEmail}</span>
                     </div>
                   </div>
-
-                  {/* Menu Items */}
-                  <div className="py-1">
+                  <div className="py-1 text-lb-navy">
                     <DropdownMenuItem onClick={() => router.push("/profile")}>
-                      <svg
-                        className="w-4 h-4 mr-2 shrink-0"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-                        />
-                      </svg>
-                      <span>{t("myAccount")}</span>
+                      <User className="w-4 h-4 mr-2" />
+                      {t("myAccount")}
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => router.push("/orders")}>
-                      <svg
-                        className="w-4 h-4 mr-2 shrink-0"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
-                        />
-                      </svg>
+                      <Package className="w-4 h-4 mr-2" />
                       <span className="flex-1">{t("myOrders")}</span>
-                      <Badge
-                        variant="default"
-                        className="bg-[#23429B] hover:bg-[#23429B]/90 text-white ml-2"
-                      >
+                      <span className="ml-2 min-w-5 h-5 px-1.5 rounded-full bg-lb-panel text-white text-[11px] font-bold flex items-center justify-center">
                         {ordersCount}
-                      </Badge>
+                      </span>
                     </DropdownMenuItem>
-                    <DropdownMenuItem
-                      onClick={() => router.push("/payment-method")}
-                    >
-                      <svg
-                        className="w-4 h-4 mr-2 shrink-0"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"
-                        />
-                      </svg>
-                      <span>{t("paymentMethod")}</span>
+                    <DropdownMenuItem onClick={() => router.push("/payment-method")}>
+                      <CreditCard className="w-4 h-4 mr-2" />
+                      {t("paymentMethod")}
                     </DropdownMenuItem>
-                    <DropdownMenuItem
-                      onClick={() => router.push("/my-address")}
-                    >
-                      <svg
-                        className="w-4 h-4 mr-2 shrink-0"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                        />
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                        />
-                      </svg>
-                      <span>{t("myAddress")}</span>
+                    <DropdownMenuItem onClick={() => router.push("/my-address")}>
+                      <MapPin className="w-4 h-4 mr-2" />
+                      {t("myAddress")}
                     </DropdownMenuItem>
-                    <DropdownMenuItem
-                      onClick={() => router.push("/help-support")}
-                    >
-                      <svg
-                        className="w-4 h-4 mr-2 shrink-0"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"
-                        />
-                      </svg>
-                      <span>{t("helpSupport")}</span>
+                    <DropdownMenuItem onClick={() => router.push("/help-support")}>
+                      <LifeBuoy className="w-4 h-4 mr-2" />
+                      {t("helpSupport")}
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem
-                      className="text-red-600 focus:text-red-600"
+                      className="text-lb-red focus:text-lb-red"
                       onClick={() => setShowLogoutDialog(true)}
                     >
-                      <svg
-                        className="w-4 h-4 mr-2"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
-                        />
-                      </svg>
+                      <LogOut className="w-4 h-4 mr-2" />
                       {t("logout")}
                     </DropdownMenuItem>
                   </div>
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : authLoading ? (
-              // Show placeholder while loading auth state
-              <div className="w-7 h-7 lg:w-9 lg:h-9 bg-gray-200 rounded-full animate-pulse" />
+              <div className="w-9 h-9 bg-lb-line/60 animate-pulse" />
             ) : (
               <Link
                 href="/login"
-                className="flex items-center gap-1.5 lg:gap-2.5 text-white rounded-full px-3 lg:px-4 py-1.5 lg:py-2 transition-colors bg-[#C52129] hover:bg-[#A91826]"
+                aria-label={t("login")}
+                className="h-9 px-2.5 sm:px-3 border border-lb-line bg-white flex items-center gap-2 text-sm text-lb-navy hover:border-lb-navy transition-colors"
               >
-                <svg
-                  className="w-4 h-4 lg:w-5 lg:h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-                  />
-                </svg>
-                <span className="text-xs lg:text-sm font-medium">{t("login")}</span>
+                <User className="w-4 h-4" />
+                <span className="hidden sm:inline">{t("login")}</span>
               </Link>
             )}
           </div>
         </div>
-      </nav>
+      </header>
 
-      {/* Mobile Menu */}
+      {/* Mobile menu (slides in from the left) */}
       {isMobileMenuOpen && (
         <div
-          className="md:hidden fixed inset-0 bg-black/50 z-60"
+          className="xl:hidden fixed inset-0 bg-lb-navy/40 z-60"
           onClick={() => setIsMobileMenuOpen(false)}
         >
           <div
-            className="absolute left-0 top-0 bottom-0 w-64 bg-white shadow-lg"
+            className="absolute left-0 top-0 bottom-0 w-72 max-w-[85vw] bg-lb-paper shadow-lg"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-4 border-b">
-              <div className="flex items-center justify-between">
-                <h2 className="font-semibold text-gray-900">{t("menu")}</h2>
-                <button
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-gray-600 hover:text-gray-900"
-                >
-                  <svg
-                    className="w-6 h-6"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M6 18L18 6M6 6l12 12"
-                    />
-                  </svg>
-                </button>
-              </div>
-            </div>
-            <div className="p-4 space-y-3">
-              <Link
-                href="/products"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="block px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg"
-              >
-                {t("allProducts")}
-              </Link>
+            <div className="h-16 px-4 border-b border-lb-line flex items-center justify-between">
+              <span className="font-bold text-lb-navy">{t("menu")}</span>
               <button
+                type="button"
+                onClick={() => setIsMobileMenuOpen(false)}
+                aria-label={t("closeMenu")}
+                className="w-9 h-9 flex items-center justify-center text-lb-navy cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <nav className="px-4 py-2">
+              {NAV_LINKS.map((link) => (
+                <Link
+                  key={link.key}
+                  href={link.href}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="block py-3 border-b border-lb-line text-base text-lb-navy"
+                >
+                  {t(link.key)}
+                </Link>
+              ))}
+              <button
+                type="button"
                 onClick={() => {
-                  setIsCategoriesOpen(!isCategoriesOpen);
                   setIsMobileMenuOpen(false);
+                  setIsCategoriesOpen(true);
                 }}
-                className="w-full text-left px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg"
+                className="w-full text-left py-3 border-b border-lb-line text-base text-lb-navy cursor-pointer"
               >
                 {t("categories")}
               </button>
-              <button
-                onClick={() => {
-                  setIsMobileMenuOpen(false);
-                  if (pathname === "/") {
-                    document
-                      .getElementById("flash-sale")
-                      ?.scrollIntoView({ behavior: "smooth" });
-                  } else {
-                    router.push("/#flash-sale");
-                  }
-                }}
-                className="block w-full text-left px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg cursor-pointer"
-              >
-                {t("flashSale")}
-              </button>
-              <button
-                onClick={() => {
-                  setIsMobileMenuOpen(false);
-                  if (pathname === "/") {
-                    document
-                      .getElementById("trending")
-                      ?.scrollIntoView({ behavior: "smooth" });
-                  } else {
-                    router.push("/#trending");
-                  }
-                }}
-                className="block w-full text-left px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg cursor-pointer"
-              >
-                {t("topSales")}
-              </button>
               <Link
-                href="/about-us"
+                href="/wishlist"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="block px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg"
+                className="block py-3 text-base text-lb-navy"
               >
-                {t("aboutUs")}
+                {t("wishlist")}
               </Link>
-              <Link
-                href="/contact-us"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="block px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg"
-              >
-                {t("contactUs")}
-              </Link>
-            </div>
+            </nav>
           </div>
         </div>
       )}
 
-      {/* Categories Modal Overlay */}
+      {/* Categories panel */}
       {isCategoriesOpen && (
-        <div
-          className="fixed inset-0 bg-black/20 backdrop-blur-sm z-40"
-          onClick={() => setIsCategoriesOpen(false)}
-        />
-      )}
-
-      {/* Categories Modal Content */}
-      {isCategoriesOpen && (
-        <div
-          className="fixed left-0 right-0 z-40
-           flex justify-center px-4 lg:px-6"
-          style={{ top: "96px" }}
-        >
+        <>
           <div
-            className="bg-white rounded-2xl lg:rounded-3xl shadow-2xl overflow-hidden w-full max-w-6xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div
-              className="flex flex-col lg:flex-row"
-              style={{ height: "70vh", maxHeight: "600px" }}
-            >
-              {/* Left Sidebar - Categories */}
-              <div className="w-full lg:w-64 bg-gray-50 border-b lg:border-b-0 lg:border-r border-gray-200 shrink-0 overflow-y-auto max-h-[30vh] lg:max-h-full">
-                {categoriesLoading ? (
-                  <div className="px-6 py-4 text-sm text-gray-500">
-                    {t("loadingCategories")}
-                  </div>
-                ) : categories.length === 0 ? (
-                  <div className="px-6 py-4 text-sm text-gray-500">
-                    {t("noCategories")}
-                  </div>
-                ) : (
-                  categories.map((category) => (
-                    <Link
-                      key={category.id}
-                      href={`/products?category=${category.handle}`}
-                      onClick={() => setIsCategoriesOpen(false)}
-                      className="block w-full text-left px-6 py-4 text-sm lg:text-sm text-gray-700 hover:bg-white hover:text-gray-900 transition-colors border-b border-gray-200 last:border-b-0"
-                    >
-                      {category.name}
-                    </Link>
-                  ))
-                )}
+            className="fixed inset-0 bg-lb-navy/20 backdrop-blur-sm z-40"
+            onClick={() => setIsCategoriesOpen(false)}
+          />
+          <div className="fixed left-0 right-0 top-16 lg:top-20 z-40 flex justify-center px-4 lg:px-6 pt-3">
+            <div className="w-full max-w-5xl max-h-[70vh] overflow-y-auto rounded-xs border border-lb-line bg-white shadow-xl p-5 lg:p-8">
+              <div className="flex items-center justify-between pb-4 mb-5 border-b-2 border-lb-navy">
+                <h2 className="text-xl lg:text-2xl font-black text-lb-navy">{t("categories")}</h2>
+                <button
+                  type="button"
+                  onClick={() => setIsCategoriesOpen(false)}
+                  aria-label={t("closeMenu")}
+                  className="w-9 h-9 flex items-center justify-center text-lb-navy cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
               </div>
-
-              {/* Right Content - Seafood Showcase */}
-              <div className="flex-1 p-6 lg:p-12 overflow-y-auto">
-                <h2 className="text-xl lg:text-2xl font-semibold mb-6 lg:mb-8">
-                  {t("discoverTrends")}
-                </h2>
-                <div className="grid grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-8">
-                  {seafoodTrends.map((item, index) => (
-                    <div key={index} className="text-center">
-                      <div className="bg-gray-50 rounded-xl lg:rounded-2xl mb-3 aspect-square flex items-center justify-center p-4">
-                        <div className="relative w-full h-full">
-                          <Image
-                            src={item.image}
-                            alt={item.name}
-                            fill
-                            className="object-contain"
-                          />
-                        </div>
-                      </div>
-                      <p className="text-sm lg:text-sm font-medium text-gray-700">
-                        {item.name}
-                      </p>
-                    </div>
+              {categoriesLoading ? (
+                <p className="text-sm text-lb-muted">{t("loadingCategories")}</p>
+              ) : categories.length === 0 ? (
+                <p className="text-sm text-lb-muted">{t("noCategories")}</p>
+              ) : (
+                <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-4">
+                  {categories.map((category) => (
+                    <li key={category.id}>
+                      <Link
+                        href={`/products?category=${encodeURIComponent(category.handle)}`}
+                        onClick={() => setIsCategoriesOpen(false)}
+                        className="flex items-center gap-3 py-2 border-b border-lb-line group"
+                      >
+                        <PhotoFrame
+                          src={categoryImage(category)}
+                          alt={category.name}
+                          placeholder={tp("photoPlaceholder")}
+                          className="w-14 h-14 shrink-0"
+                        />
+                        <span className="text-[15px] font-bold text-lb-navy group-hover:text-lb-cold">
+                          {category.name}
+                        </span>
+                      </Link>
+                    </li>
                   ))}
-                </div>
-              </div>
+                </ul>
+              )}
+              <Link
+                href="/products"
+                onClick={() => setIsCategoriesOpen(false)}
+                className="inline-block mt-6 px-4 py-2 rounded-xs border border-lb-panel-line text-sm font-medium text-lb-panel-line hover:bg-lb-panel-line hover:text-white transition-colors"
+              >
+                {t("allProducts")} →
+              </Link>
             </div>
           </div>
-        </div>
+        </>
       )}
 
-      {/* Logout Confirmation Dialog */}
+      {/* Logout confirmation */}
       <Dialog open={showLogoutDialog} onOpenChange={setShowLogoutDialog}>
-        <DialogContent className="sm:max-w-md p-0 overflow-hidden">
+        <DialogContent className="sm:max-w-md p-0 overflow-hidden rounded-xs">
           <div className="flex flex-col items-center p-6 pt-8">
-            {/* Illustration */}
-            <div className="mb-6">
-              <Image
-                src="/illustration-logout.png"
-                alt="Logout"
-                width={180}
-                height={180}
-                className="mx-auto"
-              />
-            </div>
-
-            {/* Title */}
+            <Image
+              src="/illustration-logout.png"
+              alt=""
+              width={180}
+              height={180}
+              className="mx-auto mb-6"
+            />
             <DialogHeader className="text-center">
-              <DialogTitle className="text-xl font-bold text-gray-900 mb-2">
+              <DialogTitle className="text-xl font-bold text-lb-navy mb-2">
                 {t("logoutDialog.title")}
               </DialogTitle>
-              <DialogDescription className="text-gray-500 text-sm">
+              <DialogDescription className="text-lb-muted text-sm">
                 {t("logoutDialog.description")}
               </DialogDescription>
             </DialogHeader>
-
-            {/* Buttons */}
-            <div className="w-full mt-6 space-y-3">
+            <div className="w-full mt-6 space-y-2">
               <button
+                type="button"
                 onClick={async () => {
                   setShowLogoutDialog(false);
                   await logout();
                   router.push("/");
                 }}
-                className="w-full py-3 text-white font-medium rounded-full transition-opacity hover:opacity-90"
-                style={{
-                  background: "linear-gradient(to right, #23429B, #C52129)",
-                }}
+                className="w-full h-12 rounded-xs bg-lb-red hover:bg-lb-red-dark text-white font-medium transition-colors cursor-pointer"
               >
                 {t("logoutDialog.confirm")}
               </button>
               <button
+                type="button"
                 onClick={() => setShowLogoutDialog(false)}
-                className="w-full py-3 text-gray-700 font-medium hover:text-gray-900 transition-colors"
+                className="w-full h-12 text-lb-muted font-medium hover:text-lb-navy transition-colors cursor-pointer"
               >
                 {t("logoutDialog.cancel")}
               </button>

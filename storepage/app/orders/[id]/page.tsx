@@ -93,8 +93,8 @@ export default function OrderDetailPage() {
       <div className="mx-auto px-4 sm:px-6 py-4 sm:py-8">
         <div className="flex items-center justify-center min-h-100">
           <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#23429B] mx-auto mb-4"></div>
-            <p className="text-gray-600">Loading order details...</p>
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-lb-panel mx-auto mb-4"></div>
+            <p className="text-lb-muted">Loading order details...</p>
           </div>
         </div>
       </div>
@@ -119,7 +119,7 @@ export default function OrderDetailPage() {
     <div className="mx-auto px-4 sm:px-6 py-4 sm:py-8">
       {/* Success Message */}
       {showSuccessMessage && (
-        <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg flex items-center gap-2 animate-fade-in">
+        <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-green-500 text-white px-6 py-3 rounded-xs shadow-lg flex items-center gap-2 animate-fade-in">
           <CheckCircle className="w-5 h-5" />
           <span>Order placed successfully!</span>
         </div>
@@ -144,14 +144,14 @@ export default function OrderDetailPage() {
             {/* Left Section - Order Details */}
             <div className="lg:col-span-2 space-y-0">
               {/* Order Status Tracker */}
-              <div className="bg-white rounded-t-lg border border-gray-200 p-4 sm:p-6">
-                <h2 className="text-lg font-bold text-gray-900 mb-6">Order Status</h2>
+              <div className="bg-white rounded-t-xs border border-lb-line p-4 sm:p-6">
+                <h2 className="text-lg font-bold text-lb-navy mb-6">Order Status</h2>
                 
                 <div className="relative">
                   {/* Progress Bar */}
-                  <div className="absolute top-5 left-5 right-5 h-0.5 bg-gray-200">
+                  <div className="absolute top-5 left-5 right-5 h-0.5 bg-lb-line">
                     <div 
-                      className="h-full bg-blue-600 transition-all duration-500"
+                      className="h-full bg-lb-panel transition-all duration-500"
                       style={{ width: `${(currentStatusIndex / (ORDER_STATUSES.length - 1)) * 100}%` }}
                     />
                   </div>
@@ -168,8 +168,8 @@ export default function OrderDetailPage() {
                           <div
                             className={`w-10 h-10 rounded-full border-4 border-white shadow-sm flex items-center justify-center mb-2 transition-colors ${
                               isCompleted
-                                ? "bg-blue-600 text-white"
-                                : "bg-gray-200 text-gray-400"
+                                ? "bg-lb-panel text-white"
+                                : "bg-lb-line text-lb-steel"
                             }`}
                           >
                             {isCompleted ? (
@@ -180,7 +180,7 @@ export default function OrderDetailPage() {
                           </div>
                           <span
                             className={`text-xs sm:text-sm font-medium ${
-                              isCurrent ? "text-blue-600" : isCompleted ? "text-gray-900" : "text-gray-500"
+                              isCurrent ? "text-lb-cold" : isCompleted ? "text-lb-navy" : "text-lb-muted"
                             }`}
                           >
                             {status.label}
@@ -192,8 +192,8 @@ export default function OrderDetailPage() {
                 </div>
 
                 {/* Estimated Delivery */}
-                <div className="mt-6 p-4 bg-blue-50 rounded-lg">
-                  <div className="flex items-center gap-2 text-blue-800">
+                <div className="mt-6 p-4 bg-lb-paper rounded-xs">
+                  <div className="flex items-center gap-2 text-lb-panel">
                     <Truck className="w-5 h-5" />
                     <span className="font-medium">
                       {currentStatusIndex < 3
@@ -205,8 +205,8 @@ export default function OrderDetailPage() {
               </div>
 
               {/* Order Timeline */}
-              <div className="bg-white border-l border-r border-gray-200 p-4 sm:p-6">
-                <h2 className="text-lg font-bold text-gray-900 mb-4">Order Timeline</h2>
+              <div className="bg-white border-l border-r border-lb-line p-4 sm:p-6">
+                <h2 className="text-lg font-bold text-lb-navy mb-4">Order Timeline</h2>
                 
                 <div className="space-y-4">
                   {ORDER_STATUSES.map((status, index) => {
@@ -219,13 +219,13 @@ export default function OrderDetailPage() {
                       <div key={status.key} className="flex gap-4">
                         <div className="flex flex-col items-center">
                           <div className={`w-3 h-3 rounded-full ${
-                            index === currentStatusIndex ? 'bg-blue-600' : 'bg-green-500'
+                            index === currentStatusIndex ? 'bg-lb-panel' : 'bg-green-500'
                           }`} />
-                          {!isLast && <div className="w-0.5 flex-1 bg-gray-200 mt-1" />}
+                          {!isLast && <div className="w-0.5 flex-1 bg-lb-line mt-1" />}
                         </div>
                         <div className={!isLast ? "pb-4" : ""}>
-                          <p className="font-medium text-gray-900">{status.label}</p>
-                          <p className="text-sm text-gray-500">
+                          <p className="font-medium text-lb-navy">{status.label}</p>
+                          <p className="text-sm text-lb-muted">
                             {index === 0 
                               ? formatDate(order.created_at)
                               : index === currentStatusIndex 
@@ -241,15 +241,15 @@ export default function OrderDetailPage() {
               </div>
 
               {/* Order Items */}
-              <div className="bg-white border-l border-r border-b border-gray-200 p-4 sm:p-6">
-                <h2 className="text-lg font-bold text-gray-900 mb-4">
+              <div className="bg-white border-l border-r border-b border-lb-line p-4 sm:p-6">
+                <h2 className="text-lg font-bold text-lb-navy mb-4">
                   Order Items ({order.items?.length || 0})
                 </h2>
 
                 <div className="space-y-4">
                   {order.items?.map((item: any) => (
-                    <div key={item.id} className="flex gap-4 p-3 bg-gray-50 rounded-lg">
-                      <div className="w-20 h-20 bg-white rounded-lg overflow-hidden shrink-0">
+                    <div key={item.id} className="flex gap-4 p-3 bg-lb-paper rounded-xs">
+                      <div className="w-20 h-20 bg-white rounded-xs overflow-hidden shrink-0">
                         {item.thumbnail ? (
                           <Image
                             src={item.thumbnail}
@@ -259,24 +259,24 @@ export default function OrderDetailPage() {
                             className="w-full h-full object-cover"
                           />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center text-gray-400 text-xs">
+                          <div className="w-full h-full flex items-center justify-center text-lb-steel text-xs">
                             No image
                           </div>
                         )}
                       </div>
                       <div className="flex-1">
-                        <h3 className="font-semibold text-gray-900 mb-1">{item.title}</h3>
+                        <h3 className="font-semibold text-lb-navy mb-1">{item.title}</h3>
                         {item.variant?.title && item.variant.title !== "Default Variant" && (
-                          <span className="inline-block px-2 py-0.5 bg-gray-200 text-xs text-gray-700 rounded mb-1">
+                          <span className="inline-block px-2 py-0.5 bg-lb-line text-xs text-lb-muted rounded mb-1">
                             {item.variant.title}
                           </span>
                         )}
-                        <p className="text-sm text-gray-600">
+                        <p className="text-sm text-lb-muted">
                           {item.quantity} × RM{((item.unit_price || 0) / 100).toFixed(2)}
                         </p>
                       </div>
                       <div className="text-right">
-                        <p className="font-bold text-gray-900">
+                        <p className="font-bold text-lb-navy">
                           RM{(((item.unit_price || 0) * item.quantity) / 100).toFixed(2)}
                         </p>
                       </div>
@@ -286,8 +286,8 @@ export default function OrderDetailPage() {
               </div>
 
               {/* Order Summary */}
-              <div className="bg-white rounded-b-lg border-l border-r border-b border-gray-200 p-4 sm:p-6">
-                <h2 className="text-lg font-bold text-gray-900 mb-4">Order Summary</h2>
+              <div className="bg-white rounded-b-xs border-l border-r border-b border-lb-line p-4 sm:p-6">
+                <h2 className="text-lg font-bold text-lb-navy mb-4">Order Summary</h2>
 
                 {(() => {
                   // Get membership promo discount from metadata
@@ -303,8 +303,8 @@ export default function OrderDetailPage() {
                   return (
                     <div className="space-y-3">
                       <div className="flex justify-between text-sm">
-                        <span className="text-gray-600">Subtotal</span>
-                        <span className="text-gray-900">RM{((order.subtotal || 0) / 100).toFixed(2)}</span>
+                        <span className="text-lb-muted">Subtotal</span>
+                        <span className="text-lb-navy">RM{((order.subtotal || 0) / 100).toFixed(2)}</span>
                       </div>
 
                       {/* HIDDEN_SHIPPING: client handles delivery manually
@@ -312,7 +312,7 @@ export default function OrderDetailPage() {
                           detail. */}
                       {SHOW_SHIPPING_UI && (
                         <div className="flex justify-between text-sm">
-                          <span className="text-gray-600">Shipping</span>
+                          <span className="text-lb-muted">Shipping</span>
                           <span className="text-green-600">
                             {order.shipping_total ? `RM${(order.shipping_total / 100).toFixed(2)}` : "Free"}
                           </span>
@@ -321,29 +321,29 @@ export default function OrderDetailPage() {
 
                       {otherDiscount > 0 && (
                         <div className="flex justify-between text-sm">
-                          <span className="text-gray-600">Discount</span>
+                          <span className="text-lb-muted">Discount</span>
                           <span className="text-green-600">-RM{(otherDiscount / 100).toFixed(2)}</span>
                         </div>
                       )}
 
                       {membershipPromoDiscount > 0 && (
                         <div className="flex justify-between text-sm">
-                          <span className="text-gray-600">Member Discount{membershipPromoName ? ` (${membershipPromoName})` : ""}</span>
+                          <span className="text-lb-muted">Member Discount{membershipPromoName ? ` (${membershipPromoName})` : ""}</span>
                           <span className="text-green-600">-RM{(membershipPromoDiscount / 100).toFixed(2)}</span>
                         </div>
                       )}
 
                       {order.tax_total > 0 && (
                         <div className="flex justify-between text-sm">
-                          <span className="text-gray-600">Tax</span>
-                          <span className="text-gray-900">RM{((order.tax_total || 0) / 100).toFixed(2)}</span>
+                          <span className="text-lb-muted">Tax</span>
+                          <span className="text-lb-navy">RM{((order.tax_total || 0) / 100).toFixed(2)}</span>
                         </div>
                       )}
 
-                      <div className="border-t border-gray-200 pt-3 mt-3">
+                      <div className="border-t border-lb-line pt-3 mt-3">
                         <div className="flex justify-between items-center">
-                          <span className="font-medium text-gray-900">Total</span>
-                          <span className="text-xl font-bold text-blue-600">
+                          <span className="font-medium text-lb-navy">Total</span>
+                          <span className="text-xl font-bold text-lb-cold">
                             RM{((order.total || 0) / 100).toFixed(2)}
                           </span>
                         </div>
@@ -362,41 +362,41 @@ export default function OrderDetailPage() {
             {/* Right Section */}
             <div className="space-y-4">
               {/* Order Info */}
-              <div className="bg-white rounded-lg border border-gray-200 p-4 sm:p-6">
-                <h2 className="text-lg font-bold text-gray-900 mb-4">Order Info</h2>
+              <div className="bg-white rounded-xs border border-lb-line p-4 sm:p-6">
+                <h2 className="text-lg font-bold text-lb-navy mb-4">Order Info</h2>
 
                 <div className="space-y-4">
                   <div>
-                    <p className="text-xs text-gray-500 mb-1">Order ID</p>
+                    <p className="text-xs text-lb-muted mb-1">Order ID</p>
                     <p className="font-mono text-sm font-medium">#{order.display_id || orderId.slice(-8)}</p>
                   </div>
                   
                   <div>
-                    <p className="text-xs text-gray-500 mb-1">Order Date</p>
+                    <p className="text-xs text-lb-muted mb-1">Order Date</p>
                     <p className="text-sm font-medium">{formatDate(order.created_at)}</p>
                   </div>
 
                   <div>
-                    <p className="text-xs text-gray-500 mb-1">Payment Status</p>
+                    <p className="text-xs text-lb-muted mb-1">Payment Status</p>
                     <span className={`inline-block px-2 py-1 text-xs font-medium rounded ${
                       order.payment_status === "captured"
                         ? "bg-green-100 text-green-800"
                         : order.payment_status === "awaiting"
                         ? "bg-yellow-100 text-yellow-800"
-                        : "bg-gray-100 text-gray-800"
+                        : "bg-lb-paper text-lb-navy"
                     }`}>
                       {order.payment_status || "Pending"}
                     </span>
                   </div>
 
                   <div>
-                    <p className="text-xs text-gray-500 mb-1">Fulfillment Status</p>
+                    <p className="text-xs text-lb-muted mb-1">Fulfillment Status</p>
                     <span className={`inline-block px-2 py-1 text-xs font-medium rounded ${
                       order.fulfillment_status === "fulfilled"
                         ? "bg-green-100 text-green-800"
                         : order.fulfillment_status === "partially_fulfilled"
-                        ? "bg-blue-100 text-blue-800"
-                        : "bg-gray-100 text-gray-800"
+                        ? "bg-lb-sky/40 text-lb-panel"
+                        : "bg-lb-paper text-lb-navy"
                     }`}>
                       {order.fulfillment_status || "Not fulfilled"}
                     </span>
@@ -406,11 +406,11 @@ export default function OrderDetailPage() {
 
               {/* Shipping Address */}
               {order.shipping_address && (
-                <div className="bg-white rounded-lg border border-gray-200 p-4 sm:p-6">
-                  <h2 className="text-lg font-bold text-gray-900 mb-4">Shipping Address</h2>
+                <div className="bg-white rounded-xs border border-lb-line p-4 sm:p-6">
+                  <h2 className="text-lg font-bold text-lb-navy mb-4">Shipping Address</h2>
                   
-                  <div className="text-sm text-gray-600">
-                    <p className="font-medium text-gray-900">
+                  <div className="text-sm text-lb-muted">
+                    <p className="font-medium text-lb-navy">
                       {order.shipping_address.first_name} {order.shipping_address.last_name}
                     </p>
                     <p>{order.shipping_address.address_1}</p>
@@ -419,7 +419,7 @@ export default function OrderDetailPage() {
                       {order.shipping_address.city}, {order.shipping_address.postal_code}
                     </p>
                     {(order.shipping_address.metadata as Record<string, string> | undefined)?.area && (
-                      <p className="text-xs text-neutral-500">
+                      <p className="text-xs text-lb-muted">
                         Area: {(order.shipping_address.metadata as Record<string, string>).area}
                       </p>
                     )}
@@ -432,17 +432,17 @@ export default function OrderDetailPage() {
               )}
 
               {/* Actions */}
-              <div className="bg-white rounded-lg border border-gray-200 p-4 sm:p-6">
-                <h2 className="text-lg font-bold text-gray-900 mb-4">Actions</h2>
+              <div className="bg-white rounded-xs border border-lb-line p-4 sm:p-6">
+                <h2 className="text-lg font-bold text-lb-navy mb-4">Actions</h2>
                 
                 <div className="space-y-3">
                   {(order as any).tracking_number ? (
-                    <div className="w-full rounded-md border border-gray-200 p-3 text-sm">
-                      <div className="flex items-center gap-2 font-medium text-gray-900">
+                    <div className="w-full rounded-xs border border-lb-line p-3 text-sm">
+                      <div className="flex items-center gap-2 font-medium text-lb-navy">
                         <Package className="w-4 h-4" />
                         Tracking number
                       </div>
-                      <p className="mt-1 font-mono text-gray-700 break-all">
+                      <p className="mt-1 font-mono text-lb-muted break-all">
                         {(order as any).courier ? `${String((order as any).courier).toUpperCase()} · ` : ""}
                         {(order as any).tracking_number}
                       </p>

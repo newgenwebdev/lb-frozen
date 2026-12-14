@@ -7,12 +7,11 @@
   "Navbar": {
     "logoAlt": "LB Frozen Logo",
     "searchPlaceholder": "Search products",
-    "categories": "CATEGORIES",
-    "flashSale": "FLASH SALE",
-    "topSales": "TOP SALES",
-    "aboutUs": "ABOUT US",
-    "contactUs": "CONTACT US",
-    "allProducts": "ALL PRODUCTS",
+    "categories": "Categories",
+    "flashSale": "This week's offers",
+    "aboutUs": "About us",
+    "contactUs": "Contact",
+    "allProducts": "All products",
     "menu": "Menu",
     "login": "Login",
     "guest": "Guest",
@@ -25,20 +24,15 @@
     "logout": "Logout",
     "loadingCategories": "Loading categories...",
     "noCategories": "No categories available",
-    "discoverTrends": "Discover Seafood on Trends",
-    "trends": {
-      "salmon": "Salmon Fillets",
-      "tuna": "Tuna Fillets",
-      "barramundi": "Barramundi Fillets",
-      "cod": "Cod Fillets",
-      "snapper": "Snapper Fillets"
-    },
     "logoutDialog": {
       "title": "Leaving so soon?",
       "description": "You're about to log out. Don't worry, your items will stay in the cart for later!",
       "confirm": "Yes, log-out",
       "cancel": "No, keep here"
-    }
+    },
+    "wishlist": "Wishlist",
+    "cart": "Cart",
+    "closeMenu": "Close menu"
   },
   "Home": {
     "bannerAlt": "Banner {number}",
@@ -82,54 +76,25 @@
     "goToCart": "Go to cart",
     "continueExplore": "Continue explore"
   },
-  "Footer": {
-    "octopusAlt": "Octopus",
-    "logoAlt": "LB Logo",
-    "stayConnected": "Stay connected",
-    "newsletterText": "Sign up for our newsletter to receive the latest news, updates, and insights on new products, flash sale, discount and more great things from us",
-    "emailPlaceholder": "Enter your email",
-    "subscribe": "Subscribe",
-    "discover": {
-      "title": "Discover",
-      "faq": "FAQ Section",
-      "orderTracking": "Order Tracking",
-      "refundPolicy": "Refund Policy",
-      "deliveryDetails": "Delivery Details",
-      "customerService": "Customer Service"
+  "SiteFooter": {
+    "tagline": "Liew Brothers Frozen Food · Wholesale & Retail",
+    "links": {
+      "products": "All products",
+      "about": "About us",
+      "delivery": "Delivery details",
+      "faq": "FAQ",
+      "refund": "Refund policy",
+      "contact": "Contact us"
     },
-    "seafoodSelection": {
-      "title": "Seafood Selection",
-      "productCategories": "Product Categories",
-      "weeklySpecials": "Weekly Specials",
-      "seasonalOffers": "Seasonal Offers",
-      "cookingTips": "Cooking Tips",
-      "testimonials": "Customer Testimonials"
-    },
-    "sustainability": {
-      "title": "Sustainability",
-      "ecoSourcing": "Eco-friendly sourcing",
-      "community": "Community support",
-      "ocean": "Ocean conservation",
-      "localFishing": "Local fishing",
-      "partnerships": "Partnerships"
-    },
-    "ordering": {
-      "title": "Ordering Process",
-      "howToOrder": "How to Order",
-      "paymentOptions": "Payment Options",
-      "shippingInfo": "Shipping Information",
-      "orderConfirmation": "Order Confirmation",
-      "contactSupport": "Contact Support"
-    },
-    "deliveries": {
-      "title": "Fresh Deliveries",
-      "sameDay": "Same-Day Shipping",
-      "subscription": "Subscription Service",
-      "quality": "Quality Assurance",
-      "recipes": "Seafood Recipes",
-      "classes": "Cooking Classes"
-    },
-    "copyright": "© 2025 - All rights reserved by Bartar"
+    "phone": "WhatsApp / Phone",
+    "email": "Email",
+    "warehouse": "Warehouse",
+    "viewOnMap": "View on Google Maps",
+    "hours": "Ordering & pickup hours",
+    "hoursOpen": "Monday – Saturday, 8:00am – 5:30pm",
+    "hoursClosed": "Closed on Sundays and public holidays",
+    "copyright": "© {year} LB Frozen Food Marketing Sdn Bhd",
+    "company": "廖兄弟冷藏食品有限公司 · Kuala Lumpur, Malaysia"
   },
   "HomeRedesign": {
     "header": {
@@ -138,7 +103,6 @@
       "nav": {
         "products": "Products",
         "process": "How it's delivered",
-        "customers": "Who we serve",
         "ordering": "How to order",
         "about": "About us",
         "contact": "Contact"
@@ -187,7 +151,7 @@
       "title": "Product range",
       "description": "Around 400 items in regular stock. Ask us for the full price list and tell us which categories you need.",
       "shopNow": "Shop Now",
-      "photoPlaceholder": "产品图片\nPhoto",
+      "photoPlaceholder": "Photo",
       "empty": "No product categories yet.",
       "browseAll": "Browse all products"
     },
@@ -198,7 +162,9 @@
       "countdown": "{days}d {time}",
       "addToCart": "Add to Cart",
       "empty": "No offers this week.",
-      "browseAll": "Browse all products"
+      "browseAll": "Browse all products",
+      "addedToCart": "Added to cart: {name}",
+      "addToCartFailed": "Could not add to cart. Please try again."
     },
     "process": {
       "title": "How does an order get delivered?",
@@ -349,6 +315,7 @@
       "phone": "WhatsApp / Phone",
       "email": "Email",
       "warehouse": "Warehouse",
+      "viewOnMap": "View on Google Maps",
       "hours": "Ordering & pickup hours",
       "hoursOpen": "Monday – Saturday, 8:00am – 5:30pm",
       "hoursClosed": "Closed on Sundays and public holidays",
@@ -358,5 +325,10 @@
     "cartButton": {
       "label": "Cart ({count})"
     }
+  },
+  "Metadata": {
+    "siteName": "LB Frozen Food",
+    "title": "LB Frozen Food Marketing Sdn Bhd | Frozen Food Wholesale & Delivery, Klang Valley",
+    "description": "Frozen food wholesaler in Sri Damansara, Kuala Lumpur: fish balls and steamboat items, dim sum, fried snacks, seafood and meat. HALAL-certified goods, refrigerated delivery across the Klang Valley, and retail orders online or by self-pickup."
   }
 }

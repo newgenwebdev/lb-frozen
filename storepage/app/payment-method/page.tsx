@@ -109,7 +109,7 @@ export default function PaymentMethodPage() {
     return (
       <div className="mx-auto px-4 sm:px-6 py-4 sm:py-8">
         <div className="flex items-center justify-center h-64">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600"></div>
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-lb-panel"></div>
         </div>
       </div>
     );
@@ -137,24 +137,24 @@ export default function PaymentMethodPage() {
         {/* Main Content */}
         <div className="flex-1">
           {/* Header */}
-          <div className="border-t border-l border-r rounded-t-lg border-b border-gray-200 p-4 sm:p-6 mb-0">
-            <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">
+          <div className="border-t border-l border-r rounded-t-xs border-b border-lb-line p-4 sm:p-6 mb-0">
+            <h2 className="text-xl sm:text-2xl font-bold text-lb-navy mb-2">
               Payment method
             </h2>
-            <p className="text-xs sm:text-sm text-gray-500">
+            <p className="text-xs sm:text-sm text-lb-muted">
               Manage your saved cards and linked accounts for faster checkout
             </p>
           </div>
 
           {/* Your saved card section */}
-          <div className="bg-white border-l border-r border-gray-200 p-4 sm:p-6 mb-0">
-            <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-4">
+          <div className="bg-white border-l border-r border-lb-line p-4 sm:p-6 mb-0">
+            <h3 className="text-base sm:text-lg font-bold text-lb-navy mb-4">
               Your saved card ({paymentMethods.length})
             </h3>
 
             {loading ? (
               <div className="flex items-center justify-center py-12">
-                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600"></div>
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-lb-panel"></div>
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -162,10 +162,10 @@ export default function PaymentMethodPage() {
                 {paymentMethods.map((method, index) => (
                   <div
                     key={method.id}
-                    className="border border-gray-200 rounded-lg p-4"
+                    className="border border-lb-line rounded-xs p-4"
                   >
                     <div
-                      className="rounded-lg p-6 mb-4 text-white relative overflow-hidden"
+                      className="rounded-xs p-6 mb-4 text-white relative overflow-hidden"
                       style={{
                         background: getCardBrandGradient(
                           method.card?.brand || ""
@@ -200,19 +200,19 @@ export default function PaymentMethodPage() {
 
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="text-sm sm:text-base font-semibold text-gray-900">
+                        <p className="text-sm sm:text-base font-semibold text-lb-navy">
                           {method.card?.funding === "credit"
                             ? "Credit"
                             : "Debit"}{" "}
                           card {index + 1}
                         </p>
-                        <p className="text-xs sm:text-sm text-gray-500">
+                        <p className="text-xs sm:text-sm text-lb-muted">
                           {getCardBrandName(method.card?.brand || "")}
                         </p>
                       </div>
                       <div className="flex gap-2">
                         <button
-                          className="p-2 hover:bg-red-50 rounded-lg transition-colors border border-gray-300 disabled:opacity-50"
+                          className="p-2 hover:bg-red-50 rounded-xs transition-colors border border-lb-line disabled:opacity-50"
                           onClick={() => openDeleteConfirm(method.id)}
                           disabled={deletingId === method.id}
                         >
@@ -242,11 +242,11 @@ export default function PaymentMethodPage() {
                 {/* Add new card */}
                 <div
                   onClick={() => setIsAddCardOpen(true)}
-                  className="border border-dashed border-gray-300 rounded-lg p-4 flex flex-col items-center justify-center min-h-70 hover:border-gray-400 hover:bg-gray-50 transition-colors cursor-pointer"
+                  className="border border-dashed border-lb-line rounded-xs p-4 flex flex-col items-center justify-center min-h-70 hover:border-lb-steel hover:bg-lb-paper transition-colors cursor-pointer"
                 >
-                  <div className="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center mb-3">
+                  <div className="w-12 h-12 rounded-full bg-lb-paper flex items-center justify-center mb-3">
                     <svg
-                      className="w-6 h-6 text-gray-600"
+                      className="w-6 h-6 text-lb-muted"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -259,7 +259,7 @@ export default function PaymentMethodPage() {
                       />
                     </svg>
                   </div>
-                  <p className="text-sm sm:text-base text-gray-900 font-medium">
+                  <p className="text-sm sm:text-base text-lb-navy font-medium">
                     Add new card
                   </p>
                 </div>
@@ -268,18 +268,18 @@ export default function PaymentMethodPage() {
           </div>
 
           {/* Other payment options */}
-          <div className="bg-white border-l border-r border-b rounded-b-lg border-gray-200 p-4 sm:p-6">
-            <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-4">
+          <div className="bg-white border-l border-r border-b rounded-b-xs border-lb-line p-4 sm:p-6">
+            <h3 className="text-base sm:text-lg font-bold text-lb-navy mb-4">
               Other payment options
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {/* PayPal */}
-              <div className="border border-gray-200 rounded-lg p-6">
+              <div className="border border-lb-line rounded-xs p-6">
                 <div className="flex items-start justify-between mb-4">
-                  <div className="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center">
+                  <div className="w-12 h-12 bg-lb-paper rounded-xs flex items-center justify-center">
                     <svg
-                      className="w-8 h-8 text-blue-600"
+                      className="w-8 h-8 text-lb-cold"
                       viewBox="0 0 24 24"
                       fill="currentColor"
                     >
@@ -287,20 +287,20 @@ export default function PaymentMethodPage() {
                       <path d="M8.708 5.578A1.21 1.21 0 019.892 5h5.5c1.828 0 3.14.39 3.892 1.16.844.864 1.128 2.158.844 3.844-.74 3.806-3.276 5.12-6.514 5.12h-.5a.805.805 0 00-.794.68l-.67 4.25a.483.483 0 01-.477.558H7.72a.483.483 0 01-.477-.558l1.466-9.476z" />
                     </svg>
                   </div>
-                  <span className="text-xs font-medium text-gray-500 bg-gray-100 px-2 py-1 rounded">
+                  <span className="text-xs font-medium text-lb-muted bg-lb-paper px-2 py-1 rounded">
                     E-wallet
                   </span>
                 </div>
-                <h4 className="text-sm sm:text-base font-semibold text-gray-900 mb-1">
+                <h4 className="text-sm sm:text-base font-semibold text-lb-navy mb-1">
                   Paypal
                 </h4>
-                <p className="text-xs sm:text-sm text-gray-500 mb-4">
+                <p className="text-xs sm:text-sm text-lb-muted mb-4">
                   {customerEmail || "Not linked"}
                 </p>
                 <div className="flex flex-col sm:flex-row gap-2">
                   <Button
                     variant="outline"
-                    className="flex-1 text-gray-700 border-gray-300 hover:bg-gray-50"
+                    className="flex-1 text-lb-muted border-lb-line hover:bg-lb-paper"
                     disabled
                   >
                     Coming Soon
@@ -309,9 +309,9 @@ export default function PaymentMethodPage() {
               </div>
 
               {/* Apple Pay */}
-              <div className="border border-gray-200 rounded-lg p-6">
+              <div className="border border-lb-line rounded-xs p-6">
                 <div className="flex items-start justify-between mb-4">
-                  <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
+                  <div className="w-12 h-12 bg-lb-paper rounded-xs flex items-center justify-center">
                     <svg
                       className="w-8 h-8"
                       viewBox="0 0 24 24"
@@ -320,14 +320,14 @@ export default function PaymentMethodPage() {
                       <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" />
                     </svg>
                   </div>
-                  <span className="text-xs font-medium text-gray-500 bg-gray-100 px-2 py-1 rounded">
+                  <span className="text-xs font-medium text-lb-muted bg-lb-paper px-2 py-1 rounded">
                     E-wallet
                   </span>
                 </div>
-                <h4 className="text-sm sm:text-base font-semibold text-gray-900 mb-1">
+                <h4 className="text-sm sm:text-base font-semibold text-lb-navy mb-1">
                   Apple pay
                 </h4>
-                <p className="text-xs sm:text-sm text-gray-500 mb-4">
+                <p className="text-xs sm:text-sm text-lb-muted mb-4">
                   {customer?.first_name
                     ? `iPhone (${customer.first_name}'s iPhone)`
                     : "Not linked"}
@@ -335,7 +335,7 @@ export default function PaymentMethodPage() {
                 <div className="flex flex-col sm:flex-row gap-2">
                   <Button
                     variant="outline"
-                    className="flex-1 text-gray-700 border-gray-300 hover:bg-gray-50"
+                    className="flex-1 text-lb-muted border-lb-line hover:bg-lb-paper"
                     disabled
                   >
                     Coming Soon
@@ -344,9 +344,9 @@ export default function PaymentMethodPage() {
               </div>
 
               {/* Google Pay */}
-              <div className="border border-gray-200 rounded-lg p-6">
+              <div className="border border-lb-line rounded-xs p-6">
                 <div className="flex items-start justify-between mb-4">
-                  <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
+                  <div className="w-12 h-12 bg-lb-paper rounded-xs flex items-center justify-center">
                     <svg className="w-8 h-8" viewBox="0 0 24 24">
                       <path
                         fill="#4285F4"
@@ -354,24 +354,17 @@ export default function PaymentMethodPage() {
                       />
                     </svg>
                   </div>
-                  <span className="text-xs font-medium text-gray-500 bg-gray-100 px-2 py-1 rounded">
+                  <span className="text-xs font-medium text-lb-muted bg-lb-paper px-2 py-1 rounded">
                     E-wallet
                   </span>
                 </div>
-                <h4 className="text-sm sm:text-base font-semibold text-gray-900 mb-1">
+                <h4 className="text-sm sm:text-base font-semibold text-lb-navy mb-1">
                   Google pay
                 </h4>
-                <p className="text-xs sm:text-sm text-gray-500 mb-4">
+                <p className="text-xs sm:text-sm text-lb-muted mb-4">
                   Connect your Google pay account
                 </p>
-                <Button
-                  className="w-full text-white"
-                  style={{
-                    background:
-                      "linear-gradient(90deg, #1e3a8a 0%, #7c3aed 100%)",
-                  }}
-                  disabled
-                >
+                <Button className="w-full text-white border-0 bg-lb-panel" disabled>
                   Coming Soon
                 </Button>
               </div>

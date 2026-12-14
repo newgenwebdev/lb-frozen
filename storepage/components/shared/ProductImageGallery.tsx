@@ -101,13 +101,13 @@ export function ProductImageGallery({
       <div className="space-y-3">
         {/* Main Image */}
         <div
-          className="relative rounded-2xl lg:rounded-3xl aspect-square overflow-hidden group"
+          className="relative rounded-xs lg:rounded-xs aspect-square overflow-hidden group"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
           {/* Discount Badge */}
           {discount > 0 && (
-            <span className="absolute top-2 left-2 lg:top-4 lg:left-4 bg-[#C52129] text-white text-xs font-medium px-2 py-1 rounded z-10">
+            <span className="absolute top-2 left-2 lg:top-4 lg:left-4 bg-lb-red text-white text-xs font-medium px-2 py-1 rounded z-10">
               {discount}% OFF
             </span>
           )}
@@ -117,22 +117,22 @@ export function ProductImageGallery({
             {/* Share Button */}
             <button
               onClick={onShareClick}
-              className="w-8 h-8 lg:w-10 lg:h-10 bg-white rounded-full flex items-center justify-center hover:bg-gray-100 shadow-sm"
+              className="w-8 h-8 lg:w-10 lg:h-10 bg-white rounded-full flex items-center justify-center hover:bg-lb-paper shadow-sm"
               aria-label="Share product"
             >
-              <Share2 className="w-4 h-4 lg:w-5 lg:h-5 text-gray-600" />
+              <Share2 className="w-4 h-4 lg:w-5 lg:h-5 text-lb-muted" />
             </button>
             {/* Wishlist Button */}
             <button
               onClick={onWishlistClick}
-              className="w-8 h-8 lg:w-10 lg:h-10 bg-white rounded-full flex items-center justify-center hover:bg-gray-100 shadow-sm"
+              className="w-8 h-8 lg:w-10 lg:h-10 bg-white rounded-full flex items-center justify-center hover:bg-lb-paper shadow-sm"
               aria-label={
                 isInWishlist ? "Remove from wishlist" : "Add to wishlist"
               }
             >
               <Heart
                 className={`w-4 h-4 lg:w-5 lg:h-5 ${
-                  isInWishlist ? "fill-red-500 text-red-500" : "text-gray-400"
+                  isInWishlist ? "fill-red-500 text-red-500" : "text-lb-steel"
                 }`}
               />
             </button>
@@ -146,14 +146,14 @@ export function ProductImageGallery({
                 className="absolute left-2 lg:left-4 top-1/2 -translate-y-1/2 w-8 h-8 lg:w-10 lg:h-10 bg-white/90 hover:bg-white rounded-full flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity z-10"
                 aria-label="Previous image"
               >
-                <ChevronLeft className="w-5 h-5 text-gray-700" />
+                <ChevronLeft className="w-5 h-5 text-lb-muted" />
               </button>
               <button
                 onClick={goToNext}
                 className="absolute right-2 lg:right-4 top-1/2 -translate-y-1/2 w-8 h-8 lg:w-10 lg:h-10 bg-white/90 hover:bg-white rounded-full flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity z-10"
                 aria-label="Next image"
               >
-                <ChevronRight className="w-5 h-5 text-gray-700" />
+                <ChevronRight className="w-5 h-5 text-lb-muted" />
               </button>
             </>
           )}
@@ -161,10 +161,10 @@ export function ProductImageGallery({
           {/* Zoom Button */}
           <button
             onClick={() => setIsZoomed(true)}
-            className="absolute bottom-2 right-2 lg:bottom-4 lg:right-4 w-8 h-8 lg:w-10 lg:h-10 bg-white rounded-full flex items-center justify-center hover:bg-gray-100 shadow-sm z-10"
+            className="absolute bottom-2 right-2 lg:bottom-4 lg:right-4 w-8 h-8 lg:w-10 lg:h-10 bg-white rounded-full flex items-center justify-center hover:bg-lb-paper shadow-sm z-10"
             aria-label="Zoom image"
           >
-            <ZoomIn className="w-4 h-4 lg:w-5 lg:h-5 text-gray-600" />
+            <ZoomIn className="w-4 h-4 lg:w-5 lg:h-5 text-lb-muted" />
           </button>
 
           {/* Main Image */}
@@ -187,7 +187,7 @@ export function ProductImageGallery({
                   onClick={() => setActiveIndex(index)}
                   className={`w-2 h-2 rounded-full transition-all ${
                     index === activeIndex
-                      ? "bg-[#23429B] w-4"
+                      ? "bg-lb-panel w-4"
                       : "bg-gray-400 hover:bg-gray-600"
                   }`}
                   aria-label={`Go to image ${index + 1}`}

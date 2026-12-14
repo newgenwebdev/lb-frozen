@@ -46,7 +46,7 @@ export function AddToCartSuccessDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md p-6 rounded-2xl">
+      <DialogContent className="sm:max-w-md p-6 rounded-xs">
         <div className="flex flex-col items-center text-center space-y-4">
           {/* Shopping Bag Illustration */}
           <div className="w-40 h-40 relative">
@@ -61,19 +61,19 @@ export function AddToCartSuccessDialog({
 
           {/* Success Title */}
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">
+            <h2 className="text-2xl font-bold text-lb-navy mb-2">
               {t("title")}
             </h2>
-            <p className="text-gray-500 text-sm">
+            <p className="text-lb-muted text-sm">
               {t("description")}
             </p>
           </div>
 
           {/* Product Card */}
-          <div className="w-full bg-gray-50 rounded-xl p-4">
+          <div className="w-full bg-lb-paper rounded-xs p-4">
             <div className="flex items-center gap-4">
               {/* Product Image */}
-              <div className="w-16 h-16 relative rounded-lg overflow-hidden bg-white shrink-0">
+              <div className="w-16 h-16 relative rounded-xs overflow-hidden bg-white shrink-0">
                 {product.image ? (
                   <Image
                     src={product.image}
@@ -83,9 +83,9 @@ export function AddToCartSuccessDialog({
                     sizes="64px"
                   />
                 ) : (
-                  <div className="w-full h-full bg-gray-200 flex items-center justify-center">
+                  <div className="w-full h-full bg-lb-line flex items-center justify-center">
                     <svg
-                      className="w-8 h-8 text-gray-400"
+                      className="w-8 h-8 text-lb-steel"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -103,7 +103,7 @@ export function AddToCartSuccessDialog({
 
               {/* Product Details */}
               <div className="flex-1 text-left min-w-0 overflow-hidden">
-                <h3 className="font-semibold text-gray-900 text-sm line-clamp-2">
+                <h3 className="font-semibold text-lb-navy text-sm line-clamp-2">
                   {product.name}
                 </h3>
                 <p className="text-lg font-bold text-red-600">
@@ -117,14 +117,14 @@ export function AddToCartSuccessDialog({
           <div className="w-full space-y-3 pt-2">
             <Button
               onClick={handleGoToCart}
-              className="w-full bg-linear-to-r from-indigo-600 to-rose-600 hover:from-indigo-700 hover:to-rose-700 text-white font-medium py-6 rounded-xl text-base"
+              className="w-full bg-lb-red hover:bg-lb-red-dark text-white font-medium py-6 rounded-xs text-base"
             >
               {t("goToCart")}
             </Button>
             <Button
               onClick={handleContinueExplore}
               variant="outline"
-              className="w-full border-gray-300 text-gray-700 font-medium py-6 rounded-xl hover:bg-gray-50 text-base"
+              className="w-full border-lb-line text-lb-muted font-medium py-6 rounded-xs hover:bg-lb-paper text-base"
             >
               {t("continueExplore")}
             </Button>

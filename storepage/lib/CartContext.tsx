@@ -7,7 +7,7 @@
  * while using Zustand for state and React Query for data fetching.
  */
 
-import { createContext, useContext, ReactNode } from "react";
+import { createContext, useContext, useState, ReactNode } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import * as api from "./api";
 import { useCartStore } from "./stores/cartStore";
@@ -54,15 +54,27 @@ export function CartProvider({ children }: { children: ReactNode }) {
     refetchOnWindowFocus: true,
   });
 
+  // Quantity of add-to-cart requests still waiting for the server. Added to cartCount so the
+  // cart badge updates the moment the button is clicked; removed again once the server answers.
+  const [pendingQuantity, setPendingQuantity] = useState(0);
+
   // Add to cart mutation
   const addItemMutation = useMutation({
     mutationFn: async ({ variantId, quantity }: { variantId: string; quantity: number }) => {
       const updatedCart = await api.addToCart(variantId, quantity);
       return updatedCart;
     },
-    onSuccess: (updatedCart) => {
+    onMutate: ({ quantity }) => {
+      setPendingQuantity((n) => n + quantity);
+    },
+    // Drop the pending quantity before the real cart lands, so the badge never double-counts
+    onSuccess: (updatedCart, { quantity }) => {
+      setPendingQuantity((n) => Math.max(0, n - quantity));
       setCart(updatedCart);
       queryClient.setQueryData(CART_QUERY_KEYS.cart, updatedCart);
+    },
+    onError: (_error, { quantity }) => {
+      setPendingQuantity((n) => Math.max(0, n - quantity));
     },
   });
 
@@ -142,7 +154,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     return result;
   };
 
-  const cartCount = cart?.items?.reduce((sum, item) => sum + (item.quantity || 0), 0) || 0;
+  const cartCount =
+    (cart?.items?.reduce((sum, item) => sum + (item.quantity || 0), 0) || 0) + pendingQuantity;
 
   return (
     <CartContext.Provider

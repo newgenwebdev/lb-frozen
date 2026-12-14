@@ -8,10 +8,9 @@
     "logoAlt": "LB Frozen 标志",
     "searchPlaceholder": "搜索产品",
     "categories": "产品分类",
-    "flashSale": "限时抢购",
-    "topSales": "热销产品",
+    "flashSale": "本周特价",
     "aboutUs": "关于我们",
-    "contactUs": "联系我们",
+    "contactUs": "联系询价",
     "allProducts": "全部产品",
     "menu": "菜单",
     "login": "登录",
@@ -25,20 +24,15 @@
     "logout": "退出登录",
     "loadingCategories": "正在加载分类...",
     "noCategories": "暂无分类",
-    "discoverTrends": "发现热门海鲜",
-    "trends": {
-      "salmon": "三文鱼片",
-      "tuna": "金枪鱼片",
-      "barramundi": "金目鲈鱼片",
-      "cod": "鳕鱼片",
-      "snapper": "鲷鱼片"
-    },
     "logoutDialog": {
       "title": "这么快就要走了吗？",
       "description": "您即将退出登录。别担心，购物车里的商品会为您保留！",
       "confirm": "是的，退出登录",
       "cancel": "不，留在这里"
-    }
+    },
+    "wishlist": "收藏",
+    "cart": "购物车",
+    "closeMenu": "关闭菜单"
   },
   "Home": {
     "bannerAlt": "横幅 {number}",
@@ -82,54 +76,25 @@
     "goToCart": "前往购物车",
     "continueExplore": "继续浏览"
   },
-  "Footer": {
-    "octopusAlt": "章鱼",
-    "logoAlt": "LB 标志",
-    "stayConnected": "保持联系",
-    "newsletterText": "订阅我们的电子报，获取最新消息、新品资讯、限时抢购、折扣优惠以及更多精彩内容",
-    "emailPlaceholder": "请输入您的电子邮箱",
-    "subscribe": "订阅",
-    "discover": {
-      "title": "探索",
+  "SiteFooter": {
+    "tagline": "廖兄弟冷藏食品 · 批发零售",
+    "links": {
+      "products": "全部产品",
+      "about": "关于我们",
+      "delivery": "配送详情",
       "faq": "常见问题",
-      "orderTracking": "订单追踪",
-      "refundPolicy": "退款政策",
-      "deliveryDetails": "配送详情",
-      "customerService": "客户服务"
+      "refund": "退款政策",
+      "contact": "联系我们"
     },
-    "seafoodSelection": {
-      "title": "海鲜精选",
-      "productCategories": "产品分类",
-      "weeklySpecials": "每周特惠",
-      "seasonalOffers": "季节优惠",
-      "cookingTips": "烹饪技巧",
-      "testimonials": "顾客好评"
-    },
-    "sustainability": {
-      "title": "可持续发展",
-      "ecoSourcing": "环保采购",
-      "community": "社区支持",
-      "ocean": "海洋保护",
-      "localFishing": "本地渔业",
-      "partnerships": "合作伙伴"
-    },
-    "ordering": {
-      "title": "订购流程",
-      "howToOrder": "如何下单",
-      "paymentOptions": "付款选项",
-      "shippingInfo": "配送信息",
-      "orderConfirmation": "订单确认",
-      "contactSupport": "联系客服"
-    },
-    "deliveries": {
-      "title": "新鲜配送",
-      "sameDay": "当日发货",
-      "subscription": "订阅服务",
-      "quality": "品质保证",
-      "recipes": "海鲜食谱",
-      "classes": "烹饪课程"
-    },
-    "copyright": "© 2025 - Bartar 版权所有"
+    "phone": "WhatsApp ／ 电话",
+    "email": "电邮",
+    "warehouse": "仓库",
+    "viewOnMap": "在 Google 地图查看",
+    "hours": "下单与自取时间",
+    "hoursOpen": "星期一至六 8:00am – 5:30pm",
+    "hoursClosed": "星期日与公共假期休息",
+    "copyright": "© {year} LB Frozen Food Marketing Sdn Bhd",
+    "company": "廖兄弟冷藏食品有限公司 · 马来西亚吉隆坡"
   },
   "HomeRedesign": {
     "header": {
@@ -138,7 +103,6 @@
       "nav": {
         "products": "产品系列",
         "process": "配送流程",
-        "customers": "服务对象",
         "ordering": "订货方式",
         "about": "关于我们",
         "contact": "联系询价"
@@ -186,8 +150,8 @@
     "products": {
       "title": "产品系列",
       "description": "常备品项约 400 种，完整价目表可向我们索取，注明需要的类别即可。",
-      "shopNow": "Shop Now",
-      "photoPlaceholder": "产品图片\nPhoto",
+      "shopNow": "立即选购",
+      "photoPlaceholder": "产品图片",
       "empty": "后台还没有产品类别。",
       "browseAll": "查看全部产品"
     },
@@ -196,9 +160,11 @@
       "subtitle": "每星期一更新，售完即止。",
       "countdownLabel": "距离本周特价结束",
       "countdown": "{days}天 {time}",
-      "addToCart": "Add to Cart",
+      "addToCart": "加入购物车",
       "empty": "本周暂无特价商品。",
-      "browseAll": "查看全部产品"
+      "browseAll": "查看全部产品",
+      "addedToCart": "已加入购物车：{name}",
+      "addToCartFailed": "加入购物车失败，请稍后再试。"
     },
     "process": {
       "title": "一张订单怎么配送？",
@@ -349,6 +315,7 @@
       "phone": "WhatsApp ／ 电话",
       "email": "电邮",
       "warehouse": "仓库",
+      "viewOnMap": "在 Google 地图查看",
       "hours": "下单与自取时间",
       "hoursOpen": "星期一至六 8:00am – 5:30pm",
       "hoursClosed": "星期日与公共假期休息",
@@ -358,5 +325,10 @@
     "cartButton": {
       "label": "购物车（{count}）"
     }
+  },
+  "Metadata": {
+    "siteName": "LB Frozen Food",
+    "title": "LB Frozen Food Marketing Sdn Bhd | 巴生谷冷冻食品批发与配送",
+    "description": "廖兄弟冷藏食品：吉隆坡斯里白沙罗的冷冻食品批发商，供应鱼丸火锅料、点心、炸物、海鲜与肉类。HALAL 认证货品，冷藏车配送巴生谷，也欢迎零售线上下单或到仓库自取。"
   }
 }

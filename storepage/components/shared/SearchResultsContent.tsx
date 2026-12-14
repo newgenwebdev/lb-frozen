@@ -343,7 +343,7 @@ export function SearchResultsContent() {
         {/* Mobile Filter Toggle Button */}
         <button
           onClick={() => setMobileFiltersOpen(!mobileFiltersOpen)}
-          className="lg:hidden sticky top-0 z-10 flex items-center justify-center gap-2 px-4 py-3 bg-white border-b border-gray-200 text-sm font-medium"
+          className="lg:hidden sticky top-0 z-10 flex items-center justify-center gap-2 px-4 py-3 bg-white border-b border-lb-line text-sm font-medium"
         >
           <svg
             className="w-5 h-5"
@@ -370,11 +370,11 @@ export function SearchResultsContent() {
           } lg:block lg:relative lg:w-72 lg:p-6 min-h-screen`}
         >
           {/* Mobile Close Button */}
-          <div className="lg:hidden sticky top-0 bg-white z-10 flex items-center justify-between p-4 border-b border-gray-200">
+          <div className="lg:hidden sticky top-0 bg-white z-10 flex items-center justify-between p-4 border-b border-lb-line">
             <h2 className="text-lg font-bold">Filters</h2>
             <button
               onClick={() => setMobileFiltersOpen(false)}
-              className="p-2 hover:bg-gray-100 rounded-full"
+              className="p-2 hover:bg-lb-paper rounded-xs"
             >
               <svg
                 className="w-6 h-6"
@@ -397,7 +397,7 @@ export function SearchResultsContent() {
               <h1 className="text-base lg:text-lg font-bold hidden lg:block">
                 Filter
               </h1>
-              <div className="border-b-2 border-gray-200 border-dotted hidden lg:block" />
+              <div className="border-b-2 border-lb-line border-dotted hidden lg:block" />
             </div>
 
             {/* Categories */}
@@ -428,12 +428,12 @@ export function SearchResultsContent() {
                     <input
                       type="text"
                       placeholder="Find categories"
-                      className="w-full pl-3 pr-8 py-2 border border-gray-200 rounded-lg text-xs lg:text-sm"
+                      className="w-full pl-3 pr-8 py-2 border border-lb-line rounded-xs text-xs lg:text-sm"
                       value={categorySearch}
                       onChange={(e) => setCategorySearch(e.target.value)}
                     />
                     <svg
-                      className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-lb-steel"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -448,11 +448,11 @@ export function SearchResultsContent() {
                   </div>
                   <div className="space-y-2">
                     {categoriesLoading ? (
-                      <div className="text-sm text-gray-400 py-2">
+                      <div className="text-sm text-lb-steel py-2">
                         Loading categories...
                       </div>
                     ) : filteredCategories.length === 0 ? (
-                      <div className="text-sm text-gray-400 py-2">
+                      <div className="text-sm text-lb-steel py-2">
                         No categories found
                       </div>
                     ) : (
@@ -464,7 +464,7 @@ export function SearchResultsContent() {
                         }) => (
                           <label
                             key={category.id}
-                            className="flex items-center justify-between w-full py-1 text-sm cursor-pointer hover:text-gray-900"
+                            className="flex items-center justify-between w-full py-1 text-sm cursor-pointer hover:text-lb-navy"
                           >
                             <div className="flex items-center gap-2">
                               <Checkbox
@@ -481,13 +481,13 @@ export function SearchResultsContent() {
                                 className={
                                   selectedCategory === category.handle
                                     ? "font-semibold"
-                                    : "text-gray-600"
+                                    : "text-lb-muted"
                                 }
                               >
                                 {category.name}
                               </span>
                             </div>
-                            <span className="text-gray-400">
+                            <span className="text-lb-steel">
                               {categoryCounts[category.id] || 0}
                             </span>
                           </label>
@@ -496,7 +496,7 @@ export function SearchResultsContent() {
                     )}
                   </div>
                 </CollapsibleContent>
-                <div className="border-b-2 border-gray-200 border-dotted py-2" />
+                <div className="border-b-2 border-lb-line border-dotted py-2" />
               </div>
             </Collapsible>
 
@@ -540,18 +540,18 @@ export function SearchResultsContent() {
                             key={i}
                             className={`w-2 h-2 rounded-full ${
                               i <= deliverySpeed[1]
-                                ? "bg-[#203C8D]"
+                                ? "bg-lb-navy-deep"
                                 : "bg-gray-300"
                             }`}
                           />
                         ))}
                       </div>
                     </div>
-                    <div className="flex items-center justify-between text-xs text-gray-600">
+                    <div className="flex items-center justify-between text-xs text-lb-muted">
                       <span
                         className={
                           deliverySpeed[1] >= 0
-                            ? "font-medium text-gray-900"
+                            ? "font-medium text-lb-navy"
                             : ""
                         }
                       >
@@ -560,7 +560,7 @@ export function SearchResultsContent() {
                       <span
                         className={
                           deliverySpeed[1] >= 1
-                            ? "font-medium text-gray-900"
+                            ? "font-medium text-lb-navy"
                             : ""
                         }
                       >
@@ -569,7 +569,7 @@ export function SearchResultsContent() {
                       <span
                         className={
                           deliverySpeed[1] >= 2
-                            ? "font-medium text-gray-900"
+                            ? "font-medium text-lb-navy"
                             : ""
                         }
                       >
@@ -578,7 +578,7 @@ export function SearchResultsContent() {
                       <span
                         className={
                           deliverySpeed[1] >= 3
-                            ? "font-medium text-gray-900"
+                            ? "font-medium text-lb-navy"
                             : ""
                         }
                       >
@@ -587,7 +587,7 @@ export function SearchResultsContent() {
                     </div>
                   </div>
                 </CollapsibleContent>
-                <div className="border-b-2 border-gray-200 border-dotted mt-6" />
+                <div className="border-b-2 border-lb-line border-dotted mt-6" />
               </div>
             </Collapsible> */}
 
@@ -619,14 +619,14 @@ export function SearchResultsContent() {
                     {[5, 4, 3, 2, 1].map((rating) => (
                       <label
                         key={rating}
-                        className="flex items-center justify-between w-full cursor-pointer hover:bg-gray-50 py-1 px-1 rounded"
+                        className="flex items-center justify-between w-full cursor-pointer hover:bg-lb-paper py-1 px-1 rounded"
                       >
                         <div className="flex items-center gap-2 text-sm">
                           <Checkbox
                             checked={selectedRating === rating}
                             onCheckedChange={() => handleRatingChange(rating)}
                           />
-                          <div className="flex text-gray-900">
+                          <div className="flex text-lb-navy">
                             {[...Array(5)].map((_, i) => (
                               <svg
                                 key={i}
@@ -642,7 +642,7 @@ export function SearchResultsContent() {
                             ))}
                           </div>
                         </div>
-                        <span className="text-gray-400 text-sm">
+                        <span className="text-lb-steel text-sm">
                           {ratingCounts
                             ? ratingCounts[
                                 rating as keyof typeof ratingCounts
@@ -658,7 +658,7 @@ export function SearchResultsContent() {
 
             <button
               onClick={() => setMobileFiltersOpen(false)}
-              className="lg:hidden w-full py-3 bg-[#23429B] text-white rounded-lg font-medium hover:bg-[#1a3278] transition-colors mt-6 sticky bottom-4"
+              className="lg:hidden w-full py-3 bg-lb-panel text-white rounded-xs font-medium hover:bg-lb-navy-deep transition-colors mt-6 sticky bottom-4"
             >
               Apply Filters
             </button>
@@ -674,7 +674,7 @@ export function SearchResultsContent() {
                   ? "..."
                   : totalProducts?.toLocaleString() || "0"}
               </h2>
-              <span className="text-xs lg:text-sm text-gray-400">
+              <span className="text-xs lg:text-sm text-lb-steel">
                 {searchQuery ? `Products for "${searchQuery}"` : "Products"}
                 {selectedCategory &&
                   ` in ${
@@ -687,10 +687,10 @@ export function SearchResultsContent() {
             <div className="flex flex-wrap gap-2 mb-4">
               <button
                 onClick={handleFlashSaleToggle}
-                className={`flex items-center gap-2 px-4 py-2 rounded-full border text-sm font-medium transition-colors ${
+                className={`flex items-center gap-2 px-4 py-2 rounded-xs border text-sm font-medium transition-colors ${
                   flashSaleFilter
-                    ? "bg-[#C52129] text-white border-[#C52129]"
-                    : "bg-white text-gray-700 border-gray-300 hover:border-gray-400"
+                    ? "bg-lb-red text-white border-lb-red"
+                    : "bg-white text-lb-muted border-lb-line hover:border-lb-steel"
                 }`}
               >
                 <svg
@@ -704,10 +704,10 @@ export function SearchResultsContent() {
               </button>
               <button
                 onClick={handleTrendingToggle}
-                className={`flex items-center gap-2 px-4 py-2 rounded-full border text-sm font-medium transition-colors ${
+                className={`flex items-center gap-2 px-4 py-2 rounded-xs border text-sm font-medium transition-colors ${
                   trendingFilter
                     ? "bg-[#F59E0B] text-white border-[#F59E0B]"
-                    : "bg-white text-gray-700 border-gray-300 hover:border-gray-400"
+                    : "bg-white text-lb-muted border-lb-line hover:border-lb-steel"
                 }`}
               >
                 <svg
@@ -727,10 +727,10 @@ export function SearchResultsContent() {
               </button>
               <button
                 onClick={handleOnBrandToggle}
-                className={`flex items-center gap-2 px-4 py-2 rounded-full border text-sm font-medium transition-colors ${
+                className={`flex items-center gap-2 px-4 py-2 rounded-xs border text-sm font-medium transition-colors ${
                   onBrandFilter
-                    ? "bg-[#23429B] text-white border-[#23429B]"
-                    : "bg-white text-gray-700 border-gray-300 hover:border-gray-400"
+                    ? "bg-lb-panel text-white border-lb-panel"
+                    : "bg-white text-lb-muted border-lb-line hover:border-lb-steel"
                 }`}
               >
                 <svg
@@ -749,7 +749,7 @@ export function SearchResultsContent() {
                 {selectedCategory && (
                   <Badge
                     variant="outline"
-                    className="px-3 lg:px-4 py-1.5 lg:py-2 text-xs lg:text-sm cursor-pointer hover:bg-gray-50 bg-blue-50"
+                    className="px-3 lg:px-4 py-1.5 lg:py-2 text-xs lg:text-sm cursor-pointer hover:bg-lb-paper bg-lb-paper"
                     onClick={() => handleCategoryChange(null)}
                   >
                     {categories?.find((c: any) => c.handle === selectedCategory)
@@ -772,7 +772,7 @@ export function SearchResultsContent() {
                 {selectedRating && (
                   <Badge
                     variant="outline"
-                    className="px-3 lg:px-4 py-1.5 lg:py-2 text-xs lg:text-sm cursor-pointer hover:bg-gray-50 bg-yellow-50"
+                    className="px-3 lg:px-4 py-1.5 lg:py-2 text-xs lg:text-sm cursor-pointer hover:bg-lb-paper bg-yellow-50"
                     onClick={() => handleRatingChange(null)}
                   >
                     {selectedRating}+ Stars
@@ -794,7 +794,7 @@ export function SearchResultsContent() {
                 {deliverySpeed[1] < 3 && (
                   <Badge
                     variant="outline"
-                    className="px-3 lg:px-4 py-1.5 lg:py-2 text-xs lg:text-sm cursor-pointer hover:bg-gray-50 bg-green-50"
+                    className="px-3 lg:px-4 py-1.5 lg:py-2 text-xs lg:text-sm cursor-pointer hover:bg-lb-paper bg-green-50"
                     onClick={() => handleDeliverySpeedChange([0, 3])}
                   >
                     {DELIVERY_OPTIONS[deliverySpeed[1]]?.label}
@@ -816,7 +816,7 @@ export function SearchResultsContent() {
                 {searchQuery && (
                   <Badge
                     variant="outline"
-                    className="px-3 lg:px-4 py-1.5 lg:py-2 text-xs lg:text-sm bg-gray-50"
+                    className="px-3 lg:px-4 py-1.5 lg:py-2 text-xs lg:text-sm bg-lb-paper"
                   >
                     Search: {searchQuery}
                   </Badge>
@@ -825,7 +825,7 @@ export function SearchResultsContent() {
                 {hasActiveFilters && (
                   <button
                     onClick={handleClearFilters}
-                    className="px-3 lg:px-4 py-1.5 lg:py-2 text-xs lg:text-sm text-red-600 hover:text-red-700 hover:bg-red-50 rounded-full border border-red-200 font-medium transition-colors flex items-center gap-1"
+                    className="px-3 lg:px-4 py-1.5 lg:py-2 text-xs lg:text-sm text-red-600 hover:text-red-700 hover:bg-red-50 rounded-xs border border-red-200 font-medium transition-colors flex items-center gap-1"
                   >
                     <svg
                       className="w-3 h-3"
@@ -850,11 +850,11 @@ export function SearchResultsContent() {
                   <DropdownMenuTrigger asChild>
                     <Badge
                       variant="outline"
-                      className="px-3 lg:px-4 py-2 lg:py-2.5 text-xs lg:text-sm cursor-pointer hover:bg-gray-50 font-medium"
+                      className="px-3 lg:px-4 py-2 lg:py-2.5 text-xs lg:text-sm cursor-pointer hover:bg-lb-paper font-medium"
                     >
                       Sort by: {currentSortLabel}
                       <svg
-                        className="w-4 h-4 text-gray-600 ml-1"
+                        className="w-4 h-4 text-lb-muted ml-1"
                         fill="none"
                         stroke="currentColor"
                         strokeWidth={2}
@@ -873,7 +873,7 @@ export function SearchResultsContent() {
                       <DropdownMenuItem
                         key={option.value}
                         onClick={() => handleSortChange(option.value)}
-                        className={sortBy === option.value ? "bg-gray-100" : ""}
+                        className={sortBy === option.value ? "bg-lb-paper" : ""}
                       >
                         {option.label}
                         {sortBy === option.value && (
@@ -904,10 +904,10 @@ export function SearchResultsContent() {
                   key={idx}
                   className="overflow-hidden border-0 shadow-none bg-white p-0"
                 >
-                  <div className="bg-gray-200 animate-pulse aspect-square rounded-2xl lg:rounded-3xl" />
+                  <div className="bg-lb-line animate-pulse aspect-square rounded-xs lg:rounded-xs" />
                   <CardContent className="p-2 lg:p-4 space-y-2">
-                    <div className="h-4 bg-gray-200 animate-pulse rounded" />
-                    <div className="h-4 bg-gray-200 animate-pulse rounded w-2/3" />
+                    <div className="h-4 bg-lb-line animate-pulse rounded" />
+                    <div className="h-4 bg-lb-line animate-pulse rounded w-2/3" />
                   </CardContent>
                 </Card>
               ))
@@ -948,10 +948,10 @@ export function SearchResultsContent() {
                     key={product.id}
                     className="overflow-hidden border-0 shadow-none bg-white p-0"
                   >
-                    <div className="relative bg-gray-50 rounded-2xl lg:rounded-3xl">
+                    <div className="relative bg-lb-paper rounded-xs lg:rounded-xs">
                       {/* Heart Button - separate from Link */}
                       <button
-                        className="absolute top-2 right-2 lg:top-3 lg:right-3 w-7 h-7 lg:w-8 lg:h-8 bg-white rounded-full flex items-center justify-center hover:bg-gray-100 z-20 shadow-sm"
+                        className="absolute top-2 right-2 lg:top-3 lg:right-3 w-7 h-7 lg:w-8 lg:h-8 bg-white rounded-full flex items-center justify-center hover:bg-lb-paper z-20 shadow-sm"
                         onClick={handleWishlistToggle}
                       >
                         {isFavorite ? (
@@ -963,7 +963,7 @@ export function SearchResultsContent() {
                           </svg>
                         ) : (
                           <svg
-                            className="w-4 h-4 lg:w-5 lg:h-5 text-gray-400"
+                            className="w-4 h-4 lg:w-5 lg:h-5 text-lb-steel"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
@@ -983,7 +983,7 @@ export function SearchResultsContent() {
                           const discountNum = displayPrice.discountPercent;
                           if (discountNum > 0) {
                             return (
-                              <div className="absolute top-2 left-2 lg:top-3 lg:left-3 bg-[#C52129] text-white text-[10px] lg:text-xs font-semibold px-2 lg:px-3 py-0.5 lg:py-1 rounded-full z-10">
+                              <div className="absolute top-2 left-2 lg:top-3 lg:left-3 bg-lb-red text-white text-[10px] lg:text-xs font-semibold px-2 lg:px-3 py-0.5 lg:py-1 rounded-xs z-10">
                                 {discountNum}% OFF
                               </div>
                             );
@@ -992,17 +992,17 @@ export function SearchResultsContent() {
                         })()}
                         <div className="absolute top-10 right-2 lg:top-12 lg:right-3 flex flex-col gap-1 z-10">
                           {product.metadata?.flash_sale && (
-                            <div className="bg-[#C52129] text-white text-[8px] lg:text-[10px] font-semibold px-1.5 lg:px-2 py-0.5 rounded-full">
+                            <div className="bg-lb-red text-white text-[8px] lg:text-[10px] font-semibold px-1.5 lg:px-2 py-0.5 rounded-xs">
                               Flash Sale
                             </div>
                           )}
                           {product.metadata?.trending && (
-                            <div className="bg-[#F59E0B] text-white text-[8px] lg:text-[10px] font-semibold px-1.5 lg:px-2 py-0.5 rounded-full">
+                            <div className="bg-[#F59E0B] text-white text-[8px] lg:text-[10px] font-semibold px-1.5 lg:px-2 py-0.5 rounded-xs">
                               Trending
                             </div>
                           )}
                           {product.metadata?.on_brand && (
-                            <div className="bg-[#23429B] text-white text-[8px] lg:text-[10px] font-semibold px-1.5 lg:px-2 py-0.5 rounded-full">
+                            <div className="bg-lb-panel text-white text-[8px] lg:text-[10px] font-semibold px-1.5 lg:px-2 py-0.5 rounded-xs">
                               On Brand
                             </div>
                           )}
@@ -1023,11 +1023,11 @@ export function SearchResultsContent() {
                       </Link>
                     </div>
                     <CardContent className="p-2 lg:p-4">
-                      <h3 className="font-semibold text-gray-900 mb-1 lg:mb-2 text-xs lg:text-sm line-clamp-2">
+                      <h3 className="font-semibold text-lb-navy mb-1 lg:mb-2 text-xs lg:text-sm line-clamp-2">
                         {product.title}
                       </h3>
                       {product.subtitle && (
-                        <p className="text-xs text-gray-600 mb-2 line-clamp-1">
+                        <p className="text-xs text-lb-muted mb-2 line-clamp-1">
                           {product.subtitle}
                         </p>
                       )}
@@ -1053,7 +1053,7 @@ export function SearchResultsContent() {
                                   </svg>
                                 ))}
                               </div>
-                              <span className="text-[10px] lg:text-xs text-gray-600">
+                              <span className="text-[10px] lg:text-xs text-lb-muted">
                                 {rating.toFixed(1)} ({reviewCount}{" "}
                                 {reviewCount === 1 ? "review" : "reviews"})
                               </span>
@@ -1069,11 +1069,11 @@ export function SearchResultsContent() {
                               const originalPrice = displayPrice.originalPrice;
                               return (
                                 <>
-                                  <span className="text-sm lg:text-xl font-bold text-black">
+                                  <span className="text-sm lg:text-xl font-bold text-lb-navy">
                                     RM{(price / 100).toFixed(2)}
                                   </span>
                                   {originalPrice > price && (
-                                    <span className="text-xs lg:text-sm text-[#C52129] line-through">
+                                    <span className="text-xs lg:text-sm text-lb-red line-through">
                                       RM{(originalPrice / 100).toFixed(2)}
                                     </span>
                                   )}
@@ -1081,7 +1081,7 @@ export function SearchResultsContent() {
                               );
                             })()
                           ) : (
-                            <span className="text-sm lg:text-base text-gray-600">
+                            <span className="text-sm lg:text-base text-lb-muted">
                               No variants
                             </span>
                           )}
@@ -1121,7 +1121,7 @@ export function SearchResultsContent() {
               })
             ) : (
               <div className="col-span-2 lg:col-span-4 flex flex-col items-center justify-center py-12 lg:py-16">
-                <div className="rounded-full bg-[#E9ECF5] items-center flex justify-center m-4 p-10">
+                <div className="rounded-xs bg-lb-paper items-center flex justify-center m-4 p-10">
                   <Image
                     src="/illustration-no-products-found.png"
                     alt="No products found"
@@ -1130,27 +1130,27 @@ export function SearchResultsContent() {
                     className="mb-6"
                   />
                 </div>
-                <h3 className="text-lg lg:text-xl font-semibold text-gray-800 mb-2">
+                <h3 className="text-lg lg:text-xl font-semibold text-lb-navy mb-2">
                   {searchQuery
                     ? `No results for "${searchQuery}"`
                     : "No products found"}
                 </h3>
-                <p className="text-sm lg:text-base text-gray-500 text-center mb-6 max-w-md">
+                <p className="text-sm lg:text-base text-lb-muted text-center mb-6 max-w-md">
                   Try checking the spelling or using different keywords.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3">
                   <Button
                     onClick={() => (window.location.href = "/")}
-                    className="px-6 py-2.5 text-white rounded-full text-sm font-medium hover:bg-[#1a3278] transition-colors cursor-pointer"
+                    className="px-6 py-2.5 text-white rounded-xs text-sm font-medium hover:bg-lb-navy-deep transition-colors cursor-pointer"
                     style={{
-                      background: "linear-gradient(to right, #23429B, #C52129)",
+                      background: "#E8453C",
                     }}
                   >
                     Back to home
                   </Button>
                   <Button
                     onClick={handleClearFilters}
-                    className="px-6 py-2.5 text-[#23429B] border border-[#23429B] rounded-full text-sm font-medium hover:bg-blue-50 transition-colors cursor-pointer"
+                    className="px-6 py-2.5 text-lb-panel border border-lb-panel rounded-xs text-sm font-medium hover:bg-lb-paper transition-colors cursor-pointer"
                   >
                     Show all products
                   </Button>
@@ -1164,7 +1164,7 @@ export function SearchResultsContent() {
               <Button
                 onClick={() => handlePageChange(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="flex items-center gap-1 lg:gap-2 px-3 lg:px-4 py-2 border border-gray-200 rounded-full text-xs lg:text-sm hover:bg-gray-50 font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex items-center gap-1 lg:gap-2 px-3 lg:px-4 py-2 border border-lb-line rounded-xs text-xs lg:text-sm hover:bg-lb-paper font-medium disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <svg
                   className="w-3 h-3 lg:w-4 lg:h-4"
@@ -1216,7 +1216,7 @@ export function SearchResultsContent() {
                       return (
                         <span
                           key={`ellipsis-${idx}`}
-                          className="px-1 lg:px-2 text-gray-400 text-xs lg:text-sm"
+                          className="px-1 lg:px-2 text-lb-steel text-xs lg:text-sm"
                         >
                           ...
                         </span>
@@ -1230,13 +1230,13 @@ export function SearchResultsContent() {
                         className={`w-8 h-8 lg:w-10 lg:h-10 flex items-center justify-center rounded-full text-xs lg:text-sm ${
                           isActive
                             ? "font-medium text-white"
-                            : "border border-gray-200 hover:bg-gray-50"
+                            : "border border-lb-line hover:bg-lb-paper"
                         }`}
                         style={
                           isActive
                             ? {
                                 background:
-                                  "linear-gradient(to bottom, #23429B, #C52129)",
+                                  "#E8453C",
                               }
                             : undefined
                         }
@@ -1250,7 +1250,7 @@ export function SearchResultsContent() {
               <Button
                 onClick={() => handlePageChange(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="flex items-center gap-1 lg:gap-2 px-3 lg:px-4 py-2 border border-gray-200 rounded-full text-xs lg:text-sm hover:bg-gray-50 font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex items-center gap-1 lg:gap-2 px-3 lg:px-4 py-2 border border-lb-line rounded-xs text-xs lg:text-sm hover:bg-lb-paper font-medium disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <span className="hidden lg:inline">Next</span>
                 <svg

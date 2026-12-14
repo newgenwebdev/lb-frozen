@@ -83,10 +83,10 @@ function CardForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="space-y-2">
-        <label className="block text-sm font-medium text-gray-700">
+        <label className="block text-sm font-medium text-lb-muted">
           Card Information
         </label>
-        <div className="border border-gray-300 rounded-lg p-4 bg-white">
+        <div className="border border-lb-line rounded-xs p-4 bg-white">
           <CardElement
             options={{
               style: {
@@ -107,7 +107,7 @@ function CardForm({
       </div>
 
       {error && (
-        <div className="text-sm text-red-600 bg-red-50 p-3 rounded-lg">
+        <div className="text-sm text-red-600 bg-red-50 p-3 rounded-xs">
           {error}
         </div>
       )}
@@ -121,7 +121,7 @@ function CardForm({
         >
           Cancel
         </Button>
-        <Button type="submit" disabled={!stripe || loading} className="bg-black hover:bg-gray-800 text-white">
+        <Button type="submit" disabled={!stripe || loading} className="bg-black hover:bg-lb-navy text-white">
           {loading ? (
             <div className="flex items-center gap-2">
               <div className="w-4 h-4 animate-spin rounded-full border-2 border-white border-t-transparent" />

@@ -42,7 +42,7 @@ function StarRating({
             className={`${sizeClass} ${
               star <= (hoverRating || rating)
                 ? "text-yellow-400 fill-yellow-400"
-                : "text-gray-300"
+                : "text-lb-steel"
             }`}
           />
         </button>
@@ -204,8 +204,8 @@ export default function OrderReviewPage() {
       <div className="mx-auto px-4 sm:px-6 py-4 sm:py-8">
         <div className="flex items-center justify-center min-h-100">
           <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#23429B] mx-auto mb-4"></div>
-            <p className="text-gray-500">Loading order...</p>
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-lb-panel mx-auto mb-4"></div>
+            <p className="text-lb-muted">Loading order...</p>
           </div>
         </div>
       </div>
@@ -233,10 +233,10 @@ export default function OrderReviewPage() {
     return (
       <div className="mx-auto px-4 sm:px-6 py-4 sm:py-8">
         <div className="text-center py-12">
-          <p className="text-gray-600 mb-4">
+          <p className="text-lb-muted mb-4">
             You can only review products from completed orders.
             <br />
-            <span className="text-sm text-gray-400">
+            <span className="text-sm text-lb-steel">
               Current status: {order.fulfillment_status || "unknown"}
             </span>
           </p>
@@ -253,7 +253,7 @@ export default function OrderReviewPage() {
     return (
       <div className="mx-auto px-4 sm:px-6 py-4 sm:py-8">
         <div className="text-center py-12">
-          <p className="text-gray-600 mb-4">No items found in this order.</p>
+          <p className="text-lb-muted mb-4">No items found in this order.</p>
           <Link href="/orders">
             <Button>Back to Orders</Button>
           </Link>
@@ -268,7 +268,7 @@ export default function OrderReviewPage() {
   });
 
   return (
-    <div className="bg-gray-50 min-h-screen">
+    <div className="bg-lb-paper min-h-screen">
       <div className="mx-auto px-4 sm:px-6 py-4 sm:py-8">
         <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
           {/* Sidebar */}
@@ -278,21 +278,21 @@ export default function OrderReviewPage() {
 
           {/* Main Content */}
           <div className="flex-1">
-            <div className="bg-white rounded-2xl shadow-sm overflow-hidden">
+            <div className="bg-white rounded-xs shadow-sm overflow-hidden">
               {/* Header */}
-              <div className="px-4 sm:px-6 py-4 border-b border-gray-100">
+              <div className="px-4 sm:px-6 py-4 border-b border-lb-line">
                 <div className="flex items-center gap-3">
                   <Link
                     href="/orders"
-                    className="text-gray-500 hover:text-gray-700"
+                    className="text-lb-muted hover:text-lb-muted"
                   >
                     <ArrowLeft className="w-5 h-5" />
                   </Link>
                   <div>
-                    <h1 className="text-xl font-bold text-gray-900">
+                    <h1 className="text-xl font-bold text-lb-navy">
                       Review Products
                     </h1>
-                    <p className="text-sm text-gray-500">
+                    <p className="text-sm text-lb-muted">
                       Order #{order.display_id}
                     </p>
                   </div>
@@ -306,10 +306,10 @@ export default function OrderReviewPage() {
                     <div className="w-16 h-16 mx-auto mb-4 bg-green-100 rounded-full flex items-center justify-center">
                       <Check className="w-8 h-8 text-green-600" />
                     </div>
-                    <h2 className="text-lg font-semibold text-gray-900 mb-2">
+                    <h2 className="text-lg font-semibold text-lb-navy mb-2">
                       All Reviews Submitted!
                     </h2>
-                    <p className="text-gray-600 mb-4">
+                    <p className="text-lb-muted mb-4">
                       Thank you for reviewing your products.
                     </p>
                     <Link href="/orders">
@@ -334,15 +334,15 @@ export default function OrderReviewPage() {
                     return (
                       <div
                         key={item.id}
-                        className={`border rounded-xl p-4 sm:p-5 ${
+                        className={`border rounded-xs p-4 sm:p-5 ${
                           isReviewed || isSuccess
                             ? "border-green-200 bg-green-50"
-                            : "border-gray-200"
+                            : "border-lb-line"
                         }`}
                       >
                         {/* Product Info */}
                         <div className="flex items-start gap-4 mb-4">
-                          <div className="w-16 h-16 bg-gray-100 rounded-lg overflow-hidden shrink-0">
+                          <div className="w-16 h-16 bg-lb-paper rounded-xs overflow-hidden shrink-0">
                             {item.thumbnail ? (
                               <Image
                                 src={item.thumbnail}
@@ -353,15 +353,15 @@ export default function OrderReviewPage() {
                               />
                             ) : (
                               <div className="w-full h-full flex items-center justify-center">
-                                <Package className="w-6 h-6 text-gray-400" />
+                                <Package className="w-6 h-6 text-lb-steel" />
                               </div>
                             )}
                           </div>
                           <div className="flex-1">
-                            <h3 className="font-semibold text-gray-900">
+                            <h3 className="font-semibold text-lb-navy">
                               {item.title}
                             </h3>
-                            <p className="text-sm text-gray-500">
+                            <p className="text-sm text-lb-muted">
                               Qty: {item.quantity}
                             </p>
                           </div>
@@ -378,7 +378,7 @@ export default function OrderReviewPage() {
                           <div className="space-y-4">
                             {/* Rating */}
                             <div>
-                              <label className="block text-sm font-medium text-gray-700 mb-2">
+                              <label className="block text-sm font-medium text-lb-muted mb-2">
                                 Your Rating
                               </label>
                               <StarRating
@@ -391,7 +391,7 @@ export default function OrderReviewPage() {
 
                             {/* Title */}
                             <div>
-                              <label className="block text-sm font-medium text-gray-700 mb-2">
+                              <label className="block text-sm font-medium text-lb-muted mb-2">
                                 Review Title (optional)
                               </label>
                               <input
@@ -401,13 +401,13 @@ export default function OrderReviewPage() {
                                   updateForm(productId, "title", e.target.value)
                                 }
                                 placeholder="Summarize your experience"
-                                className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                className="w-full px-4 py-2 border border-lb-line rounded-xs text-sm focus:ring-2 focus:ring-lb-cold focus:border-transparent"
                                 maxLength={200}
                               />
                             </div>
                             {/* Content */}
                             <div>
-                              <label className="block text-sm font-medium text-gray-700 mb-2">
+                              <label className="block text-sm font-medium text-lb-muted mb-2">
                                 Your Review (optional)
                               </label>
                               <textarea
@@ -421,14 +421,14 @@ export default function OrderReviewPage() {
                                 }
                                 placeholder="Share your thoughts about this product..."
                                 rows={3}
-                                className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                                className="w-full px-4 py-2 border border-lb-line rounded-xs text-sm focus:ring-2 focus:ring-lb-cold focus:border-transparent resize-none"
                                 maxLength={5000}
                               />
                             </div>
 
                             {/* Media Upload */}
                             <div>
-                              <label className="block text-sm font-medium text-gray-700 mb-2">
+                              <label className="block text-sm font-medium text-lb-muted mb-2">
                                 Photos (optional)
                               </label>
                               <MediaUploader
@@ -447,7 +447,7 @@ export default function OrderReviewPage() {
                               className="text-white cursor-pointer rounded-full"
                               style={{
                                 background:
-                                  "linear-gradient(to right, #23429B, #C52129)",
+                                  "#E8453C",
                               }}
                             >
                               {isSubmitting ? "Submitting..." : "Submit Review"}

@@ -43,17 +43,17 @@ function OTPContent() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-lb-paper">
       <Navbar />
 
       <div className="flex items-center justify-center px-8 py-20">
         <div className="w-full max-w-xl bg-white px-12 py-16 shadow-sm">
           {/* Title */}
           <div className="mb-8 text-center">
-            <h1 className="text-3xl font-semibold text-black mb-4">
+            <h1 className="text-3xl font-semibold text-lb-navy mb-4">
               Enter the OTP Code
             </h1>
-            <p className="text-base text-gray-500">
+            <p className="text-base text-lb-muted">
               We will send an OTP code to your
               <br />
               email to reset your password.
@@ -61,7 +61,7 @@ function OTPContent() {
           </div>
 
           {/* Email Display */}
-          <div className="mb-10 flex items-center justify-center gap-3 px-6 py-4 bg-white border border-gray-200 rounded-full text-base text-gray-900">
+          <div className="mb-10 flex items-center justify-center gap-3 px-6 py-4 bg-white border border-lb-line rounded-xs text-base text-lb-navy">
             <svg
               className="w-6 h-6"
               fill="none"
@@ -76,7 +76,7 @@ function OTPContent() {
               />
             </svg>
             <span>{email}</span>
-            <button className="text-gray-400 hover:text-gray-600">
+            <button className="text-lb-steel hover:text-lb-muted">
               <svg
                 className="w-5 h-5"
                 fill="none"
@@ -108,7 +108,7 @@ function OTPContent() {
                   value={digit}
                   onChange={(e) => handleOtpChange(index, e.target.value)}
                   onKeyDown={(e) => handleKeyDown(index, e)}
-                  className="w-full h-16 text-center text-2xl font-normal border-2 border-gray-300 focus:border-blue-500 focus:ring-0 outline-none transition"
+                  className="w-full h-16 text-center text-2xl font-normal border-2 border-lb-line focus:border-lb-cold focus:ring-0 outline-none transition"
                 />
               ))}
             </div>
@@ -136,7 +136,7 @@ function OTPContent() {
 export default function OTPPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-lb-paper">
         <Navbar />
         <div className="flex items-center justify-center px-8 py-20">
           <div className="text-center">Loading...</div>

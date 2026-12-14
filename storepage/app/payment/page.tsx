@@ -98,7 +98,7 @@ function StripePaymentForm({
 
   return (
     <form onSubmit={handleSubmit}>
-      <div className="border border-gray-300 rounded-lg p-4 bg-white">
+      <div className="border border-lb-line rounded-xs p-4 bg-white">
         <PaymentElement
           options={{
             layout: "tabs",
@@ -108,9 +108,9 @@ function StripePaymentForm({
       <button
         type="submit"
         disabled={!stripe || isProcessing}
-        className="w-full mt-4 py-3 rounded-full font-semibold text-white disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full mt-4 py-3 rounded-xs font-semibold text-white disabled:opacity-50 disabled:cursor-not-allowed"
         style={{
-          background: "linear-gradient(to bottom, #23429B, #C52129)",
+          background: "#E8453C",
         }}
       >
         {isProcessing ? (
@@ -535,8 +535,8 @@ export default function PaymentPage() {
     return (
       <div className="flex items-center justify-center min-h-100">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#23429B] mx-auto mb-4"></div>
-          <p className="text-gray-600">Preparing your order…</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-lb-panel mx-auto mb-4"></div>
+          <p className="text-lb-muted">Preparing your order…</p>
         </div>
       </div>
     );
@@ -560,7 +560,7 @@ export default function PaymentPage() {
     return (
       <div className="min-h-screen bg-white py-8 px-4">
         <div className="max-w-lg mx-auto">
-          <div className="bg-white rounded-2xl shadow-lg p-8">
+          <div className="bg-white rounded-xs shadow-lg p-8">
             {/* Success Icon */}
             <div className="flex justify-center mb-6">
               <div className="w-32 h-32 bg-green-100 rounded-full flex items-center justify-center overflow-hidden">
@@ -575,15 +575,15 @@ export default function PaymentPage() {
             </div>
 
             {/* Success Message */}
-            <h1 className="text-2xl font-bold text-center text-gray-900 mb-2">
+            <h1 className="text-2xl font-bold text-center text-lb-navy mb-2">
               Payment successful!
             </h1>
-            <p className="text-center text-gray-600 mb-8">
+            <p className="text-center text-lb-muted mb-8">
               Thank you for your purchase. Your order has been placed successfully.
             </p>
 
             {/* Order Info Card */}
-            <div className="bg-gray-50 rounded-xl p-4 mb-6">
+            <div className="bg-lb-paper rounded-xs p-4 mb-6">
               {(() => {
                 // Get membership promo discount from metadata
                 const membershipPromoDiscount = (completedOrder as any).metadata?.applied_membership_promo_discount
@@ -595,7 +595,7 @@ export default function PaymentPage() {
                 
                 return completedOrder.items?.map((item, index) => (
                   <div key={index} className="flex items-center gap-4 mb-4 last:mb-0">
-                    <div className="w-16 h-16 bg-white rounded-lg overflow-hidden shrink-0">
+                    <div className="w-16 h-16 bg-white rounded-xs overflow-hidden shrink-0">
                       {item.thumbnail ? (
                         <Image
                           src={item.thumbnail}
@@ -605,15 +605,15 @@ export default function PaymentPage() {
                           className="w-full h-full object-cover"
                         />
                       ) : (
-                        <div className="w-full h-full bg-gray-200 flex items-center justify-center">
-                          <span className="text-gray-400 text-xs">No image</span>
+                        <div className="w-full h-full bg-lb-line flex items-center justify-center">
+                          <span className="text-lb-steel text-xs">No image</span>
                         </div>
                       )}
                     </div>
                     <div className="flex-1">
-                      <p className="text-xs text-gray-500">ID : #ORD-{completedOrder.display_id || completedOrder.id.slice(-8).toUpperCase()}</p>
-                      <p className="font-medium text-gray-900">{item.title}</p>
-                      <p className="text-blue-600 font-semibold">
+                      <p className="text-xs text-lb-muted">ID : #ORD-{completedOrder.display_id || completedOrder.id.slice(-8).toUpperCase()}</p>
+                      <p className="font-medium text-lb-navy">{item.title}</p>
+                      <p className="text-lb-cold font-semibold">
                         Total : {formatPrice(completedOrder.total ?? 0)}
                       </p>
                       {membershipPromoDiscount > 0 && (
@@ -624,30 +624,30 @@ export default function PaymentPage() {
                 ));
               })()}
 
-              <div className="border-t border-gray-200 pt-4 mt-4 space-y-2">
+              <div className="border-t border-lb-line pt-4 mt-4 space-y-2">
                 <div className="flex items-center justify-between text-sm">
-                  <div className="flex items-center gap-2 text-gray-500">
+                  <div className="flex items-center gap-2 text-lb-muted">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
                     </svg>
                     <span>Payment method</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs bg-blue-100 text-blue-800 px-2 py-0.5 rounded">VISA</span>
-                    <span className="text-gray-900 font-medium">•••• 4242</span>
+                    <span className="text-xs bg-lb-sky/40 text-lb-panel px-2 py-0.5 rounded">VISA</span>
+                    <span className="text-lb-navy font-medium">•••• 4242</span>
                   </div>
                 </div>
 
                 {completedOrder.shipping_address && (
                   <div className="flex items-center justify-between text-sm">
-                    <div className="flex items-center gap-2 text-gray-500">
+                    <div className="flex items-center gap-2 text-lb-muted">
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                       </svg>
                       <span>Shipping to</span>
                     </div>
-                    <span className="text-gray-900">
+                    <span className="text-lb-navy">
                       {[
                         completedOrder.shipping_address.city,
                         completedOrder.shipping_address.province,
@@ -660,24 +660,24 @@ export default function PaymentPage() {
             </div>
 
             {/* Email notification */}
-            <p className="text-center text-sm text-gray-500 mb-6">
-              Order confirmation has been sent to <span className="font-medium text-gray-700">{completedOrder.email}</span>
+            <p className="text-center text-sm text-lb-muted mb-6">
+              Order confirmation has been sent to <span className="font-medium text-lb-muted">{completedOrder.email}</span>
             </p>
 
             {/* Action Buttons */}
             <div className="flex gap-4">
               <button
                 onClick={() => router.push('/')}
-                className="flex-1 px-6 py-3 border border-gray-300 rounded-full font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
+                className="flex-1 px-6 py-3 border border-lb-line rounded-xs font-semibold text-lb-muted hover:bg-lb-paper transition-colors"
               >
                 Back to home
               </button>
               {customer && (
                 <button
                   onClick={() => router.push(`/orders/${completedOrder.id}`)}
-                  className="flex-1 px-6 py-3 rounded-full font-semibold text-white transition-colors"
+                  className="flex-1 px-6 py-3 rounded-xs font-semibold text-white transition-colors"
                   style={{
-                    background: "linear-gradient(to bottom, #23429B, #C52129)",
+                    background: "#E8453C",
                   }}
                 >
                   Track order
@@ -695,27 +695,27 @@ export default function PaymentPage() {
       <div className="relative mx-auto pt-4 lg:pt-8 px-4 lg:px-0">
         <CheckoutStepper currentStep="payment" />
 
-        <div className="border-t border-gray-200"></div>
+        <div className="border-t border-lb-line"></div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 lg:pr-6">
           {/* Left Column - Payment Details */}
-          <div className="lg:col-span-2 lg:border-r border-gray-200 pt-4 lg:pt-8 lg:px-10">
+          <div className="lg:col-span-2 lg:border-r border-lb-line pt-4 lg:pt-8 lg:px-10">
             {/* Guest Email Section */}
             {!customer && (
               <div className="mb-6 lg:mb-8">
-                <h2 className="text-lg lg:text-xl font-bold text-gray-900 mb-3 lg:mb-4">Contact Information</h2>
+                <h2 className="text-lg lg:text-xl font-bold text-lb-navy mb-3 lg:mb-4">Contact Information</h2>
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Email Address *</label>
+                    <label className="block text-sm font-medium text-lb-muted mb-1">Email Address *</label>
                     <input
                       type="email"
                       placeholder="your@email.com"
-                      className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                      className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold"
                       value={guestEmail}
                       onChange={(e) => setGuestEmail(e.target.value)}
                       required
                     />
-                    <p className="text-xs text-gray-500 mt-1">We&apos;ll send your order confirmation to this email</p>
+                    <p className="text-xs text-lb-muted mt-1">We&apos;ll send your order confirmation to this email</p>
                   </div>
                 </div>
               </div>
@@ -724,11 +724,11 @@ export default function PaymentPage() {
             {/* Payment Method Selection */}
             <div className="mb-6 lg:mb-8">
               <div className="flex items-center justify-between mb-3 lg:mb-4">
-                <h2 className="text-lg lg:text-xl font-bold text-gray-900">Payment method</h2>
+                <h2 className="text-lg lg:text-xl font-bold text-lb-navy">Payment method</h2>
                 {customer && (
                   <button
                     onClick={() => setAddCardDialogOpen(true)}
-                    className="text-sm text-blue-600 hover:text-blue-700 font-medium flex items-center gap-1"
+                    className="text-sm text-lb-cold hover:text-lb-cold font-medium flex items-center gap-1"
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -740,14 +740,14 @@ export default function PaymentPage() {
 
               {/* Payment Error */}
               {paymentError && (
-                <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
+                <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-xs text-red-700 text-sm">
                   {paymentError}
                 </div>
               )}
 
               {/* Guest Checkout - Show instruction */}
               {!customer ? (
-                <div className="text-sm text-gray-600 mb-2">
+                <div className="text-sm text-lb-muted mb-2">
                   {stripeClientSecret 
                     ? "Enter your card details below to complete your purchase."
                     : "Fill in your billing information below, then proceed to enter card details."
@@ -755,7 +755,7 @@ export default function PaymentPage() {
                 </div>
               ) : loadingCards ? (
                 <div className="flex items-center justify-center py-8">
-                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-lb-cold"></div>
                 </div>
               ) : savedCards.length > 0 ? (
                 <div className="space-y-3">
@@ -763,10 +763,10 @@ export default function PaymentPage() {
                   {savedCards.map((card) => (
                     <div
                       key={card.id}
-                      className={`border rounded-xl p-4 lg:p-5 cursor-pointer transition-colors ${
+                      className={`border rounded-xs p-4 lg:p-5 cursor-pointer transition-colors ${
                         selectedPaymentMethod === "saved" && selectedCard === card.id
-                          ? "border-blue-600 bg-blue-50"
-                          : "border-gray-200 hover:border-gray-300"
+                          ? "border-lb-cold bg-lb-paper"
+                          : "border-lb-line hover:border-lb-line"
                       }`}
                       onClick={() => {
                         setSelectedPaymentMethod("saved");
@@ -786,8 +786,8 @@ export default function PaymentPage() {
                         <div className="flex items-center gap-3 flex-1">
                           {/* Card Brand Icon */}
                           <div className={`w-12 h-8 rounded flex items-center justify-center text-white text-xs font-bold ${
-                            card.card?.brand === 'visa' ? 'bg-blue-600' :
-                            card.card?.brand === 'mastercard' ? 'bg-gray-900' :
+                            card.card?.brand === 'visa' ? 'bg-lb-panel' :
+                            card.card?.brand === 'mastercard' ? 'bg-lb-navy' :
                             card.card?.brand === 'amex' ? 'bg-blue-400' :
                             'bg-gray-600'
                           }`}>
@@ -801,10 +801,10 @@ export default function PaymentPage() {
                              getCardBrandName(card.card?.brand || '')}
                           </div>
                           <div className="flex-1">
-                            <div className="font-medium text-gray-900 text-sm lg:text-base">
+                            <div className="font-medium text-lb-navy text-sm lg:text-base">
                               {getCardBrandName(card.card?.brand || 'Card')} •••• {card.card?.last4}
                             </div>
-                            <div className="text-gray-500 text-xs lg:text-sm">
+                            <div className="text-lb-muted text-xs lg:text-sm">
                               Expires {String(card.card?.exp_month).padStart(2, '0')}/{String(card.card?.exp_year).slice(-2)}
                             </div>
                           </div>
@@ -815,10 +815,10 @@ export default function PaymentPage() {
 
                   {/* Option to use a new card */}
                   <div
-                    className={`border rounded-xl p-4 lg:p-5 cursor-pointer transition-colors ${
+                    className={`border rounded-xs p-4 lg:p-5 cursor-pointer transition-colors ${
                       selectedPaymentMethod === "new"
-                        ? "border-blue-600 bg-blue-50"
-                        : "border-gray-200 hover:border-gray-300"
+                        ? "border-lb-cold bg-lb-paper"
+                        : "border-lb-line hover:border-lb-line"
                     }`}
                     onClick={() => setSelectedPaymentMethod("new")}
                   >
@@ -830,25 +830,25 @@ export default function PaymentPage() {
                         className="w-4 h-4"
                       />
                       <div className="flex items-center gap-3">
-                        <div className="w-12 h-8 rounded border-2 border-dashed border-gray-300 flex items-center justify-center">
-                          <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div className="w-12 h-8 rounded border-2 border-dashed border-lb-line flex items-center justify-center">
+                          <svg className="w-5 h-5 text-lb-steel" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
                           </svg>
                         </div>
-                        <span className="font-medium text-gray-700">Use a different card</span>
+                        <span className="font-medium text-lb-muted">Use a different card</span>
                       </div>
                     </div>
                   </div>
                 </div>
               ) : (
-                <div className="border border-dashed border-gray-300 rounded-xl p-8 text-center">
-                  <svg className="w-12 h-12 mx-auto mb-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="border border-dashed border-lb-line rounded-xs p-8 text-center">
+                  <svg className="w-12 h-12 mx-auto mb-3 text-lb-steel" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
                   </svg>
-                  <p className="text-gray-600 mb-4">No saved payment methods</p>
+                  <p className="text-lb-muted mb-4">No saved payment methods</p>
                   <button
                     onClick={() => setAddCardDialogOpen(true)}
-                    className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700"
+                    className="px-4 py-2 bg-lb-panel text-white rounded-xs text-sm font-medium hover:bg-lb-navy-deep"
                   >
                     Add a Card
                   </button>
@@ -859,7 +859,7 @@ export default function PaymentPage() {
             {/* New Card Form - Only show if "new" is selected AND (logged in OR stripe initialized for guest) */}
             {selectedPaymentMethod === "new" && (customer || stripeClientSecret || initializingStripe) && (
               <div className="mb-6 lg:mb-8">
-                <h2 className="text-lg lg:text-xl font-bold text-gray-900 mb-3 lg:mb-4">Card details</h2>
+                <h2 className="text-lg lg:text-xl font-bold text-lb-navy mb-3 lg:mb-4">Card details</h2>
                 
                 {stripeClientSecret ? (
                   <Elements
@@ -869,7 +869,7 @@ export default function PaymentPage() {
                       appearance: {
                         theme: 'stripe',
                         variables: {
-                          colorPrimary: '#23429B',
+                          colorPrimary: '#1D5EA8',
                         },
                       },
                     }}
@@ -915,12 +915,12 @@ export default function PaymentPage() {
                   </Elements>
                 ) : initializingStripe ? (
                   <div className="flex items-center justify-center py-8">
-                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-                    <span className="ml-3 text-gray-600">Initializing secure payment...</span>
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-lb-cold"></div>
+                    <span className="ml-3 text-lb-muted">Initializing secure payment...</span>
                   </div>
                 ) : paymentError ? (
                   <div className="space-y-3">
-                    <div className="text-red-600 bg-red-50 p-4 rounded-lg">
+                    <div className="text-red-600 bg-red-50 p-4 rounded-xs">
                       {paymentError}
                     </div>
                     <button
@@ -929,7 +929,7 @@ export default function PaymentPage() {
                         setStripeClientSecret(null);
                         initializeNewCardPayment(guestEmail);
                       }}
-                      className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700"
+                      className="px-4 py-2 bg-lb-panel text-white rounded-xs text-sm font-medium hover:bg-lb-navy-deep"
                     >
                       Try Again
                     </button>
@@ -937,8 +937,8 @@ export default function PaymentPage() {
                 ) : customer ? (
                   // For logged in users, show loading while initializing
                   <div className="flex items-center justify-center py-8">
-                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-                    <span className="ml-3 text-gray-600">Initializing secure payment...</span>
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-lb-cold"></div>
+                    <span className="ml-3 text-lb-muted">Initializing secure payment...</span>
                   </div>
                 ) : null}
 
@@ -950,14 +950,14 @@ export default function PaymentPage() {
                         id="saveCard"
                         checked={saveCard}
                         onChange={(e) => setSaveCard(e.target.checked)}
-                        className="w-4 h-4 rounded border-gray-300"
+                        className="w-4 h-4 rounded border-lb-line"
                       />
-                      <Label htmlFor="saveCard" className="text-xs lg:text-sm text-gray-700 cursor-pointer">
+                      <Label htmlFor="saveCard" className="text-xs lg:text-sm text-lb-muted cursor-pointer">
                         Save for future payments
                       </Label>
                     </div>
                   )}
-                  <div className="flex items-center gap-2 text-gray-500 text-xs lg:text-sm">
+                  <div className="flex items-center gap-2 text-lb-muted text-xs lg:text-sm">
                     <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
                     </svg>
@@ -970,7 +970,7 @@ export default function PaymentPage() {
             {/* Billing Address */}
             <div className="mb-6 lg:mb-8">
               <div className="flex items-center justify-between mb-3 lg:mb-4">
-                <h2 className="text-lg lg:text-xl font-bold text-gray-900">Billing address</h2>
+                <h2 className="text-lg lg:text-xl font-bold text-lb-navy">Billing address</h2>
                 {customer && <AddAddressDialog />}
               </div>
 
@@ -980,10 +980,10 @@ export default function PaymentPage() {
                     {addresses.map((address, index) => (
                       <div
                         key={address.id || index}
-                        className={`border rounded-xl p-4 lg:p-6 cursor-pointer transition-colors ${
+                        className={`border rounded-xs p-4 lg:p-6 cursor-pointer transition-colors ${
                           selectedBillingAddress === (address.id || `address${index}`)
-                            ? "border-blue-600 bg-blue-50"
-                            : "border-gray-200 hover:border-gray-300"
+                            ? "border-lb-cold bg-lb-paper"
+                            : "border-lb-line hover:border-lb-line"
                         }`}
                         onClick={() => setSelectedBillingAddress(address.id || `address${index}`)}
                       >
@@ -995,10 +995,10 @@ export default function PaymentPage() {
                             className="mt-1"
                           />
                           <div className="flex-1">
-                            <div className="font-bold text-gray-900 mb-2 text-sm lg:text-base">
+                            <div className="font-bold text-lb-navy mb-2 text-sm lg:text-base">
                               {address.first_name} {address.last_name}
                             </div>
-                            <div className="text-gray-700 text-xs lg:text-sm">
+                            <div className="text-lb-muted text-xs lg:text-sm">
                               {address.address_1}
                               {address.address_2 && `, ${address.address_2}`}
                               , {address.city}, {address.postal_code}, {address.country_code?.toUpperCase()}
@@ -1009,8 +1009,8 @@ export default function PaymentPage() {
                     ))}
                   </div>
                 ) : (
-                  <div className="border border-dashed border-gray-300 rounded-xl p-8 text-center">
-                    <p className="text-gray-600 mb-4">No billing addresses found</p>
+                  <div className="border border-dashed border-lb-line rounded-xs p-8 text-center">
+                    <p className="text-lb-muted mb-4">No billing addresses found</p>
                     <AddAddressDialog />
                   </div>
                 )
@@ -1019,20 +1019,20 @@ export default function PaymentPage() {
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">First Name *</label>
+                      <label className="block text-sm font-medium text-lb-muted mb-1">First Name *</label>
                       <input
                         type="text"
-                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold"
                         value={guestBillingAddress.first_name}
                         onChange={(e) => setGuestBillingAddress({ ...guestBillingAddress, first_name: e.target.value })}
                         required
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">Last Name *</label>
+                      <label className="block text-sm font-medium text-lb-muted mb-1">Last Name *</label>
                       <input
                         type="text"
-                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold"
                         value={guestBillingAddress.last_name}
                         onChange={(e) => setGuestBillingAddress({ ...guestBillingAddress, last_name: e.target.value })}
                         required
@@ -1040,40 +1040,40 @@ export default function PaymentPage() {
                     </div>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Address Line 1 *</label>
+                    <label className="block text-sm font-medium text-lb-muted mb-1">Address Line 1 *</label>
                     <input
                       type="text"
-                      className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                      className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold"
                       value={guestBillingAddress.address_1}
                       onChange={(e) => setGuestBillingAddress({ ...guestBillingAddress, address_1: e.target.value })}
                       required
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Address Line 2</label>
+                    <label className="block text-sm font-medium text-lb-muted mb-1">Address Line 2</label>
                     <input
                       type="text"
-                      className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                      className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold"
                       value={guestBillingAddress.address_2}
                       onChange={(e) => setGuestBillingAddress({ ...guestBillingAddress, address_2: e.target.value })}
                     />
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">City *</label>
+                      <label className="block text-sm font-medium text-lb-muted mb-1">City *</label>
                       <input
                         type="text"
-                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold"
                         value={guestBillingAddress.city}
                         onChange={(e) => setGuestBillingAddress({ ...guestBillingAddress, city: e.target.value })}
                         required
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">Province/State</label>
+                      <label className="block text-sm font-medium text-lb-muted mb-1">Province/State</label>
                       <input
                         type="text"
-                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold"
                         value={guestBillingAddress.province}
                         onChange={(e) => setGuestBillingAddress({ ...guestBillingAddress, province: e.target.value })}
                       />
@@ -1081,19 +1081,19 @@ export default function PaymentPage() {
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">Postal Code *</label>
+                      <label className="block text-sm font-medium text-lb-muted mb-1">Postal Code *</label>
                       <input
                         type="text"
-                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold"
                         value={guestBillingAddress.postal_code}
                         onChange={(e) => setGuestBillingAddress({ ...guestBillingAddress, postal_code: e.target.value })}
                         required
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">Country *</label>
+                      <label className="block text-sm font-medium text-lb-muted mb-1">Country *</label>
                       <select
-                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white"
+                        className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold bg-white"
                         value={guestBillingAddress.country_code}
                         onChange={(e) => setGuestBillingAddress({ ...guestBillingAddress, country_code: e.target.value })}
                         required
@@ -1103,10 +1103,10 @@ export default function PaymentPage() {
                     </div>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+                    <label className="block text-sm font-medium text-lb-muted mb-1">Phone</label>
                     <input
                       type="text"
-                      className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                      className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold"
                       value={guestBillingAddress.phone}
                       onChange={(e) => setGuestBillingAddress({ ...guestBillingAddress, phone: e.target.value })}
                     />
@@ -1129,7 +1129,7 @@ export default function PaymentPage() {
                         setGuestAddressError("");
                         initializeNewCardPayment(guestEmail);
                       }}
-                      className="w-full py-3 px-4 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors"
+                      className="w-full py-3 px-4 rounded-xs bg-lb-panel text-white font-bold hover:bg-lb-navy-deep transition-colors"
                     >
                       Continue to Payment
                     </button>
@@ -1140,13 +1140,13 @@ export default function PaymentPage() {
 
             {/* Order Items Preview */}
             <div className="mb-6 lg:mb-8">
-              <h2 className="text-lg lg:text-xl font-bold text-gray-900 mb-3 lg:mb-4">
+              <h2 className="text-lg lg:text-xl font-bold text-lb-navy mb-3 lg:mb-4">
                 Order items ({cartItems.length})
               </h2>
               <div className="space-y-3">
                 {cartItems.map((item) => (
-                  <div key={item.id} className="flex items-center gap-4 p-3 bg-gray-50 rounded-xl">
-                    <div className="w-14 h-14 bg-white rounded-lg flex items-center justify-center overflow-hidden">
+                  <div key={item.id} className="flex items-center gap-4 p-3 bg-lb-paper rounded-xs">
+                    <div className="w-14 h-14 bg-white rounded-xs flex items-center justify-center overflow-hidden">
                       {item.variant?.product?.thumbnail ? (
                         <Image
                           src={item.variant.product.thumbnail}
@@ -1156,15 +1156,15 @@ export default function PaymentPage() {
                           className="object-contain"
                         />
                       ) : (
-                        <div className="text-gray-400 text-xs">No Image</div>
+                        <div className="text-lb-steel text-xs">No Image</div>
                       )}
                     </div>
                     <div className="flex-1">
-                      <h3 className="font-medium text-gray-900 text-sm">{item.title}</h3>
-                      <p className="text-gray-600 text-xs">Qty: {item.quantity}</p>
+                      <h3 className="font-medium text-lb-navy text-sm">{item.title}</h3>
+                      <p className="text-lb-muted text-xs">Qty: {item.quantity}</p>
                     </div>
                     <div className="text-right">
-                      <div className="font-bold text-gray-900 text-sm">
+                      <div className="font-bold text-lb-navy text-sm">
                         RM{(item.unit_price / 100).toFixed(2)}
                       </div>
                     </div>
@@ -1190,16 +1190,16 @@ export default function PaymentPage() {
 
             {/* Promo Code - Members Only */}
             {customer && (
-              <div className="bg-white border border-gray-200 rounded-2xl p-6">
-                <h3 className="font-bold text-gray-900 text-lg mb-2">Promo code</h3>
-                <p className="text-sm text-gray-600 mb-4">
+              <div className="bg-white border border-lb-line rounded-xs p-6">
+                <h3 className="font-bold text-lb-navy text-lg mb-2">Promo code</h3>
+                <p className="text-sm text-lb-muted mb-4">
                   If you have a promo code, you can enter it here.
                 </p>
                 
                 <div className="flex gap-2">
                   <div className="flex-1 relative">
                     <svg
-                      className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-lb-steel"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -1221,16 +1221,16 @@ export default function PaymentPage() {
                   <button
                     onClick={handleApplyPromo}
                     disabled={applyingPromo || !!appliedCouponCode}
-                    className="px-6 py-3 rounded-full font-semibold text-white disabled:opacity-50"
+                    className="px-6 py-3 rounded-xs font-semibold text-white disabled:opacity-50"
                     style={{
-                      background: "linear-gradient(to bottom, #23429B, #C52129)",
+                      background: "#E8453C",
                     }}
                   >
                     {applyingPromo ? "Applying..." : "Apply"}
                   </button>
                 </div>
                 {appliedCouponCode && (
-                  <div className="mt-3 flex items-center justify-between text-sm bg-green-50 text-green-700 rounded-lg px-3 py-2">
+                  <div className="mt-3 flex items-center justify-between text-sm bg-green-50 text-green-700 rounded-xs px-3 py-2">
                     <span>Applied: <strong>{appliedCouponCode}</strong></span>
                     <button
                       type="button"

@@ -19,7 +19,7 @@ export function SimilarItemsWrapper() {
       <div className="flex gap-4 overflow-hidden">
         {[...Array(5)].map((_, i) => (
           <div key={i} className="shrink-0 w-50 lg:w-60">
-            <div className="bg-white/20 rounded-2xl aspect-square animate-pulse" />
+            <div className="bg-white/20 rounded-xs aspect-square animate-pulse" />
             <div className="mt-3 space-y-2">
               <div className="h-4 bg-white/20 rounded animate-pulse" />
               <div className="h-4 bg-white/20 rounded w-2/3 animate-pulse" />

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import ProtectedNavbar from "@/components/layout/ProtectedNavbar";
-import NewsletterFooter from "@/components/shared/NewsletterFooter";
+import SiteFooter from "@/components/shared/SiteFooter";
 import { AddToCartSuccessDialog } from "@/components/shared/AddToCartSuccessDialog";
 import PhotoReviewCard from "@/components/shared/PhotoReviewCard";
 import { useProductsQuery, useCategoriesQuery, useFeaturedReviewsQuery } from "@/lib/queries";
@@ -1471,7 +1471,7 @@ export default function LandingPage() {
       </div>
 
       <div id="contact-us">
-        <NewsletterFooter />
+        <SiteFooter />
       </div>
 
       {/* Add to Cart Success Dialog */}

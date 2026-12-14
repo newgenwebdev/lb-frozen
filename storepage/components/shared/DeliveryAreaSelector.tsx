@@ -36,7 +36,7 @@ export function DeliveryAreaSelector({
     <select
       value={selectedArea ?? ''}
       onChange={handleChange}
-      className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white text-neutral-900 cursor-pointer"
+      className="w-full px-4 py-3 rounded-xs border border-lb-line focus:outline-none focus:ring-2 focus:ring-lb-cold focus:border-lb-cold bg-white text-lb-navy cursor-pointer"
     >
       <option value="" disabled>Select your delivery area...</option>
       <optgroup label={`Zone A — ${ZONE_LABELS.A}`}>

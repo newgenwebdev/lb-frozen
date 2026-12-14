@@ -139,7 +139,7 @@ function SearchContent() {
         {/* Search Bar - Unified pill style */}
         <div className="flex items-center gap-3 mb-8">
           {/* Input + Dropdown Container */}
-          <div className="flex-1 flex items-center border border-gray-200 rounded-full overflow-hidden shadow-sm bg-white">
+          <div className="flex-1 flex items-center border border-lb-line rounded-xs overflow-hidden bg-white">
             {/* Search Input */}
             <div className="flex-1 relative">
               <input
@@ -152,19 +152,19 @@ function SearchContent() {
                   }
                 }}
                 placeholder="Search your seafood here"
-                className="w-full pl-5 lg:pl-6 pr-4 py-3 lg:py-4 text-sm lg:text-base text-gray-900 placeholder-gray-400 focus:outline-none bg-transparent"
+                className="w-full pl-5 lg:pl-6 pr-4 py-3 lg:py-4 text-sm lg:text-base text-lb-navy placeholder-gray-400 focus:outline-none bg-transparent"
               />
             </div>
 
             {/* Divider */}
-            <div className="h-8 w-px bg-gray-200"></div>
+            <div className="h-8 w-px bg-lb-line"></div>
 
             {/* Category Dropdown */}
             <div className="relative">
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="appearance-none pl-4 pr-10 py-3 lg:py-4 text-sm lg:text-base text-gray-600 bg-transparent focus:outline-none cursor-pointer"
+                className="appearance-none pl-4 pr-10 py-3 lg:py-4 text-sm lg:text-base text-lb-muted bg-transparent focus:outline-none cursor-pointer"
               >
                 <option value="">All categories</option>
                 {categoriesLoading ? (
@@ -178,7 +178,7 @@ function SearchContent() {
                 )}
               </select>
               <svg
-                className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none"
+                className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-lb-steel pointer-events-none"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -196,9 +196,9 @@ function SearchContent() {
           {/* Search Button - Separate pill with gradient */}
           <button
             onClick={handleSearch}
-            className="flex items-center gap-2 px-5 lg:px-6 py-3 lg:py-4 text-white text-sm lg:text-base font-medium transition-opacity hover:opacity-90 rounded-full shadow-sm"
+            className="flex items-center gap-2 px-5 lg:px-6 py-3 lg:py-4 text-white text-sm lg:text-base font-medium transition-opacity hover:opacity-90 rounded-xs shadow-sm"
             style={{
-              background: "linear-gradient(to right, #23429B, #C52129)",
+              background: "#E8453C",
             }}
           >
             <svg
@@ -229,7 +229,7 @@ function SearchContent() {
                 <button
                   key={index}
                   onClick={() => handleQuickSearch(search)}
-                  className="px-4 lg:px-6 py-2 lg:py-2.5 bg-gray-100 hover:bg-gray-200 rounded-full text-sm lg:text-base text-gray-700 transition-colors"
+                  className="px-4 lg:px-6 py-2 lg:py-2.5 bg-lb-paper hover:bg-lb-line rounded-xs text-sm lg:text-base text-lb-muted transition-colors"
                 >
                   {search}
                 </button>
@@ -256,14 +256,14 @@ function SearchContent() {
               {recentSearches.map((search, index) => (
                 <div
                   key={index}
-                  className="flex items-center justify-between py-2 lg:py-3 border-b border-gray-200"
+                  className="flex items-center justify-between py-2 lg:py-3 border-b border-lb-line"
                 >
                   <button
                     onClick={() => handleQuickSearch(search)}
-                    className="flex items-center gap-2 lg:gap-3 flex-1 text-left hover:text-gray-900"
+                    className="flex items-center gap-2 lg:gap-3 flex-1 text-left hover:text-lb-navy"
                   >
                     <svg
-                      className="w-4 h-4 lg:w-5 lg:h-5 text-gray-400"
+                      className="w-4 h-4 lg:w-5 lg:h-5 text-lb-steel"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -275,13 +275,13 @@ function SearchContent() {
                         d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
                       />
                     </svg>
-                    <span className="text-sm lg:text-base text-gray-700">
+                    <span className="text-sm lg:text-base text-lb-muted">
                       {search}
                     </span>
                   </button>
                   <button
                     onClick={() => handleRemoveRecent(search)}
-                    className="text-gray-400 hover:text-gray-600"
+                    className="text-lb-steel hover:text-lb-muted"
                   >
                     <svg
                       className="w-4 h-4 lg:w-5 lg:h-5"
@@ -305,9 +305,9 @@ function SearchContent() {
 
         {/* Empty state when no recent searches */}
         {recentSearches.length === 0 && (
-          <div className="text-center py-8 text-gray-500">
+          <div className="text-center py-8 text-lb-muted">
             <svg
-              className="w-12 h-12 mx-auto mb-4 text-gray-300"
+              className="w-12 h-12 mx-auto mb-4 text-lb-steel"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
