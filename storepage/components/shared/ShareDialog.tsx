@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { X, Copy, Check } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface ShareDialogProps {
   open: boolean;
@@ -16,6 +17,7 @@ export function ShareDialog({
   productTitle,
   productUrl,
 }: ShareDialogProps) {
+  const t = useTranslations("Share");
   const [copied, setCopied] = useState(false);
 
   if (!open) return null;
@@ -31,7 +33,9 @@ export function ShareDialog({
   };
 
   const shareToWhatsApp = () => {
-    const text = encodeURIComponent(`Check out ${productTitle}: ${productUrl}`);
+    const text = encodeURIComponent(
+      t("whatsappMessage", { title: productTitle, url: productUrl })
+    );
     window.open(`https://wa.me/?text=${text}`, "_blank");
   };
 
@@ -62,7 +66,7 @@ export function ShareDialog({
       <div className="relative bg-white rounded-xs w-full max-w-md mx-4 p-6 shadow-xl">
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-lg font-semibold text-lb-navy">Share products</h2>
+          <h2 className="text-lg font-semibold text-lb-navy">{t("title")}</h2>
           <button
             onClick={() => onOpenChange(false)}
             className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-lb-paper transition-colors"
@@ -73,7 +77,7 @@ export function ShareDialog({
 
         {/* Product Link */}
         <div className="mb-6">
-          <label className="text-sm text-lb-muted mb-2 block">Product link</label>
+          <label className="text-sm text-lb-muted mb-2 block">{t("productLink")}</label>
           <div className="flex items-center gap-2 border border-lb-line rounded-xs p-3">
             <input
               type="text"
@@ -97,7 +101,7 @@ export function ShareDialog({
         {/* Divider */}
         <div className="flex items-center gap-4 mb-6">
           <div className="flex-1 border-t border-dashed border-lb-line" />
-          <span className="text-sm text-lb-muted">Or share to</span>
+          <span className="text-sm text-lb-muted">{t("orShareTo")}</span>
           <div className="flex-1 border-t border-dashed border-lb-line" />
         </div>
 

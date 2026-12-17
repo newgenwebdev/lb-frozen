@@ -1,219 +1,83 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { ChevronDown } from "lucide-react";
 import ProtectedNavbar from "@/components/layout/ProtectedNavbar";
 import SiteFooter from "@/components/shared/SiteFooter";
 import Breadcrumb from "@/components/shared/Breadcrumb";
 
-// --- Types ---
+type FAQItemConfig =
+  | { id: string; type: "paragraph" }
+  | { id: string; type: "numbered"; itemKeys: string[] }
+  | { id: string; type: "mixed"; hasIntro?: boolean; itemKeys: string[]; hasOutro?: boolean };
 
-type ParagraphAnswer = { type: "paragraph"; text: string };
-type NumberedListAnswer = { type: "numbered"; items: string[] };
-type BulletListAnswer = { type: "bullet"; items: string[] };
-type MixedAnswer = { type: "mixed"; intro?: string; items: string[]; outro?: string };
-type AnswerContent = ParagraphAnswer | NumberedListAnswer | BulletListAnswer | MixedAnswer;
-
-type FAQItem = {
-  questionEn: string;
-  questionZh: string;
-  answer: { en: AnswerContent; zh: AnswerContent };
+type FAQSectionConfig = {
+  id: string;
+  items: FAQItemConfig[];
 };
 
-type FAQSection = {
-  title: string;
-  items: FAQItem[];
-};
-
-// --- FAQ Data ---
-
-const faqData: FAQSection[] = [
+const FAQ_SECTIONS: FAQSectionConfig[] = [
   {
-    title: "General",
+    id: "general",
     items: [
-      {
-        questionEn: "How do you ensure frozen food stays in good condition?",
-        questionZh: "如何确保购买的冷冻食品保持良好状态？",
-        answer: {
-          en: {
-            type: "paragraph",
-            text: "All products are stored in temperature-controlled freezer facilities. During delivery, we use insulated bags to keep the products at the proper temperature.",
-          },
-          zh: {
-            type: "paragraph",
-            text: "我们的产品都会储存在严格控温的冷冻仓库中。配送时也会使用特别设计的保温袋，确保产品在运输过程中保持最佳温度。",
-          },
-        },
-      },
-      {
-        questionEn: "How should I store the products?",
-        questionZh: "产品应该如何保存？",
-        answer: {
-          en: {
-            type: "paragraph",
-            text: "Simply keep the products in your refrigerator's chiller or freezer compartment.",
-          },
-          zh: {
-            type: "paragraph",
-            text: "我们的产品方便储存，只需放入家里的冷冻冰箱即可。",
-          },
-        },
-      },
-      {
-        questionEn: "What if the product I want is out of stock?",
-        questionZh: "想买的产品缺货了怎么办？",
-        answer: {
-          en: {
-            type: "paragraph",
-            text: "Please contact our customer service team. We will notify you once the product is available again.",
-          },
-          zh: {
-            type: "paragraph",
-            text: "请联络我们的客服，我们会在产品补货后通知您。",
-          },
-        },
-      },
-      {
-        questionEn: "What is your Privacy Policy?",
-        questionZh: "隐私政策是什么？",
-        answer: {
-          en: {
-            type: "paragraph",
-            text: "We value your personal information and keep all data secure and encrypted to protect it from unauthorized access.",
-          },
-          zh: {
-            type: "paragraph",
-            text: "我们非常重视您的个人资料安全。所有资料都会经过加密并妥善保存，以防止外泄或被盗取。",
-          },
-        },
-      },
-      {
-        questionEn: "There was an error during checkout. How can I confirm my order?",
-        questionZh: "结账时出现错误，怎么确认订单是否成功？",
-        answer: {
-          en: {
-            type: "numbered",
-            items: [
-              "Log in to your account to check your order status.",
-              "You will receive an email confirmation once your order is successful.",
-              "If payment was deducted but the order is not confirmed, please contact your bank or our customer service.",
-            ],
-          },
-          zh: {
-            type: "numbered",
-            items: [
-              "登录账号查看订单状态。",
-              "成功下单后会收到电子邮件通知。",
-              "如果银行卡已扣款但订单未确认，请联系银行或客服。",
-            ],
-          },
-        },
-      },
+      { id: "condition", type: "paragraph" },
+      { id: "storage", type: "paragraph" },
+      { id: "outOfStock", type: "paragraph" },
+      { id: "privacy", type: "paragraph" },
+      { id: "checkoutError", type: "numbered", itemKeys: ["i1", "i2", "i3"] },
     ],
   },
   {
-    title: "Payment",
+    id: "payment",
     items: [
-      {
-        questionEn: "What payment methods do you accept?",
-        questionZh: "接受哪些付款方式？",
-        answer: {
-          en: {
-            type: "mixed",
-            intro: "We accept payments in Malaysia Ringgit (MYR) via:",
-            items: [
-              "Visa / MasterCard",
-              "FPX Online Banking (supports all banks)",
-              "Touch 'n Go",
-            ],
-          },
-          zh: {
-            type: "mixed",
-            intro: "所有付款以马币（MYR）进行，支持：",
-            items: [
-              "Visa / MasterCard",
-              "FPX 网上银行转账（支持所有银行）",
-              "Touch 'n Go",
-            ],
-          },
-        },
-      },
-      {
-        questionEn: "Why was my payment unsuccessful?",
-        questionZh: "为什么付款失败？",
-        answer: {
-          en: {
-            type: "mixed",
-            intro: "Possible reasons include:",
-            items: [
-              "Expired credit card",
-              "Insufficient balance or credit limit exceeded",
-              "Incorrect payment information entered",
-            ],
-            outro: "Please check your payment details or contact your bank for assistance.",
-          },
-          zh: {
-            type: "mixed",
-            intro: "可能原因：",
-            items: [
-              "信用卡已过期",
-              "余额不足或超出信用额度",
-              "输入资料错误",
-            ],
-            outro: "请确认付款资料正确或联系银行。",
-          },
-        },
-      },
+      { id: "methods", type: "mixed", hasIntro: true, itemKeys: ["i1", "i2", "i3"] },
+      { id: "unsuccessful", type: "mixed", hasIntro: true, itemKeys: ["i1", "i2", "i3"], hasOutro: true },
     ],
   },
 ];
 
-// --- Answer renderer ---
-
-function renderAnswer(content: AnswerContent): React.JSX.Element {
-  switch (content.type) {
-    case "paragraph":
-      return (
-        <p className="text-sm text-lb-muted leading-relaxed">{content.text}</p>
-      );
-    case "numbered":
-      return (
-        <ol className="space-y-1.5 text-sm text-lb-muted leading-relaxed list-decimal list-inside">
-          {content.items.map((item, i) => (
-            <li key={i}>{item}</li>
-          ))}
-        </ol>
-      );
-    case "bullet":
-      return (
-        <ul className="space-y-1.5 text-sm text-lb-muted leading-relaxed list-disc list-inside">
-          {content.items.map((item, i) => (
-            <li key={i}>{item}</li>
-          ))}
-        </ul>
-      );
-    case "mixed":
-      return (
-        <div className="space-y-2 text-sm text-lb-muted leading-relaxed">
-          {content.intro && <p>{content.intro}</p>}
-          <ul className="space-y-1.5 list-disc list-inside">
-            {content.items.map((item, i) => (
-              <li key={i}>{item}</li>
-            ))}
-          </ul>
-          {content.outro && <p>{content.outro}</p>}
-        </div>
-      );
-  }
-}
-
-// --- Page ---
-
 export default function FaqsPage(): React.JSX.Element {
+  const t = useTranslations("FaqPage");
+  const tBreadcrumb = useTranslations("Breadcrumb");
   const [openKey, setOpenKey] = useState<string | null>(null);
 
   const toggle = (key: string): void => {
     setOpenKey((prev) => (prev === key ? null : key));
+  };
+
+  const td = (key: string) => t(key as Parameters<typeof t>[0]);
+
+  const renderAnswer = (sectionId: string, item: FAQItemConfig): React.JSX.Element => {
+    const base = `sections.${sectionId}.items.${item.id}`;
+    switch (item.type) {
+      case "paragraph":
+        return (
+          <p className="text-sm text-lb-muted leading-relaxed">
+            {td(`${base}.a`)}
+          </p>
+        );
+      case "numbered":
+        return (
+          <ol className="space-y-1.5 text-sm text-lb-muted leading-relaxed list-decimal list-inside">
+            {item.itemKeys.map((k) => (
+              <li key={k}>{td(`${base}.items.${k}`)}</li>
+            ))}
+          </ol>
+        );
+      case "mixed":
+        return (
+          <div className="space-y-2 text-sm text-lb-muted leading-relaxed">
+            {item.hasIntro && <p>{td(`${base}.intro`)}</p>}
+            <ul className="space-y-1.5 list-disc list-inside">
+              {item.itemKeys.map((k) => (
+                <li key={k}>{td(`${base}.items.${k}`)}</li>
+              ))}
+            </ul>
+            {item.hasOutro && <p>{td(`${base}.outro`)}</p>}
+          </div>
+        );
+    }
   };
 
   return (
@@ -223,7 +87,10 @@ export default function FaqsPage(): React.JSX.Element {
       {/* Breadcrumb */}
       <div className="bg-white px-4 lg:px-6 pt-4">
         <Breadcrumb
-          items={[{ label: "Home", href: "/" }, { label: "FAQ" }]}
+          items={[
+            { label: tBreadcrumb("home"), href: "/" },
+            { label: t("breadcrumb") },
+          ]}
         />
       </div>
 
@@ -231,29 +98,28 @@ export default function FaqsPage(): React.JSX.Element {
       <div className="bg-white px-4 lg:px-6 py-10 lg:py-16">
         <div className="max-w-3xl mx-auto text-center">
           <p className="text-lb-red text-sm font-semibold tracking-wider uppercase mb-3">
-            FAQ
+            {t("eyebrow")}
           </p>
           <h1 className="text-3xl sm:text-4xl font-bold text-lb-navy tracking-tight mb-4">
-            Frequently Asked Questions
+            {t("title")}
           </h1>
-          <p className="text-sm text-lb-muted">常见问题解答</p>
         </div>
       </div>
 
       {/* FAQ Sections */}
       <div className="px-4 lg:px-6 py-10 lg:py-16">
         <div className="max-w-3xl mx-auto space-y-10">
-          {faqData.map((section, sectionIdx) => (
-            <div key={section.title}>
+          {FAQ_SECTIONS.map((section) => (
+            <div key={section.id}>
               {/* Section header */}
               <p className="text-xs font-medium tracking-wide text-lb-navy uppercase mb-4 pb-3 border-b border-lb-line">
-                {section.title}
+                {td(`sections.${section.id}.title`)}
               </p>
 
               {/* Accordion items */}
               <div className="divide-y divide-lb-line">
-                {section.items.map((item, itemIdx) => {
-                  const key = `${sectionIdx}-${itemIdx}`;
+                {section.items.map((item) => {
+                  const key = `${section.id}-${item.id}`;
                   const isOpen = openKey === key;
 
                   return (
@@ -267,10 +133,7 @@ export default function FaqsPage(): React.JSX.Element {
                       >
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-semibold text-lb-navy">
-                            {item.questionEn}
-                          </p>
-                          <p className="text-sm text-lb-muted mt-0.5">
-                            {item.questionZh}
+                            {td(`sections.${section.id}.items.${item.id}.q`)}
                           </p>
                         </div>
                         <ChevronDown
@@ -288,16 +151,7 @@ export default function FaqsPage(): React.JSX.Element {
                       >
                         <div className="overflow-hidden">
                           <div className="pb-5">
-                            {/* EN answer */}
-                            <div lang="en">{renderAnswer(item.answer.en)}</div>
-
-                            {/* Divider */}
-                            <div className="border-t border-lb-line my-3" />
-
-                            {/* ZH answer */}
-                            <div lang="zh-CN">
-                              {renderAnswer(item.answer.zh)}
-                            </div>
+                            {renderAnswer(section.id, item)}
                           </div>
                         </div>
                       </div>

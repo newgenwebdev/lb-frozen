@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect, useMemo } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import ProtectedNavbar from "@/components/layout/ProtectedNavbar";
 import { Slider } from "@/components/ui/slider";
 import { Badge } from "@/components/ui/badge";
@@ -33,12 +34,12 @@ import { getDisplayPrice } from "@/lib/pricing";
 
 // Sort options
 const SORT_OPTIONS = [
-  { value: "recommended", label: "Recommended" },
+  { value: "recommended", labelKey: "recommended" },
   // "-field" = descending (see /store/products/search order param)
-  { value: "-created_at", label: "Newest" },
-  { value: "created_at", label: "Oldest" },
-  { value: "title", label: "Name A-Z" },
-  { value: "-title", label: "Name Z-A" },
+  { value: "-created_at", labelKey: "newest" },
+  { value: "created_at", labelKey: "oldest" },
+  { value: "title", labelKey: "nameAsc" },
+  { value: "-title", labelKey: "nameDesc" },
 ] as const;
 
 // Items per page
@@ -46,13 +47,16 @@ const ITEMS_PER_PAGE = 12;
 
 // Delivery speed options
 const DELIVERY_OPTIONS = [
-  { value: 0, label: "Today", apiValue: "today" as const },
-  { value: 1, label: "Tomorrow", apiValue: "tomorrow" as const },
-  { value: 2, label: "Few days", apiValue: "few_days" as const },
-  { value: 3, label: "Anytime", apiValue: "anytime" as const },
+  { value: 0, apiValue: "today" as const },
+  { value: 1, apiValue: "tomorrow" as const },
+  { value: 2, apiValue: "few_days" as const },
+  { value: 3, apiValue: "anytime" as const },
 ] as const;
 
 export function SearchResultsContent() {
+  const t = useTranslations("Listing");
+  const tNavbar = useTranslations("Navbar");
+  const tCard = useTranslations("ProductCard");
   const searchParams = useSearchParams();
   const router = useRouter();
   const { addItem: addToCart } = useCartContext();
@@ -332,8 +336,18 @@ export function SearchResultsContent() {
       cat.name.toLowerCase().includes(categorySearch.toLowerCase())
   );
 
-  const currentSortLabel =
-    SORT_OPTIONS.find((opt) => opt.value === sortBy)?.label || "Recommended";
+  const currentSortOption =
+    SORT_OPTIONS.find((opt) => opt.value === sortBy) || SORT_OPTIONS[0];
+  const currentSortLabel = t(`sort.${currentSortOption.labelKey}`);
+
+  const selectedCategoryName = selectedCategory
+    ? categories?.find((c: any) => c.handle === selectedCategory)?.name ||
+      selectedCategory
+    : null;
+
+  const noImagePlaceholder = `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect fill="#f3f4f6" width="400" height="400"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="24">${tCard("noImage")}</text></svg>`
+  )}`;
 
   return (
     <div className="min-h-screen bg-white">
@@ -358,7 +372,7 @@ export function SearchResultsContent() {
               d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"
             />
           </svg>
-          Filters
+          {t("filters")}
         </button>
 
         {/* Left Sidebar - Filters */}
@@ -371,7 +385,7 @@ export function SearchResultsContent() {
         >
           {/* Mobile Close Button */}
           <div className="lg:hidden sticky top-0 bg-white z-10 flex items-center justify-between p-4 border-b border-lb-line">
-            <h2 className="text-lg font-bold">Filters</h2>
+            <h2 className="text-lg font-bold">{t("filters")}</h2>
             <button
               onClick={() => setMobileFiltersOpen(false)}
               className="p-2 hover:bg-lb-paper rounded-xs"
@@ -395,7 +409,7 @@ export function SearchResultsContent() {
           <div className="p-4 lg:p-0">
             <div className="space-y-2 mb-4">
               <h1 className="text-base lg:text-lg font-bold hidden lg:block">
-                Filter
+                {t("filter")}
               </h1>
               <div className="border-b-2 border-lb-line border-dotted hidden lg:block" />
             </div>
@@ -405,7 +419,7 @@ export function SearchResultsContent() {
               <div className="mb-6">
                 <CollapsibleTrigger className="flex items-center justify-between mb-3 w-full">
                   <h3 className="text-sm lg:text-base font-semibold">
-                    Categories
+                    {tNavbar("categories")}
                   </h3>
                   <svg
                     className={`w-4 h-4 transition-transform ${
@@ -427,7 +441,7 @@ export function SearchResultsContent() {
                   <div className="relative mb-3">
                     <input
                       type="text"
-                      placeholder="Find categories"
+                      placeholder={t("findCategories")}
                       className="w-full pl-3 pr-8 py-2 border border-lb-line rounded-xs text-xs lg:text-sm"
                       value={categorySearch}
                       onChange={(e) => setCategorySearch(e.target.value)}
@@ -449,11 +463,11 @@ export function SearchResultsContent() {
                   <div className="space-y-2">
                     {categoriesLoading ? (
                       <div className="text-sm text-lb-steel py-2">
-                        Loading categories...
+                        {tNavbar("loadingCategories")}
                       </div>
                     ) : filteredCategories.length === 0 ? (
                       <div className="text-sm text-lb-steel py-2">
-                        No categories found
+                        {t("noCategoriesFound")}
                       </div>
                     ) : (
                       filteredCategories.map(
@@ -596,7 +610,7 @@ export function SearchResultsContent() {
               <div className="mb-6">
                 <CollapsibleTrigger className="flex items-center justify-between mb-3 w-full">
                   <h3 className="text-sm lg:text-base font-semibold">
-                    Ratings
+                    {t("ratings")}
                   </h3>
                   <svg
                     className={`w-4 h-4 transition-transform ${
@@ -660,7 +674,7 @@ export function SearchResultsContent() {
               onClick={() => setMobileFiltersOpen(false)}
               className="lg:hidden w-full py-3 bg-lb-panel text-white rounded-xs font-medium hover:bg-lb-navy-deep transition-colors mt-6 sticky bottom-4"
             >
-              Apply Filters
+              {t("applyFilters")}
             </button>
           </div>
         </div>
@@ -675,12 +689,16 @@ export function SearchResultsContent() {
                   : totalProducts?.toLocaleString() || "0"}
               </h2>
               <span className="text-xs lg:text-sm text-lb-steel">
-                {searchQuery ? `Products for "${searchQuery}"` : "Products"}
-                {selectedCategory &&
-                  ` in ${
-                    categories?.find((c: any) => c.handle === selectedCategory)
-                      ?.name || selectedCategory
-                  }`}
+                {searchQuery && selectedCategoryName
+                  ? t("resultsForQueryInCategory", {
+                      query: searchQuery,
+                      category: selectedCategoryName,
+                    })
+                  : searchQuery
+                  ? t("resultsForQuery", { query: searchQuery })
+                  : selectedCategoryName
+                  ? t("resultsInCategory", { category: selectedCategoryName })
+                  : t("resultsAll")}
               </span>
             </div>
 
@@ -700,7 +718,7 @@ export function SearchResultsContent() {
                 >
                   <path d="M12 23c-5.5 0-10-4.5-10-10 0-3.7 2.1-7.2 5.2-9L8 2h8l.8 2c3.1 1.8 5.2 5.3 5.2 9 0 5.5-4.5 10-10 10zm0-18c-4.4 0-8 3.6-8 8s3.6 8 8 8 8-3.6 8-8-3.6-8-8-8zm2 10.5l-4-2V8h1.5v4.7l3.5 1.8-.5 1z" />
                 </svg>
-                Flash sale
+                {t("flashSale")}
               </button>
               <button
                 onClick={handleTrendingToggle}
@@ -723,7 +741,7 @@ export function SearchResultsContent() {
                     d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"
                   />
                 </svg>
-                Trends
+                {t("trends")}
               </button>
               <button
                 onClick={handleOnBrandToggle}
@@ -740,7 +758,7 @@ export function SearchResultsContent() {
                 >
                   <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
                 </svg>
-                On brand
+                {t("onBrand")}
               </button>
             </div>
 
@@ -775,7 +793,7 @@ export function SearchResultsContent() {
                     className="px-3 lg:px-4 py-1.5 lg:py-2 text-xs lg:text-sm cursor-pointer hover:bg-lb-paper bg-yellow-50"
                     onClick={() => handleRatingChange(null)}
                   >
-                    {selectedRating}+ Stars
+                    {t("starsAndUp", { rating: selectedRating })}
                     <svg
                       className="w-3 h-3 ml-1"
                       fill="none"
@@ -797,7 +815,9 @@ export function SearchResultsContent() {
                     className="px-3 lg:px-4 py-1.5 lg:py-2 text-xs lg:text-sm cursor-pointer hover:bg-lb-paper bg-green-50"
                     onClick={() => handleDeliverySpeedChange([0, 3])}
                   >
-                    {DELIVERY_OPTIONS[deliverySpeed[1]]?.label}
+                    {DELIVERY_OPTIONS[deliverySpeed[1]]
+                      ? t(`delivery.${DELIVERY_OPTIONS[deliverySpeed[1]].apiValue}`)
+                      : null}
                     <svg
                       className="w-3 h-3 ml-1"
                       fill="none"
@@ -818,7 +838,7 @@ export function SearchResultsContent() {
                     variant="outline"
                     className="px-3 lg:px-4 py-1.5 lg:py-2 text-xs lg:text-sm bg-lb-paper"
                   >
-                    Search: {searchQuery}
+                    {t("searchBadge", { query: searchQuery })}
                   </Badge>
                 )}
                 {/* Clear All Filters Button - visible when any filter is active */}
@@ -840,7 +860,7 @@ export function SearchResultsContent() {
                         d="M6 18L18 6M6 6l12 12"
                       />
                     </svg>
-                    Clear all
+                    {t("clearAll")}
                   </button>
                 )}
               </div>
@@ -852,7 +872,7 @@ export function SearchResultsContent() {
                       variant="outline"
                       className="px-3 lg:px-4 py-2 lg:py-2.5 text-xs lg:text-sm cursor-pointer hover:bg-lb-paper font-medium"
                     >
-                      Sort by: {currentSortLabel}
+                      {t("sortBy", { label: currentSortLabel })}
                       <svg
                         className="w-4 h-4 text-lb-muted ml-1"
                         fill="none"
@@ -875,7 +895,7 @@ export function SearchResultsContent() {
                         onClick={() => handleSortChange(option.value)}
                         className={sortBy === option.value ? "bg-lb-paper" : ""}
                       >
-                        {option.label}
+                        {t(`sort.${option.labelKey}`)}
                         {sortBy === option.value && (
                           <svg
                             className="w-4 h-4 ml-auto"
@@ -923,7 +943,7 @@ export function SearchResultsContent() {
                   e.stopPropagation();
                   if (isFavorite) {
                     removeFromWishlist(product.id);
-                    showToast("Removed from wishlist", "info");
+                    showToast(tCard("removedFromWishlist"), "info");
                   } else if (variant?.id) {
                     // Only add to wishlist if variant exists
                     addToWishlist({
@@ -937,9 +957,9 @@ export function SearchResultsContent() {
                       variant_id: variant.id,
                       variant_title: variant?.title,
                     });
-                    showToast("Added to wishlist", "success");
+                    showToast(tCard("addedToWishlist"), "success");
                   } else {
-                    showToast("Product variant not available", "error");
+                    showToast(t("variantNotAvailable"), "error");
                   }
                 };
 
@@ -984,7 +1004,7 @@ export function SearchResultsContent() {
                           if (discountNum > 0) {
                             return (
                               <div className="absolute top-2 left-2 lg:top-3 lg:left-3 bg-lb-red text-white text-[10px] lg:text-xs font-semibold px-2 lg:px-3 py-0.5 lg:py-1 rounded-xs z-10">
-                                {discountNum}% OFF
+                                {tCard("percentOff", { percent: discountNum })}
                               </div>
                             );
                           }
@@ -993,26 +1013,23 @@ export function SearchResultsContent() {
                         <div className="absolute top-10 right-2 lg:top-12 lg:right-3 flex flex-col gap-1 z-10">
                           {product.metadata?.flash_sale && (
                             <div className="bg-lb-red text-white text-[8px] lg:text-[10px] font-semibold px-1.5 lg:px-2 py-0.5 rounded-xs">
-                              Flash Sale
+                              {t("badgeFlashSale")}
                             </div>
                           )}
                           {product.metadata?.trending && (
                             <div className="bg-[#F59E0B] text-white text-[8px] lg:text-[10px] font-semibold px-1.5 lg:px-2 py-0.5 rounded-xs">
-                              Trending
+                              {t("badgeTrending")}
                             </div>
                           )}
                           {product.metadata?.on_brand && (
                             <div className="bg-lb-panel text-white text-[8px] lg:text-[10px] font-semibold px-1.5 lg:px-2 py-0.5 rounded-xs">
-                              On Brand
+                              {t("badgeOnBrand")}
                             </div>
                           )}
                         </div>
                         <div className="aspect-square overflow-hidden cursor-pointer">
                           <Image
-                            src={
-                              product.thumbnail ||
-                              'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"%3E%3Crect fill="%23f3f4f6" width="400" height="400"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" fill="%239ca3af" font-family="sans-serif" font-size="24"%3ENo Image%3C/text%3E%3C/svg%3E'
-                            }
+                            src={product.thumbnail || noImagePlaceholder}
                             alt={product.title}
                             width={400}
                             height={400}
@@ -1054,8 +1071,10 @@ export function SearchResultsContent() {
                                 ))}
                               </div>
                               <span className="text-[10px] lg:text-xs text-lb-muted">
-                                {rating.toFixed(1)} ({reviewCount}{" "}
-                                {reviewCount === 1 ? "review" : "reviews"})
+                                {t("ratingWithReviews", {
+                                  rating: rating.toFixed(1),
+                                  count: reviewCount,
+                                })}
                               </span>
                             </div>
                           );
@@ -1082,7 +1101,7 @@ export function SearchResultsContent() {
                             })()
                           ) : (
                             <span className="text-sm lg:text-base text-lb-muted">
-                              No variants
+                              {t("noVariants")}
                             </span>
                           )}
                         </div>
@@ -1107,7 +1126,7 @@ export function SearchResultsContent() {
                                 })
                                 .catch((err) => {
                                   console.error("Failed to add to cart:", err);
-                                  showToast("Failed to add to cart", "error");
+                                  showToast(t("addToCartFailed"), "error");
                                 });
                             }}
                           >
@@ -1124,7 +1143,7 @@ export function SearchResultsContent() {
                 <div className="rounded-xs bg-lb-paper items-center flex justify-center m-4 p-10">
                   <Image
                     src="/illustration-no-products-found.png"
-                    alt="No products found"
+                    alt={t("empty.title")}
                     width={200}
                     height={200}
                     className="mb-6"
@@ -1132,11 +1151,11 @@ export function SearchResultsContent() {
                 </div>
                 <h3 className="text-lg lg:text-xl font-semibold text-lb-navy mb-2">
                   {searchQuery
-                    ? `No results for "${searchQuery}"`
-                    : "No products found"}
+                    ? t("empty.noResultsFor", { query: searchQuery })
+                    : t("empty.title")}
                 </h3>
                 <p className="text-sm lg:text-base text-lb-muted text-center mb-6 max-w-md">
-                  Try checking the spelling or using different keywords.
+                  {t("empty.description")}
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3">
                   <Button
@@ -1146,13 +1165,13 @@ export function SearchResultsContent() {
                       background: "#E8453C",
                     }}
                   >
-                    Back to home
+                    {t("empty.backToHome")}
                   </Button>
                   <Button
                     onClick={handleClearFilters}
                     className="px-6 py-2.5 text-lb-panel border border-lb-panel rounded-xs text-sm font-medium hover:bg-lb-paper transition-colors cursor-pointer"
                   >
-                    Show all products
+                    {t("empty.showAllProducts")}
                   </Button>
                 </div>
               </div>
@@ -1179,7 +1198,7 @@ export function SearchResultsContent() {
                     d="M15 19l-7-7 7-7"
                   />
                 </svg>
-                <span className="hidden lg:inline">Prev</span>
+                <span className="hidden lg:inline">{t("pagination.prev")}</span>
               </Button>
               <div className="flex flex-row gap-x-1 lg:gap-x-2">
                 {(() => {
@@ -1252,7 +1271,7 @@ export function SearchResultsContent() {
                 disabled={currentPage === totalPages}
                 className="flex items-center gap-1 lg:gap-2 px-3 lg:px-4 py-2 border border-lb-line rounded-xs text-xs lg:text-sm hover:bg-lb-paper font-medium disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                <span className="hidden lg:inline">Next</span>
+                <span className="hidden lg:inline">{t("pagination.next")}</span>
                 <svg
                   className="w-3 h-3 lg:w-4 lg:h-4"
                   fill="none"

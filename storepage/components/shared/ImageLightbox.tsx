@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight, Play } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface ImageLightboxProps {
   images: string[];
@@ -15,6 +16,7 @@ export default function ImageLightbox({
   initialIndex = 0,
   onClose,
 }: ImageLightboxProps) {
+  const t = useTranslations("Gallery");
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
 
   const isVideo = (url: string) => {
@@ -95,12 +97,12 @@ export default function ImageLightbox({
             autoPlay
             className="max-w-full max-h-[90vh] rounded-xs"
           >
-            Your browser does not support video playback.
+            {t("videoNotSupported")}
           </video>
         ) : (
           <img
             src={currentUrl}
-            alt={`Review image ${currentIndex + 1}`}
+            alt={t("reviewImageAlt", { index: currentIndex + 1 })}
             className="max-w-full max-h-[90vh] object-contain rounded-xs"
           />
         )}
@@ -127,7 +129,7 @@ export default function ImageLightbox({
               ) : (
                 <img
                   src={url}
-                  alt={`Thumbnail ${idx + 1}`}
+                  alt={t("thumbnailAlt", { index: idx + 1 })}
                   className="w-full h-full object-cover"
                 />
               )}

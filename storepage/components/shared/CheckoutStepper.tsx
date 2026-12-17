@@ -1,12 +1,15 @@
+import { useTranslations } from "next-intl";
+
 interface CheckoutStepperProps {
   currentStep: "checkout" | "shipping" | "payment";
 }
 
 export function CheckoutStepper({ currentStep }: CheckoutStepperProps) {
+  const t = useTranslations("CheckoutStepper");
   const steps = [
     {
       id: "checkout",
-      label: "Checkout",
+      label: t("checkout"),
       icon: (
         <path
           strokeLinecap="round"
@@ -18,7 +21,7 @@ export function CheckoutStepper({ currentStep }: CheckoutStepperProps) {
     },
     {
       id: "shipping",
-      label: "Shipping",
+      label: t("shipping"),
       icon: (
         <path
           strokeLinecap="round"
@@ -30,7 +33,7 @@ export function CheckoutStepper({ currentStep }: CheckoutStepperProps) {
     },
     {
       id: "payment",
-      label: "Payment",
+      label: t("payment"),
       icon: (
         <path
           strokeLinecap="round"

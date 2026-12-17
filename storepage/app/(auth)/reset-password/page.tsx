@@ -4,6 +4,7 @@ import { useState, Suspense } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useSearchParams, useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import Navbar from '@/components/layout/Navbar';
 import Button from '@/components/shared/Button';
 import { 
@@ -15,6 +16,8 @@ import {
 import { useRequestPasswordResetMutation, useResetPasswordMutation } from '@/lib/queries';
 
 function ResetPasswordContent() {
+  const t = useTranslations('Auth.resetPassword');
+  const tLogin = useTranslations('Auth.login');
   const searchParams = useSearchParams();
   const token = searchParams.get('token');
   const router = useRouter();
@@ -51,9 +54,9 @@ function ResetPasswordContent() {
   const passwordStrength = [hasSymbol, hasUppercase, hasMinLength, hasNumber].filter(Boolean).length;
 
   const getStrengthLabel = () => {
-    if (passwordStrength === 4) return 'Strong';
-    if (passwordStrength >= 2) return 'Medium';
-    return 'Weak';
+    if (passwordStrength === 4) return t('strength.strong');
+    if (passwordStrength >= 2) return t('strength.medium');
+    return t('strength.weak');
   };
 
   const getStrengthColor = () => {
@@ -74,7 +77,7 @@ function ResetPasswordContent() {
         setIsSuccess(true);
         return;
       }
-      setError('Failed to send reset email. Please try again.');
+      setError(t('errors.sendFailed'));
     }
   };
 
@@ -88,7 +91,7 @@ function ResetPasswordContent() {
       });
       router.push('/reset-password-success');
     } catch (err: any) {
-      setError(err.message || 'Failed to reset password. The link may have expired.');
+      setError(err.message || t('errors.resetFailed'));
     }
   };
 
@@ -99,12 +102,12 @@ function ResetPasswordContent() {
         <Navbar />
         <div className="flex items-center justify-center px-8 py-20">
           <div className="w-full max-w-md bg-white px-12 py-16 shadow-sm text-center">
-            <h1 className="text-2xl font-semibold text-lb-navy mb-3">Check your email</h1>
+            <h1 className="text-2xl font-semibold text-lb-navy mb-3">{t('checkEmail.title')}</h1>
             <p className="text-lb-muted mb-8">
-              We have sent a password reset link to your email address.
+              {t('checkEmail.description')}
             </p>
             <Button onClick={() => router.push('/login')}>
-              Back to Login
+              {t('backToLogin')}
             </Button>
           </div>
         </div>
@@ -121,10 +124,10 @@ function ResetPasswordContent() {
           <div className="w-full max-w-md bg-white px-12 py-16 shadow-sm">
             <div className="mb-8 text-center">
               <h1 className="text-2xl font-semibold text-lb-navy mb-3">
-                Forgot Password?
+                {t('forgot.title')}
               </h1>
               <p className="text-sm text-lb-muted">
-                Enter your email address and we'll send you a link to reset your password.
+                {t('forgot.description')}
               </p>
             </div>
 
@@ -137,13 +140,13 @@ function ResetPasswordContent() {
               
               <div>
                 <label htmlFor="email" className="block text-base font-normal text-lb-navy mb-2">
-                  Email Address
+                  {t('forgot.emailLabel')}
                 </label>
                 <input
                   type="email"
                   id="email"
                   {...requestForm.register('email')}
-                  placeholder="Enter your email"
+                  placeholder={tLogin('emailPlaceholder')}
                   className="w-full px-4 py-3.5 border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-transparent outline-none transition bg-lb-paper text-lb-muted placeholder:text-lb-steel"
                 />
                 {requestForm.formState.errors.email && (
@@ -157,12 +160,12 @@ function ResetPasswordContent() {
                 type="submit"
                 disabled={requestForm.formState.isSubmitting}
               >
-                {requestForm.formState.isSubmitting ? 'Sending...' : 'Send Reset Link'}
+                {requestForm.formState.isSubmitting ? t('forgot.sending') : t('forgot.submit')}
               </Button>
 
               <div className="text-center mt-4">
                 <a href="/login" className="text-sm text-lb-muted hover:text-lb-navy">
-                  Back to Login
+                  {t('backToLogin')}
                 </a>
               </div>
             </form>
@@ -181,10 +184,10 @@ function ResetPasswordContent() {
         <div className="w-full max-w-md bg-white px-12 py-16 shadow-sm">
           <div className="mb-8 text-center">
             <h1 className="text-2xl font-semibold text-lb-navy mb-3">
-              Create new password
+              {t('confirm.title')}
             </h1>
             <p className="text-sm text-lb-muted">
-              Create a strong password and don&apos;t<br />forget it again, okay?
+              {t.rich('confirm.description', { br: () => <br /> })}
             </p>
           </div>
 
@@ -198,14 +201,14 @@ function ResetPasswordContent() {
             {/* Password Field */}
             <div>
               <label htmlFor="password" className="block text-base font-normal text-lb-navy mb-2">
-                Password
+                {tLogin('passwordLabel')}
               </label>
               <div className="relative">
                 <input
                   type={showPassword ? 'text' : 'password'}
                   id="password"
                   {...confirmForm.register('password')}
-                  placeholder="Enter your password"
+                  placeholder={tLogin('passwordPlaceholder')}
                   className="w-full px-4 py-3.5 border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-transparent outline-none transition pr-12 bg-lb-paper text-lb-muted placeholder:text-lb-steel"
                 />
                 <button
@@ -253,25 +256,25 @@ function ResetPasswordContent() {
                   <svg className={`w-5 h-5 ${hasSymbol ? 'text-green-500' : 'text-lb-steel'}`} fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                   </svg>
-                  <span className={`text-sm ${hasSymbol ? 'text-lb-muted' : 'text-lb-steel'}`}>Contain 1 symbol</span>
+                  <span className={`text-sm ${hasSymbol ? 'text-lb-muted' : 'text-lb-steel'}`}>{t('confirm.requirements.symbol')}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <svg className={`w-5 h-5 ${hasUppercase ? 'text-green-500' : 'text-lb-steel'}`} fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                   </svg>
-                  <span className={`text-sm ${hasUppercase ? 'text-lb-muted' : 'text-lb-steel'}`}>Contain 1 Uppercase</span>
+                  <span className={`text-sm ${hasUppercase ? 'text-lb-muted' : 'text-lb-steel'}`}>{t('confirm.requirements.uppercase')}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <svg className={`w-5 h-5 ${hasMinLength ? 'text-green-500' : 'text-lb-steel'}`} fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                   </svg>
-                  <span className={`text-sm ${hasMinLength ? 'text-lb-muted' : 'text-lb-steel'}`}>Minimal 8 character</span>
+                  <span className={`text-sm ${hasMinLength ? 'text-lb-muted' : 'text-lb-steel'}`}>{t('confirm.requirements.minLength')}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <svg className={`w-5 h-5 ${hasNumber ? 'text-green-500' : 'text-lb-steel'}`} fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                   </svg>
-                  <span className={`text-sm ${hasNumber ? 'text-lb-muted' : 'text-lb-steel'}`}>Using 1 number</span>
+                  <span className={`text-sm ${hasNumber ? 'text-lb-muted' : 'text-lb-steel'}`}>{t('confirm.requirements.number')}</span>
                 </div>
               </div>
             </div>
@@ -279,14 +282,14 @@ function ResetPasswordContent() {
             {/* Re-enter Password Field */}
             <div>
               <label htmlFor="confirmPassword" className="block text-base font-normal text-lb-navy mb-2">
-                Re-enter
+                {t('confirm.reenterLabel')}
               </label>
               <div className="relative">
                 <input
                   type={showConfirmPassword ? 'text' : 'password'}
                   id="confirmPassword"
                   {...confirmForm.register('confirmPassword')}
-                  placeholder="Re-enter your password"
+                  placeholder={t('confirm.reenterPlaceholder')}
                   className="w-full px-4 py-3.5 border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-transparent outline-none transition pr-12 bg-lb-paper text-lb-muted placeholder:text-lb-steel"
                 />
                 <button
@@ -309,7 +312,7 @@ function ResetPasswordContent() {
               type="submit"
               disabled={confirmForm.formState.isSubmitting || passwordStrength < 4}
             >
-              {confirmForm.formState.isSubmitting ? 'Processing...' : 'Confirm'}
+              {confirmForm.formState.isSubmitting ? t('confirm.processing') : t('confirm.submit')}
             </Button>
           </form>
         </div>
@@ -319,8 +322,9 @@ function ResetPasswordContent() {
 }
 
 export default function ResetPasswordPage() {
+  const t = useTranslations('Auth');
   return (
-    <Suspense fallback={<div>Loading...</div>}>
+    <Suspense fallback={<div>{t('loading')}</div>}>
       <ResetPasswordContent />
     </Suspense>
   );

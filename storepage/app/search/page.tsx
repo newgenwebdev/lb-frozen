@@ -2,6 +2,7 @@
 
 import { useState, useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import ProtectedNavbar from "@/components/layout/ProtectedNavbar";
 import { useCategoriesQuery, useProductsQuery } from "@/lib/queries";
 
@@ -59,6 +60,7 @@ function clearAllRecentSearches(): void {
 }
 
 function SearchContent() {
+  const t = useTranslations("Listing");
   const searchParams = useSearchParams();
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState(searchParams.get("q") || "");
@@ -133,7 +135,7 @@ function SearchContent() {
       {/* Main Search Content */}
       <div className="max-w-4xl mx-auto px-4 lg:px-6 py-8 lg:py-12">
         <h1 className="text-2xl lg:text-4xl font-bold text-center mb-8 lg:mb-12">
-          Find what you want...
+          {t("search.title")}
         </h1>
 
         {/* Search Bar - Unified pill style */}
@@ -151,7 +153,7 @@ function SearchContent() {
                     handleSearch();
                   }
                 }}
-                placeholder="Search your seafood here"
+                placeholder={t("search.placeholder")}
                 className="w-full pl-5 lg:pl-6 pr-4 py-3 lg:py-4 text-sm lg:text-base text-lb-navy placeholder-gray-400 focus:outline-none bg-transparent"
               />
             </div>
@@ -166,9 +168,9 @@ function SearchContent() {
                 onChange={(e) => setSelectedCategory(e.target.value)}
                 className="appearance-none pl-4 pr-10 py-3 lg:py-4 text-sm lg:text-base text-lb-muted bg-transparent focus:outline-none cursor-pointer"
               >
-                <option value="">All categories</option>
+                <option value="">{t("search.allCategories")}</option>
                 {categoriesLoading ? (
-                  <option disabled>Loading...</option>
+                  <option disabled>{t("search.loading")}</option>
                 ) : (
                   categories.map((category: any) => (
                     <option key={category.id} value={category.handle}>
@@ -214,7 +216,7 @@ function SearchContent() {
                 d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
               />
             </svg>
-            Search
+            {t("search.button")}
           </button>
         </div>
 
@@ -222,7 +224,7 @@ function SearchContent() {
         {popularSearches.length > 0 && (
           <div className="mb-8 lg:mb-12">
             <h2 className="text-lg lg:text-xl font-semibold mb-3 lg:mb-4">
-              Popular searches
+              {t("search.popularSearches")}
             </h2>
             <div className="flex flex-wrap gap-2 lg:gap-3">
               {popularSearches.map((search: string, index: number) => (
@@ -243,13 +245,13 @@ function SearchContent() {
           <div>
             <div className="flex items-center justify-between mb-3 lg:mb-4">
               <h2 className="text-lg lg:text-xl font-semibold">
-                Recent searches
+                {t("search.recentSearches")}
               </h2>
               <button
                 onClick={handleClearAll}
                 className="text-xs lg:text-sm text-red-400 hover:text-red-700"
               >
-                Clear all
+                {t("clearAll")}
               </button>
             </div>
             <div className="space-y-2 lg:space-y-3">
@@ -319,9 +321,9 @@ function SearchContent() {
                 d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
               />
             </svg>
-            <p className="text-sm lg:text-base">No recent searches yet</p>
+            <p className="text-sm lg:text-base">{t("search.noRecentSearches")}</p>
             <p className="text-xs lg:text-sm mt-1">
-              Start searching for your favorite seafood!
+              {t("search.noRecentSearchesHint")}
             </p>
           </div>
         )}
@@ -331,6 +333,8 @@ function SearchContent() {
 }
 
 export default function SearchPage() {
+  const t = useTranslations("Listing");
+
   return (
     <Suspense
       fallback={
@@ -338,7 +342,7 @@ export default function SearchPage() {
           <ProtectedNavbar />
           <div className="max-w-4xl mx-auto px-6 py-12">
             <h1 className="text-4xl font-bold text-center mb-12">
-              Find what you want...
+              {t("search.title")}
             </h1>
           </div>
         </div>

@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { getDisplayPrice } from "@/lib/pricing";
 import Image from "next/image";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useProductsQuery } from "@/lib/queries";
 import { useAuthContext } from "@/lib/AuthContext";
 import { useCartContext } from "@/lib/CartContext";
@@ -20,6 +21,7 @@ export function SimilarItems({
   categoryId,
   currentProductId,
 }: SimilarItemsProps) {
+  const t = useTranslations("SimilarItems");
   const { addItem } = useCartContext();
   const { addToWishlist, removeFromWishlist, isInWishlist } = useWishlist();
   const { showToast } = useToast();
@@ -87,7 +89,7 @@ export function SimilarItems({
       setCartSuccessOpen(true);
     } catch (error) {
       console.error("Failed to add to cart:", error);
-      showToast("Failed to add to cart", "error");
+      showToast(t("failedToAddToCart"), "error");
     }
   };
 
@@ -99,7 +101,7 @@ export function SimilarItems({
     
     if (isInWishlist(product.id)) {
       removeFromWishlist(product.id);
-      showToast("Removed from wishlist", "info");
+      showToast(t("removedFromWishlist"), "info");
     } else if (variant?.id) {
       addToWishlist({
         product_id: product.id,
@@ -112,7 +114,7 @@ export function SimilarItems({
         variant_id: variant.id,
         variant_title: variant?.title,
       });
-      showToast("Added to wishlist", "success");
+      showToast(t("addedToWishlist"), "success");
     }
   };
 
@@ -142,7 +144,7 @@ export function SimilarItems({
         {/* Header with Title and Navigation Buttons */}
         <div className="flex items-center justify-between mb-6 lg:mb-8">
           <h2 className="text-2xl lg:text-4xl font-bold text-white">
-            Similar items
+            {t("title")}
           </h2>
           <div className="flex gap-2">
             <button
@@ -230,7 +232,7 @@ export function SimilarItems({
                       {/* Discount Badge */}
                       {discountPercent > 0 && (
                         <div className="absolute top-3 left-3 bg-lb-red text-white text-xs font-semibold px-2 py-1 rounded-xs z-10">
-                          {discountPercent}% OFF
+                          {t("percentOff", { percent: discountPercent })}
                         </div>
                       )}
 
@@ -238,7 +240,7 @@ export function SimilarItems({
                       {isTrending && (
                         <div className="absolute top-3 right-12 flex items-center gap-1">
                           <span className="bg-lb-panel text-white text-[10px] px-2 py-0.5 rounded-xs flex items-center gap-1">
-                            📈 Trends
+                            {t("trends")}
                           </span>
                         </div>
                       )}
@@ -300,10 +302,13 @@ export function SimilarItems({
                           </div>
                           <span className="text-xs text-lb-muted">
                             {rating.toFixed(1)} (
-                            {reviewCount > 1000
-                              ? `${(reviewCount / 1000).toFixed(1)}k`
-                              : reviewCount}{" "}
-                            sold)
+                            {t("soldCount", {
+                              count:
+                                reviewCount > 1000
+                                  ? `${(reviewCount / 1000).toFixed(1)}k`
+                                  : String(reviewCount),
+                            })}
+                            )
                           </span>
                         </div>
                       )}

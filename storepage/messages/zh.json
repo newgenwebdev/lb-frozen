@@ -330,5 +330,874 @@
     "siteName": "LB Frozen Food",
     "title": "LB Frozen Food Marketing Sdn Bhd | 巴生谷冷冻食品批发与配送",
     "description": "廖兄弟冷藏食品：吉隆坡斯里白沙罗的冷冻食品批发商，供应鱼丸火锅料、点心、炸物、海鲜与肉类。HALAL 认证货品，冷藏车配送巴生谷，也欢迎零售线上下单或到仓库自取。"
+  },
+  "Listing": {
+    "filters": "筛选",
+    "filter": "筛选",
+    "findCategories": "搜索分类",
+    "noCategoriesFound": "找不到相关分类",
+    "ratings": "评分",
+    "applyFilters": "应用筛选",
+    "resultsAll": "产品",
+    "resultsForQuery": "关于“{query}”的产品",
+    "resultsInCategory": "分类“{category}”的产品",
+    "resultsForQueryInCategory": "分类“{category}”中关于“{query}”的产品",
+    "flashSale": "本周特价",
+    "trends": "热门",
+    "onBrand": "品牌精选",
+    "badgeFlashSale": "本周特价",
+    "badgeTrending": "热门",
+    "badgeOnBrand": "品牌精选",
+    "starsAndUp": "{rating} 星及以上",
+    "searchBadge": "搜索：{query}",
+    "clearAll": "全部清除",
+    "sortBy": "排序：{label}",
+    "sort": {
+      "recommended": "推荐",
+      "newest": "最新上架",
+      "oldest": "最早优先",
+      "nameAsc": "名称 A-Z",
+      "nameDesc": "名称 Z-A"
+    },
+    "delivery": {
+      "today": "今天",
+      "tomorrow": "明天",
+      "few_days": "几天内",
+      "anytime": "不限时间"
+    },
+    "variantNotAvailable": "该产品规格暂不可用",
+    "ratingWithReviews": "{rating}（{count} 条评价）",
+    "noVariants": "暂无规格",
+    "addToCartFailed": "加入购物车失败",
+    "empty": {
+      "title": "未找到相关产品",
+      "noResultsFor": "找不到关于“{query}”的结果",
+      "description": "请检查拼写或尝试使用其他关键词。",
+      "backToHome": "返回首页",
+      "showAllProducts": "查看全部产品"
+    },
+    "pagination": {
+      "prev": "上一页",
+      "next": "下一页"
+    },
+    "loadingProducts": "正在加载产品...",
+    "loadingResults": "正在加载搜索结果...",
+    "search": {
+      "title": "寻找您想要的产品...",
+      "placeholder": "在这里搜索海鲜产品",
+      "allCategories": "全部分类",
+      "loading": "加载中...",
+      "button": "搜索",
+      "popularSearches": "热门搜索",
+      "recentSearches": "最近搜索",
+      "noRecentSearches": "暂无最近搜索记录",
+      "noRecentSearchesHint": "开始搜索您喜爱的海鲜产品吧！"
+    }
+  },
+  "ProductCard": {
+    "addedToWishlist": "已加入收藏",
+    "removedFromWishlist": "已从收藏移除",
+    "percentOff": "{percent}% 折扣",
+    "noImage": "暂无图片",
+    "soldCount": "已售 {count}"
+  },
+  "Price": {
+    "percentOff": "{percent}% 折扣",
+    "vipPriceBadge": "⭐ VIP 价格",
+    "bulkPriceBadge": "📦 批发价",
+    "supplierPriceBadge": "🏭 供应商价格",
+    "retailLabel": "零售：",
+    "bulkLabel": "批发：",
+    "vipLabel": "VIP："
+  },
+  "ProductDetail": {
+    "failedToLoad": "加载产品失败",
+    "popularChoiceDefault": "深受顾客喜爱",
+    "optionFallback": "规格",
+    "failedToAddToCart": "加入购物车失败",
+    "failedToCheckout": "前往结账失败",
+    "notFoundTitle": "找不到该产品",
+    "notFoundDescription": "您寻找的产品不存在。",
+    "browseProducts": "浏览产品",
+    "removedFromWishlist": "已从收藏移除",
+    "addedToWishlist": "已加入收藏",
+    "tabAbout": "产品介绍",
+    "tabReviews": "评价",
+    "aboutTitle": "关于此产品",
+    "noDescription": "暂无产品描述。",
+    "onSale": "特价中",
+    "dealsRank": "今日特价第 {rank} 名",
+    "reviewCount": "{count} 条评价",
+    "soldCount": "已售 {count}",
+    "itemsInStock": "库存 {count} 件",
+    "outOfStock": "缺货",
+    "adding": "正在加入…",
+    "buyNow": "立即购买",
+    "addToCart": "加入购物车",
+    "popularChoice": "人气之选",
+    "trending": "热销趋势",
+    "trendingGrowth": "较上周增长 ↑ {percent}%",
+    "soldThisWeek": "本周已售",
+    "paymentOptions": "付款方式"
+  },
+  "SimilarItems": {
+    "title": "相似产品",
+    "failedToAddToCart": "加入购物车失败",
+    "removedFromWishlist": "已从收藏移除",
+    "addedToWishlist": "已加入收藏",
+    "percentOff": "{percent}% 折扣",
+    "trends": "📈 热门",
+    "soldCount": "已售 {count}"
+  },
+  "Reviews": {
+    "deleteConfirm": "确定要删除这条评价吗？",
+    "deleteFailed": "删除评价失败",
+    "customerFallback": "顾客",
+    "verifiedPurchase": "已验证购买",
+    "yourReview": "您的评价",
+    "reviewPhotoAlt": "评价图片 {index}",
+    "helpful": "有帮助（{count}）",
+    "deleting": "正在删除…",
+    "delete": "删除",
+    "loginToMarkHelpful": "请先登录再标记评价有帮助",
+    "overviewTitle": "评价概览",
+    "ratingOutOf": "{rating} / 5.0 分",
+    "totalReviews": "{count} 条评价",
+    "alreadyReviewed": "您已评价过此产品。<link>查看我的订单</link>以管理您的评价。",
+    "purchaseRequired": "撰写评价前需先购买此产品。<link>前往我的订单</link>为已完成的订单撰写评价。",
+    "shareExperienceTitle": "分享您的体验",
+    "shareExperienceDesc": "用过这款产品吗？分享您的看法，帮助其他顾客做出明智选择。您的评价将在审核后显示。",
+    "writeReview": "撰写评价",
+    "alreadyHaveAccount": "已有账户？<link>登录</link>为您已购买的产品撰写评价。",
+    "allReviews": "全部评价（{count}）",
+    "clearFilter": "清除筛选",
+    "filterAll": "全部评分",
+    "filterStars": "{count} 星",
+    "sortRecent": "最新评价",
+    "sortHelpful": "最有帮助",
+    "sortHigh": "评分从高到低",
+    "sortLow": "评分从低到高",
+    "noReviewsForRating": "暂无 {stars} 星评价",
+    "noReviewsYet": "暂无评价，成为第一位评价此产品的顾客吧！"
+  },
+  "ReviewCard": {
+    "verifiedPurchase": "✓ 已验证购买",
+    "fallbackTitle": "产品评价"
+  },
+  "GuestReview": {
+    "errors": {
+      "ratingRequired": "请选择评分",
+      "nameRequired": "请填写姓名",
+      "emailRequired": "请填写电邮",
+      "emailInvalid": "请输入有效的电邮地址",
+      "contentRequired": "请填写评价内容",
+      "contentMinLength": "评价内容至少需要 10 个字",
+      "uploadFailed": "图片上传失败，请重试。",
+      "submitFailed": "提交评价失败，请重试。"
+    },
+    "submitSuccess": "感谢您的评价！审核通过后将会显示。",
+    "title": "撰写产品评价",
+    "ratingLabel": "评分",
+    "nameLabel": "您的姓名",
+    "namePlaceholder": "例如：陈小明",
+    "emailLabel": "电邮",
+    "emailPlaceholder": "example@email.com",
+    "phoneLabel": "电话号码（选填）",
+    "phonePlaceholder": "+60 12-345 6789",
+    "reviewTitleLabel": "评价标题（选填）",
+    "reviewTitlePlaceholder": "简短总结您的体验",
+    "contentLabel": "您的评价",
+    "contentPlaceholder": "分享您使用此产品的体验…",
+    "minCharsHint": "至少 10 个字",
+    "photosLabel": "照片（选填）",
+    "moderationNotice": "<strong>注意：</strong>您的评价将在团队审核后显示，通常需要 1 至 2 个工作日。",
+    "cancel": "取消",
+    "submitting": "正在提交…",
+    "submit": "提交评价"
+  },
+  "Share": {
+    "whatsappMessage": "来看看这款产品「{title}」：{url}",
+    "title": "分享产品",
+    "productLink": "产品链接",
+    "orShareTo": "或分享到"
+  },
+  "Gallery": {
+    "percentOff": "{percent}% 折扣",
+    "shareProduct": "分享产品",
+    "removeFromWishlist": "移出收藏",
+    "addToWishlist": "加入收藏",
+    "previousImage": "上一张图片",
+    "nextImage": "下一张图片",
+    "zoomImage": "放大图片",
+    "imageAlt": "{title} - 图片 {index}",
+    "goToImage": "查看第 {index} 张图片",
+    "close": "关闭",
+    "videoNotSupported": "您的浏览器不支持视频播放。",
+    "reviewImageAlt": "评价图片 {index}",
+    "thumbnailAlt": "缩略图 {index}"
+  },
+  "Uploader": {
+    "maxFilesAlert": "最多只能上传 {maxFiles} 张照片",
+    "invalidImageAlert": "文件 {fileName} 不是有效的图片",
+    "fileTooLargeAlert": "文件 {fileName} 过大，最大限制为 {maxSizeMB}MB",
+    "addPhotos": "添加照片（{current}/{max}）",
+    "hint": "最多 {maxFiles} 张照片，每张不超过 {maxSizeMB}MB。提交时将自动上传照片。",
+    "previewAlt": "预览",
+    "uploading": "正在上传 {count} 张照片…"
+  },
+  "Cart": {
+    "loading": "正在加载购物车...",
+    "title": "购物车（{count} 件商品）",
+    "clearAll": "全部清除",
+    "noImage": "暂无图片",
+    "wholesalePrice": "批发价",
+    "shippingTo": "配送至",
+    "selectDeliveryAddress": "请选择配送地址",
+    "noAddressSelected": "未选择配送地址",
+    "proceedToCheckout": "前往结账",
+    "discount": "优惠折扣（{code}）",
+    "freeShipping": "免运费",
+    "remove": "移除",
+    "memberPromoFallback": "会员优惠",
+    "empty": {
+      "imageAlt": "空购物车",
+      "title": "购物车还是空的",
+      "description": "加入购物车的商品会显示在这里",
+      "exploreProducts": "浏览产品"
+    },
+    "promo": {
+      "title": "会员专属优惠",
+      "description": "点击下方按钮，系统将自动为您的购物车使用最优惠的会员折扣",
+      "applyButton": "使用会员优惠",
+      "applying": "应用中...",
+      "applied": "已使用优惠 ✓",
+      "percentOff": "{value}% 折扣",
+      "amountOff": "减 RM{amount}",
+      "cartNotFound": "找不到购物车",
+      "applyFailed": "使用优惠码失败",
+      "applySuccess": "已成功使用会员优惠！",
+      "removed": "已移除优惠码",
+      "removeFailed": "移除优惠码失败"
+    },
+    "memberPerks": {
+      "title": "会员专属福利",
+      "description": "成为会员即可解锁优惠码，并享有热门商品的专属折扣。",
+      "joinButton": "加入会员"
+    },
+    "premium": {
+      "badge": "尊享会员",
+      "title": "加入 LB Frozen 尊享会员，享更多优惠",
+      "description": "更多折扣与专属福利，只为您准备",
+      "learnMore": "了解更多"
+    },
+    "removeDialog": {
+      "srTitle": "从购物车移除商品",
+      "imageAlt": "从购物车移除",
+      "title": "确定从购物车移除此商品？",
+      "description": "要移除此商品吗？如改变主意，您之后可以重新加入。",
+      "cancel": "不，保留商品"
+    },
+    "clearDialog": {
+      "srTitle": "确认清空购物车",
+      "title": "确定清空购物车？",
+      "description": "确定要从购物车移除全部 {count} 件商品吗？此操作无法撤销。",
+      "clearing": "清除中...",
+      "confirm": "是的，全部清除",
+      "cancel": "取消"
+    },
+    "toast": {
+      "updateQuantityFailed": "更新数量失败",
+      "removeItemFailed": "移除商品失败",
+      "clearSuccess": "已清空购物车",
+      "clearFailed": "清空购物车失败"
+    }
+  },
+  "OrderSummary": {
+    "title": "订单摘要",
+    "subtotalItems": "小计（{count} 件商品）",
+    "savings": "节省",
+    "shipping": "运费",
+    "selectDeliveryArea": "请选择配送地区",
+    "taxes": "税费",
+    "shownAtCheckout": "结账时显示",
+    "estimatedTotal": "预计总额",
+    "processing": "处理中...",
+    "proceedToPayment": "前往付款",
+    "promoCoinHint": "您可以在下一步使用优惠码和积分"
+  },
+  "PWP": {
+    "title": "专属加购优惠",
+    "subtitle": "您的购物车已解锁以下加购优惠。",
+    "outOfStock": "缺货",
+    "adding": "添加中...",
+    "add": "添加",
+    "addFailed": "添加优惠商品失败"
+  },
+  "CheckoutStepper": {
+    "checkout": "结账",
+    "shipping": "配送",
+    "payment": "付款"
+  },
+  "DeliveryArea": {
+    "placeholder": "请选择您的配送地区…",
+    "zoneLabel": "{zone} 区 — {price}"
+  },
+  "AddressDialog": {
+    "editTitle": "编辑配送地址",
+    "addTitle": "添加新配送地址",
+    "firstName": "名字",
+    "firstNamePlaceholder": "伟明",
+    "lastName": "姓氏",
+    "lastNamePlaceholder": "林",
+    "city": "城市",
+    "selectCity": "选择城市",
+    "cities": {
+      "Kuala Lumpur": "吉隆坡",
+      "Penang": "槟城",
+      "Johor Bahru": "新山",
+      "Ipoh": "怡保",
+      "Shah Alam": "莎阿南",
+      "Petaling Jaya": "八打灵再也",
+      "Subang Jaya": "梳邦再也",
+      "Kota Kinabalu": "亚庇",
+      "Kuching": "古晋",
+      "Melaka": "马六甲"
+    },
+    "state": "州属",
+    "selectState": "选择州属",
+    "states": {
+      "Kuala Lumpur": "吉隆坡",
+      "Selangor": "雪兰莪",
+      "Penang": "槟城",
+      "Johor": "柔佛",
+      "Perak": "霹雳",
+      "Sabah": "沙巴",
+      "Sarawak": "砂拉越",
+      "Melaka": "马六甲",
+      "Negeri Sembilan": "森美兰",
+      "Pahang": "彭亨",
+      "Kedah": "吉打",
+      "Kelantan": "吉兰丹",
+      "Terengganu": "登嘉楼",
+      "Perlis": "玻璃市",
+      "Putrajaya": "布城",
+      "Labuan": "纳闽"
+    },
+    "deliveryArea": "配送地区",
+    "selectDeliveryArea": "选择配送地区",
+    "buildingType": "建筑类型",
+    "selectBuildingType": "选择类型",
+    "buildingTypes": {
+      "Apartment": "公寓",
+      "House": "住宅",
+      "Office": "办公室",
+      "Condominium": "高级公寓",
+      "Townhouse": "联排别墅",
+      "Shop": "店铺"
+    },
+    "unitNumber": "单位／楼栋号",
+    "phoneNumber": "电话号码",
+    "zipCode": "邮政编码",
+    "fullAddress": "详细地址",
+    "fullAddressPlaceholder": "例：No 10, Jalan Bukit, Taman Impian, 50050 Kuala Lumpur",
+    "setDefault": "设为默认地址",
+    "saving": "保存中…",
+    "updateButton": "更新地址",
+    "confirmButton": "确认并保存",
+    "newAddress": "新增地址",
+    "toast": {
+      "updated": "地址已更新",
+      "added": "地址已添加",
+      "saveFailed": "保存地址失败，请重试。"
+    }
+  },
+  "CardDialog": {
+    "title": "添加新银行卡",
+    "cardInformation": "银行卡信息",
+    "cancel": "取消",
+    "saving": "保存中…",
+    "saveCard": "保存银行卡",
+    "saveFailed": "保存银行卡失败"
+  },
+  "Checkout": {
+    "loading": "正在加载结账页面…",
+    "shippingAddress": "配送地址",
+    "defaultBadge": "默认",
+    "edit": "编辑",
+    "areaLabel": "地区：{area}",
+    "noAddresses": "尚未添加配送地址",
+    "cartItemsTitle": "购物车中的商品（{count}）",
+    "qty": "数量：{quantity}",
+    "guestForm": {
+      "firstName": "名字 *",
+      "lastName": "姓氏 *",
+      "address1": "地址行 1 *",
+      "address2": "地址行 2",
+      "city": "城市 *",
+      "province": "州属／省份",
+      "deliveryArea": "配送地区 *",
+      "selectDeliveryArea": "请选择配送地区…",
+      "postalCode": "邮政编码 *",
+      "country": "国家 *",
+      "malaysia": "马来西亚",
+      "phone": "电话号码"
+    },
+    "errors": {
+      "zoneUnavailable": "该区域暂无配送选项，请联系客服。",
+      "applyShippingFailed": "无法套用配送方式，请重试。",
+      "missingDeliveryArea": "请添加或更新您的配送地址，并选择巴生谷配送地区。",
+      "requiredFields": "请填写所有必填项。",
+      "setAddressFailed": "设置配送地址失败，请重试。"
+    }
+  },
+  "Payment": {
+    "preparingOrder": "正在准备您的订单…",
+    "processingPayment": "正在处理付款…",
+    "payNow": "立即付款",
+    "contactInfo": "联系信息",
+    "emailAddress": "电邮地址 *",
+    "emailPlaceholder": "your@email.com",
+    "emailHint": "我们会将订单确认发送至此电邮",
+    "paymentMethod": "付款方式",
+    "addNewCard": "添加新银行卡",
+    "guestEnterCard": "请在下方输入银行卡信息以完成付款。",
+    "guestFillBilling": "请先在下方填写账单信息，再继续输入银行卡信息。",
+    "cardFallback": "银行卡",
+    "expires": "有效期至 {month}/{year}",
+    "useDifferentCard": "使用其他银行卡",
+    "noSavedMethods": "暂无已保存的付款方式",
+    "addACard": "添加银行卡",
+    "cardDetails": "银行卡详情",
+    "initializingPayment": "正在初始化安全付款…",
+    "tryAgain": "重试",
+    "saveForFuture": "保存以便下次付款",
+    "securePayment": "安全付款",
+    "billingAddress": "账单地址",
+    "noBillingAddresses": "尚未添加账单地址",
+    "continueToPayment": "继续付款",
+    "orderItemsTitle": "订单商品（{count}）",
+    "payAmount": "支付 RM{amount}",
+    "productFallback": "商品",
+    "countries": {
+      "my": "马来西亚",
+      "sg": "新加坡",
+      "id": "印度尼西亚"
+    },
+    "success": {
+      "iconAlt": "付款成功",
+      "title": "付款成功！",
+      "subtitle": "感谢您的购买，您的订单已成功提交。",
+      "noImage": "暂无图片",
+      "orderId": "订单编号：#ORD-{id}",
+      "total": "总计：{amount}",
+      "saved": "🎉 已节省 {amount}！",
+      "shippingTo": "配送至",
+      "confirmationSent": "订单确认邮件已发送至 <emailTag>{email}</emailTag>",
+      "backToHome": "返回首页",
+      "trackOrder": "追踪订单"
+    },
+    "promo": {
+      "title": "优惠码",
+      "description": "如果您有优惠码，请在此输入。",
+      "placeholder": "输入优惠码",
+      "applying": "正在套用…",
+      "apply": "套用",
+      "applied": "已套用：<codeTag>{code}</codeTag>",
+      "remove": "移除",
+      "enterRequired": "请输入优惠码",
+      "appliedMessage": "已套用优惠码 {code}",
+      "invalid": "优惠码无效",
+      "removeFailed": "移除优惠码失败"
+    },
+    "errors": {
+      "paymentFailed": "付款失败",
+      "paymentNotCompleted": "付款未完成，请重试。",
+      "paymentFailedRetry": "付款失败，请重试。",
+      "initFailed": "初始化付款失败",
+      "requires3ds": "此银行卡需要额外验证，请选择“使用其他银行卡”。",
+      "emailRequired": "请输入您的电邮地址",
+      "billingRequired": "请填写所有必填的账单地址字段"
+    }
+  },
+  "Breadcrumb": {
+    "ariaLabel": "面包屑导航",
+    "home": "首页"
+  },
+  "Auth": {
+    "loading": "加载中...",
+    "login": {
+      "title": "欢迎回来！",
+      "subtitle": "立即登录，选购您保存在购物车中的商品。",
+      "invalidCredentials": "电邮或密码不正确",
+      "emailLabel": "电邮",
+      "emailPlaceholder": "请输入您的电邮",
+      "passwordLabel": "密码",
+      "passwordPlaceholder": "请输入您的密码",
+      "rememberMe": "记住我",
+      "forgotPassword": "忘记密码？",
+      "loggingIn": "正在登录...",
+      "submit": "登录"
+    },
+    "resetPassword": {
+      "strength": {
+        "strong": "强",
+        "medium": "中",
+        "weak": "弱"
+      },
+      "errors": {
+        "sendFailed": "发送重设电邮失败，请重试。",
+        "resetFailed": "重设密码失败，链接可能已过期。"
+      },
+      "checkEmail": {
+        "title": "请查收您的电邮",
+        "description": "我们已将重设密码链接发送至您的电邮地址。"
+      },
+      "backToLogin": "返回登录",
+      "forgot": {
+        "title": "忘记密码？",
+        "description": "请输入您的电邮地址，我们将发送重设密码链接给您。",
+        "emailLabel": "电邮地址",
+        "sending": "发送中...",
+        "submit": "发送重设链接"
+      },
+      "confirm": {
+        "title": "设置新密码",
+        "description": "请设置一个安全的密码，<br></br>这次可别再忘记了哦！",
+        "requirements": {
+          "symbol": "包含 1 个符号",
+          "uppercase": "包含 1 个大写字母",
+          "minLength": "至少 8 个字符",
+          "number": "包含 1 个数字"
+        },
+        "reenterLabel": "再次输入密码",
+        "reenterPlaceholder": "请再次输入您的密码",
+        "processing": "处理中...",
+        "submit": "确认"
+      }
+    },
+    "resetPasswordSuccess": {
+      "illustrationAlt": "重设成功插图",
+      "title": "密码已成功修改",
+      "description": "现在您可以使用新密码<br></br>重新登录。",
+      "cta": "重新登录"
+    },
+    "otp": {
+      "title": "输入一次性验证码",
+      "description": "我们将向您的电邮发送一次性验证码<br></br>以重设密码。",
+      "submit": "登录",
+      "resend": "重新发送验证码"
+    }
+  },
+  "AboutPage": {
+    "breadcrumb": "关于我们",
+    "hero": {
+      "reviewCount": "120+ 条评价",
+      "title": "锁住鲜味，冷冻保存<br></br>为您带来便利",
+      "subtitle": "从朴实的家庭厨房起步，发展为全马值得信赖的冷冻食品供应商——探索我们近三十年来坚持稳定品质、公道价格与可靠供货的品牌故事。",
+      "exploreMenu": "浏览产品",
+      "bookOrder": "预约订购",
+      "bubbles": {
+        "left": "超爱这个！",
+        "center": "太好吃了",
+        "right": "好美味"
+      }
+    },
+    "whyChooseUs": {
+      "eyebrow": "为什么选择我们",
+      "title": "一图了解我们的品质、新鲜度与值得信赖的冷冻食品供应",
+      "cards": {
+        "selection": {
+          "title": "丰富的冷冻海鲜<br></br>产品选择",
+          "description": "从鱼丸、海鲜豆腐、蟹柳到更多品项，满足各种厨房需求。"
+        },
+        "variety": {
+          "title": "25+ 种新鲜优质海鲜选择"
+        },
+        "homeQuality": {
+          "title": "家家户户都负担得起的品质",
+          "description": "提供公道实惠的价格，让家庭与商家随时都能享用优质海鲜。"
+        },
+        "affordable": {
+          "title": "实惠海鲜，信赖品质"
+        }
+      }
+    },
+    "story": {
+      "eyebrow": "我们的故事",
+      "title": "从家庭厨房成长为马来西亚值得信赖的冷冻食品伙伴",
+      "frames": {
+        "f1": "LB Frozen Food Marketing Sdn. Bhd. <highlight>创立于 1996 年，</highlight>源自一家朴实的家族企业。公司从<highlight>手工制作</highlight>家传猪肉丸起步，一步一个脚印打下稳固根基。<highlight>创立初期，</highlight>公司主要供应本地小贩，协助他们为顾客呈献稳定美味的料理。",
+        "f2": "凭着对新鲜度与严格品控的<highlight>坚定承诺，</highlight>LB Frozen Food 在市场上逐步建立了良好口碑。随着客户需求增长，公司不断扩展产品线，<highlight>推出多款自家产品，</highlight>包括腐竹皮、点心与传统本地风味小食。这不仅为顾客带来更多选择，也<highlight>进一步提升了公司的整体竞争力。</highlight>",
+        "f3": "多年来，LB Frozen Food 已从小型家庭作坊发展成为涵盖批发与零售市场的全方位冷冻食品供应商。如今，我们的客户群不仅限于小贩，更遍及<highlight>餐厅、杂货店与迷你市场。</highlight>"
+      },
+      "stats": {
+        "foundedLabel": "创立年份",
+        "founderLabel": "创办人",
+        "headquartersLabel": "总部",
+        "headquartersValue": "吉隆坡 斯里白沙罗",
+        "businessTypeLabel": "业务类型",
+        "businessTypeValue": "批发与零售"
+      }
+    },
+    "whoWeServed": {
+      "eyebrow": "服务对象",
+      "title": "从小贩档口到千家万户，我们的冷冻食品服务全马。",
+      "items": {
+        "hawkers": {
+          "label": "小贩",
+          "description": "即煮食材协助小贩加快出餐速度、减少备料时间，并保持稳定风味。"
+        },
+        "restaurants": {
+          "label": "餐厅",
+          "description": "优质冷冻海鲜与食品食材，支持日常营运、丰富菜单选择，让厨房运作更顺畅。"
+        },
+        "groceryStores": {
+          "label": "杂货店",
+          "description": "品项齐全的冷冻食品，易于进货与销售，切合家庭日常需求。"
+        },
+        "miniMarts": {
+          "label": "迷你市场",
+          "description": "小包装、高周转的冷冻食品选择，最适合追求快捷、实惠又美味餐点的顾客。"
+        }
+      }
+    },
+    "cta": {
+      "title": "准备好品尝与众不同的美味了吗？",
+      "description": "浏览我们完整的冷冻肉丸、点心、腐竹皮与本地风味小食系列——全程保鲜冷冻配送，正合您心意。"
+    }
+  },
+  "FaqPage": {
+    "breadcrumb": "常见问题",
+    "eyebrow": "常见问题",
+    "title": "常见问题解答",
+    "sections": {
+      "general": {
+        "title": "一般问题",
+        "items": {
+          "condition": {
+            "q": "如何确保购买的冷冻食品保持良好状态？",
+            "a": "我们的产品都会储存在严格控温的冷冻仓库中。配送时也会使用特别设计的保温袋，确保产品在运输过程中保持最佳温度。"
+          },
+          "storage": {
+            "q": "产品应该如何保存？",
+            "a": "我们的产品方便储存，只需放入家里的冷冻冰箱即可。"
+          },
+          "outOfStock": {
+            "q": "想买的产品缺货了怎么办？",
+            "a": "请联络我们的客服，我们会在产品补货后通知您。"
+          },
+          "privacy": {
+            "q": "隐私政策是什么？",
+            "a": "我们非常重视您的个人资料安全。所有资料都会经过加密并妥善保存，以防止外泄或被盗取。"
+          },
+          "checkoutError": {
+            "q": "结账时出现错误，怎么确认订单是否成功？",
+            "items": {
+              "i1": "登录账号查看订单状态。",
+              "i2": "成功下单后会收到电子邮件通知。",
+              "i3": "如果银行卡已扣款但订单未确认，请联系银行或客服。"
+            }
+          }
+        }
+      },
+      "payment": {
+        "title": "付款",
+        "items": {
+          "methods": {
+            "q": "接受哪些付款方式？",
+            "intro": "所有付款以马币（MYR）进行，支持：",
+            "items": {
+              "i1": "Visa / MasterCard",
+              "i2": "FPX 网上银行转账（支持所有银行）",
+              "i3": "Touch 'n Go"
+            }
+          },
+          "unsuccessful": {
+            "q": "为什么付款失败？",
+            "intro": "可能原因：",
+            "items": {
+              "i1": "信用卡已过期",
+              "i2": "余额不足或超出信用额度",
+              "i3": "输入资料错误"
+            },
+            "outro": "请确认付款资料正确或联系银行。"
+          }
+        }
+      }
+    }
+  },
+  "ContactPage": {
+    "breadcrumb": "联系我们",
+    "eyebrow": "联系我们",
+    "title": "欢迎联系我们以获取更多资讯。",
+    "toast": {
+      "requiredFields": "请填写您的姓名、电邮和讯息。",
+      "openingEmail": "正在打开您的电邮客户端...",
+      "emailCopied": "电邮地址已复制到剪贴板"
+    },
+    "mailto": {
+      "defaultSubject": "来自 {name} 的新咨询",
+      "name": "姓名：{value}",
+      "email": "电邮：{value}",
+      "phone": "电话：{value}",
+      "orderId": "订单编号：{value}"
+    },
+    "form": {
+      "nameLabel": "姓名",
+      "namePlaceholder": "您的全名",
+      "emailLabel": "电邮",
+      "emailPlaceholder": "you@example.com",
+      "phoneLabel": "您的电话",
+      "phonePlaceholder": "+60",
+      "orderIdLabel": "订单编号",
+      "orderIdPlaceholder": "若您的咨询与订单有关，请填写",
+      "subjectLabel": "主题",
+      "subjectPlaceholder": "请问您想咨询什么？",
+      "messageLabel": "讯息",
+      "messagePlaceholder": "请告诉我们如何协助您",
+      "sending": "发送中...",
+      "submit": "发送讯息"
+    },
+    "hours": {
+      "title": "客服时间",
+      "weekdays": "星期一至星期五",
+      "saturday": "星期六",
+      "sunday": "星期日",
+      "closed": "休息"
+    },
+    "map": {
+      "iframeTitle": "LB Frozen Food 位置",
+      "getDirections": "获取路线"
+    },
+    "cards": {
+      "callWhatsapp": "致电与 WhatsApp",
+      "call": "致电",
+      "emailUs": "发送电邮",
+      "mailApp": "邮件应用",
+      "copyEmail": "复制电邮",
+      "address": "地址"
+    }
+  },
+  "DeliveryPage": {
+    "breadcrumb": "配送详情",
+    "eyebrow": "配送",
+    "title": "配送详情",
+    "items": {
+      "duration": {
+        "q": "配送需要多久？",
+        "items": {
+          "i1": "普通配送：1–3 个工作日（巴生谷订单满 RM150 免运费）",
+          "i2": "高峰期：2–5 个工作日",
+          "i3": "批发配送：1–5 个工作日（订单满 RM500 免运费）"
+        },
+        "outro": "若您的地区不在配送范围内，请联系客服协助安排。"
+      },
+      "unavailable": {
+        "q": "送货时我不在怎么办？",
+        "a": "请确保在所选配送时段有人收货。配送团队将尝试联系您 3 次；若无人接听，货品将退回仓库，重新配送可能需另行收费。"
+      }
+    }
+  },
+  "RefundPage": {
+    "breadcrumb": "退款政策",
+    "eyebrow": "退换货",
+    "title": "退款政策",
+    "items": {
+      "cancel": {
+        "q": "可以取消订单吗？",
+        "a": "可以，订单确认后 2 小时内可取消。请发送电邮说明取消原因；经审核批准后，相同金额将以商店余额（Store Credit）退回至您的账户。"
+      },
+      "return": {
+        "q": "可以退货吗？",
+        "a": "商品签收后一般情况下不接受退货。请在收货时检查商品；若产品有损坏或过期，请联系我们的客服处理。"
+      },
+      "exchange": {
+        "q": "收到后才发现买错商品，可以换货吗？",
+        "a": "很抱歉，商品售出后恕不更换。请在结账前仔细确认订单内容。"
+      },
+      "cashRefund": {
+        "q": "可以现金退款吗？",
+        "a": "除另有说明外，订单不提供现金退款。"
+      },
+      "defective": {
+        "q": "收到错误或损坏商品怎么办？",
+        "intro": "以下情况不属于产品损坏：",
+        "items": {
+          "i1": "图片与实物轻微色差",
+          "i2": "尺寸轻微误差",
+          "i3": "小裂痕或轻微变形",
+          "i4": "人为使用不当导致的损坏"
+        },
+        "outro": "若不属于以上情况，请拍下问题商品并联系客服。若确认商品损坏或发错，我们将为您更换商品或提供抵用券。"
+      }
+    }
+  },
+  "HelpPage": {
+    "breadcrumb": "个人资料与设置",
+    "title": "帮助与支持",
+    "subtitle": "获取有关订单或 LB Frozen Food 相关事宜的协助",
+    "emailCard": {
+      "title": "需要帮助？给我们发送电邮",
+      "description": "有任何疑问？欢迎留言，我们将在 24 小时内回复。",
+      "cta": "发送电邮"
+    },
+    "callCard": {
+      "title": "更喜欢通话？欢迎致电我们",
+      "description": "我们的客服热线服务时间为星期一至五 9AM–6PM（GMT+7）。",
+      "cta": "立即致电"
+    },
+    "faq": {
+      "title": "您遇到哪一类问题？",
+      "subtitle": "查找可能对您有帮助的常见问题解答。",
+      "searchPlaceholder": "搜索常见问题分类",
+      "viewAll": "查看全部",
+      "categories": {
+        "account": {
+          "title": "账户",
+          "description": "账单、安全、访问权限及更多账户管理功能。"
+        },
+        "orders": {
+          "title": "订单",
+          "description": "下单、追踪、取消订单及订单记录管理。"
+        },
+        "shipping": {
+          "title": "运费与配送",
+          "description": "配送方式、预计送达时间及物流追踪详情。"
+        },
+        "payment": {
+          "title": "付款与账单",
+          "description": "支持的付款方式、付款失败处理及退款流程。"
+        },
+        "returns": {
+          "title": "退换货",
+          "description": "了解退换货政策、流程及退款时效，方便日后参考。"
+        },
+        "technical": {
+          "title": "技术支持",
+          "description": "有关应用程序、网站及登录故障排除的常见问题。"
+        }
+      }
+    }
+  },
+  "WishlistPage": {
+    "title": "我的收藏",
+    "itemCount": "{count} 件商品",
+    "clearAll": "全部清除",
+    "emptyTitle": "您的收藏夹还是空的",
+    "emptySubtitle": "开始收藏您喜爱的商品，方便随时查看。",
+    "emptySubtitleHint": "点击任意商品上的心形图标即可加入收藏。",
+    "browseProducts": "浏览产品",
+    "percentOff": "立减 {discount}%",
+    "noImage": "暂无图片",
+    "addToCart": "加入购物车",
+    "continueShopping": "继续购物",
+    "clearDialog": {
+      "srTitle": "清空收藏确认",
+      "title": "确定要清空收藏夹吗？",
+      "description": "确定要移除收藏夹中的全部 {count} 件商品吗？此操作无法撤销。",
+      "clearing": "正在清除...",
+      "confirm": "是的，全部清除",
+      "cancel": "取消"
+    }
   }
 }

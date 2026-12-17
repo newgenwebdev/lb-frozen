@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
   Dialog,
   DialogContent,
@@ -60,6 +61,8 @@ export function AddAddressDialog({
   editAddress,
   children 
 }: AddAddressDialogProps) {
+  const t = useTranslations("AddressDialog");
+  const tDeliveryArea = useTranslations("DeliveryArea");
   const { showToast } = useToast();
 
   // Unified open/close handling so the dialog reliably closes after submit in
@@ -150,18 +153,18 @@ export function AddAddressDialog({
           addressId: editAddress.id,
           address: addressPayload,
         });
-        showToast("Address updated successfully", "success");
+        showToast(t("toast.updated"), "success");
       } else {
         // Add new address
         await addAddressMutation.mutateAsync(addressPayload);
-        showToast("Address added successfully", "success");
+        showToast(t("toast.added"), "success");
       }
 
       onSuccess?.();
       setDialogOpen(false);
     } catch (error) {
       console.error("Failed to save address:", error);
-      showToast("Failed to save address. Please try again.", "error");
+      showToast(t("toast.saveFailed"), "error");
     }
   };
 
@@ -169,7 +172,7 @@ export function AddAddressDialog({
     <DialogContent className="max-w-[95vw] lg:max-w-225 w-full max-h-[90vh] overflow-y-auto">
       <DialogHeader>
         <DialogTitle className="text-xl lg:text-2xl font-bold">
-          {editAddress ? "Edit delivery address" : "Add new delivery address"}
+          {editAddress ? t("editTitle") : t("addTitle")}
         </DialogTitle>
       </DialogHeader>
 
@@ -178,11 +181,11 @@ export function AddAddressDialog({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-4">
           <div className="space-y-2">
             <Label htmlFor="first_name" className="text-xs lg:text-sm font-medium">
-              First name
+              {t("firstName")}
             </Label>
             <Input
               id="first_name"
-              placeholder="Ahmad"
+              placeholder={t("firstNamePlaceholder")}
               {...register("first_name")}
               className="h-10 lg:h-12 px-3 py-2 text-sm lg:text-base"
             />
@@ -192,11 +195,11 @@ export function AddAddressDialog({
           </div>
           <div className="space-y-2">
             <Label htmlFor="last_name" className="text-xs lg:text-sm font-medium">
-              Last name
+              {t("lastName")}
             </Label>
             <Input
               id="last_name"
-              placeholder="Fauzi"
+              placeholder={t("lastNamePlaceholder")}
               {...register("last_name")}
               className="h-10 lg:h-12 px-3 py-2 text-sm lg:text-base"
             />
@@ -210,7 +213,7 @@ export function AddAddressDialog({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-4">
           <div className="space-y-2">
             <Label htmlFor="city" className="text-xs lg:text-sm font-medium">
-              City
+              {t("city")}
             </Label>
             <Controller
               name="city"
@@ -218,19 +221,19 @@ export function AddAddressDialog({
               render={({ field }) => (
                 <Select value={field.value} onValueChange={field.onChange}>
                   <SelectTrigger className="h-10! lg:h-12! w-full px-3! py-2! text-sm lg:text-base">
-                    <SelectValue placeholder="Select city" />
+                    <SelectValue placeholder={t("selectCity")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="Kuala Lumpur">Kuala Lumpur</SelectItem>
-                    <SelectItem value="Penang">Penang</SelectItem>
-                    <SelectItem value="Johor Bahru">Johor Bahru</SelectItem>
-                    <SelectItem value="Ipoh">Ipoh</SelectItem>
-                    <SelectItem value="Shah Alam">Shah Alam</SelectItem>
-                    <SelectItem value="Petaling Jaya">Petaling Jaya</SelectItem>
-                    <SelectItem value="Subang Jaya">Subang Jaya</SelectItem>
-                    <SelectItem value="Kota Kinabalu">Kota Kinabalu</SelectItem>
-                    <SelectItem value="Kuching">Kuching</SelectItem>
-                    <SelectItem value="Melaka">Melaka</SelectItem>
+                    <SelectItem value="Kuala Lumpur">{t("cities.Kuala Lumpur")}</SelectItem>
+                    <SelectItem value="Penang">{t("cities.Penang")}</SelectItem>
+                    <SelectItem value="Johor Bahru">{t("cities.Johor Bahru")}</SelectItem>
+                    <SelectItem value="Ipoh">{t("cities.Ipoh")}</SelectItem>
+                    <SelectItem value="Shah Alam">{t("cities.Shah Alam")}</SelectItem>
+                    <SelectItem value="Petaling Jaya">{t("cities.Petaling Jaya")}</SelectItem>
+                    <SelectItem value="Subang Jaya">{t("cities.Subang Jaya")}</SelectItem>
+                    <SelectItem value="Kota Kinabalu">{t("cities.Kota Kinabalu")}</SelectItem>
+                    <SelectItem value="Kuching">{t("cities.Kuching")}</SelectItem>
+                    <SelectItem value="Melaka">{t("cities.Melaka")}</SelectItem>
                   </SelectContent>
                 </Select>
               )}
@@ -241,7 +244,7 @@ export function AddAddressDialog({
           </div>
           <div className="space-y-2">
             <Label htmlFor="province" className="text-xs lg:text-sm font-medium">
-              State
+              {t("state")}
             </Label>
             <Controller
               name="province"
@@ -249,25 +252,25 @@ export function AddAddressDialog({
               render={({ field }) => (
                 <Select value={field.value} onValueChange={field.onChange}>
                   <SelectTrigger className="h-10! lg:h-12! w-full px-3! py-2! text-sm lg:text-base">
-                    <SelectValue placeholder="Select state" />
+                    <SelectValue placeholder={t("selectState")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="Kuala Lumpur">Kuala Lumpur</SelectItem>
-                    <SelectItem value="Selangor">Selangor</SelectItem>
-                    <SelectItem value="Penang">Penang</SelectItem>
-                    <SelectItem value="Johor">Johor</SelectItem>
-                    <SelectItem value="Perak">Perak</SelectItem>
-                    <SelectItem value="Sabah">Sabah</SelectItem>
-                    <SelectItem value="Sarawak">Sarawak</SelectItem>
-                    <SelectItem value="Melaka">Melaka</SelectItem>
-                    <SelectItem value="Negeri Sembilan">Negeri Sembilan</SelectItem>
-                    <SelectItem value="Pahang">Pahang</SelectItem>
-                    <SelectItem value="Kedah">Kedah</SelectItem>
-                    <SelectItem value="Kelantan">Kelantan</SelectItem>
-                    <SelectItem value="Terengganu">Terengganu</SelectItem>
-                    <SelectItem value="Perlis">Perlis</SelectItem>
-                    <SelectItem value="Putrajaya">Putrajaya</SelectItem>
-                    <SelectItem value="Labuan">Labuan</SelectItem>
+                    <SelectItem value="Kuala Lumpur">{t("states.Kuala Lumpur")}</SelectItem>
+                    <SelectItem value="Selangor">{t("states.Selangor")}</SelectItem>
+                    <SelectItem value="Penang">{t("states.Penang")}</SelectItem>
+                    <SelectItem value="Johor">{t("states.Johor")}</SelectItem>
+                    <SelectItem value="Perak">{t("states.Perak")}</SelectItem>
+                    <SelectItem value="Sabah">{t("states.Sabah")}</SelectItem>
+                    <SelectItem value="Sarawak">{t("states.Sarawak")}</SelectItem>
+                    <SelectItem value="Melaka">{t("states.Melaka")}</SelectItem>
+                    <SelectItem value="Negeri Sembilan">{t("states.Negeri Sembilan")}</SelectItem>
+                    <SelectItem value="Pahang">{t("states.Pahang")}</SelectItem>
+                    <SelectItem value="Kedah">{t("states.Kedah")}</SelectItem>
+                    <SelectItem value="Kelantan">{t("states.Kelantan")}</SelectItem>
+                    <SelectItem value="Terengganu">{t("states.Terengganu")}</SelectItem>
+                    <SelectItem value="Perlis">{t("states.Perlis")}</SelectItem>
+                    <SelectItem value="Putrajaya">{t("states.Putrajaya")}</SelectItem>
+                    <SelectItem value="Labuan">{t("states.Labuan")}</SelectItem>
                   </SelectContent>
                 </Select>
               )}
@@ -281,7 +284,7 @@ export function AddAddressDialog({
         {/* Delivery Area */}
         <div className="space-y-2">
           <Label htmlFor="area" className="text-xs lg:text-sm font-medium">
-            Delivery area
+            {t("deliveryArea")}
           </Label>
           <Controller
             name="area"
@@ -289,23 +292,23 @@ export function AddAddressDialog({
             render={({ field }) => (
               <Select value={field.value || ""} onValueChange={field.onChange}>
                 <SelectTrigger className="h-10! lg:h-12! w-full px-3! py-2! text-sm lg:text-base">
-                  <SelectValue placeholder="Select delivery area" />
+                  <SelectValue placeholder={t("selectDeliveryArea")} />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
-                    <SelectLabel>Zone A — RM18.00</SelectLabel>
+                    <SelectLabel>{tDeliveryArea("zoneLabel", { zone: "A", price: "RM18.00" })}</SelectLabel>
                     {DELIVERY_AREAS.filter((a) => a.zone === "A").map((a) => (
                       <SelectItem key={a.name} value={a.name}>{a.name}</SelectItem>
                     ))}
                   </SelectGroup>
                   <SelectGroup>
-                    <SelectLabel>Zone B — RM20.00</SelectLabel>
+                    <SelectLabel>{tDeliveryArea("zoneLabel", { zone: "B", price: "RM20.00" })}</SelectLabel>
                     {DELIVERY_AREAS.filter((a) => a.zone === "B").map((a) => (
                       <SelectItem key={a.name} value={a.name}>{a.name}</SelectItem>
                     ))}
                   </SelectGroup>
                   <SelectGroup>
-                    <SelectLabel>Zone C — RM23.00</SelectLabel>
+                    <SelectLabel>{tDeliveryArea("zoneLabel", { zone: "C", price: "RM23.00" })}</SelectLabel>
                     {DELIVERY_AREAS.filter((a) => a.zone === "C").map((a) => (
                       <SelectItem key={a.name} value={a.name}>{a.name}</SelectItem>
                     ))}
@@ -323,7 +326,7 @@ export function AddAddressDialog({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-4">
           <div className="space-y-2">
             <Label htmlFor="company" className="text-xs lg:text-sm font-medium">
-              Building type
+              {t("buildingType")}
             </Label>
             <Controller
               name="company"
@@ -331,15 +334,15 @@ export function AddAddressDialog({
               render={({ field }) => (
                 <Select value={field.value || ""} onValueChange={field.onChange}>
                   <SelectTrigger className="h-10! lg:h-12! w-full px-3! py-2! text-sm lg:text-base">
-                    <SelectValue placeholder="Select type" />
+                    <SelectValue placeholder={t("selectBuildingType")} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="Apartment">Apartment</SelectItem>
-                    <SelectItem value="House">House</SelectItem>
-                    <SelectItem value="Office">Office</SelectItem>
-                    <SelectItem value="Condominium">Condominium</SelectItem>
-                    <SelectItem value="Townhouse">Townhouse</SelectItem>
-                    <SelectItem value="Shop">Shop</SelectItem>
+                    <SelectItem value="Apartment">{t("buildingTypes.Apartment")}</SelectItem>
+                    <SelectItem value="House">{t("buildingTypes.House")}</SelectItem>
+                    <SelectItem value="Office">{t("buildingTypes.Office")}</SelectItem>
+                    <SelectItem value="Condominium">{t("buildingTypes.Condominium")}</SelectItem>
+                    <SelectItem value="Townhouse">{t("buildingTypes.Townhouse")}</SelectItem>
+                    <SelectItem value="Shop">{t("buildingTypes.Shop")}</SelectItem>
                   </SelectContent>
                 </Select>
               )}
@@ -347,7 +350,7 @@ export function AddAddressDialog({
           </div>
           <div className="space-y-2">
             <Label htmlFor="address_2" className="text-xs lg:text-sm font-medium">
-              Unit/Building number
+              {t("unitNumber")}
             </Label>
             <Input
               id="address_2"
@@ -362,7 +365,7 @@ export function AddAddressDialog({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-4">
           <div className="space-y-2">
             <Label htmlFor="phone" className="text-xs lg:text-sm font-medium">
-              Phone number
+              {t("phoneNumber")}
             </Label>
             <div className="flex gap-2">
               <div className="flex items-center gap-2 px-2 lg:px-3 border rounded-xs bg-lb-paper h-10 lg:h-12">
@@ -382,7 +385,7 @@ export function AddAddressDialog({
           </div>
           <div className="space-y-2">
             <Label htmlFor="postal_code" className="text-xs lg:text-sm font-medium">
-              Zip Code
+              {t("zipCode")}
             </Label>
             <Input
               id="postal_code"
@@ -399,11 +402,11 @@ export function AddAddressDialog({
         {/* Full Address */}
         <div className="space-y-2">
           <Label htmlFor="address_1" className="text-xs lg:text-sm font-medium">
-            Full address
+            {t("fullAddress")}
           </Label>
           <Textarea
             id="address_1"
-            placeholder="No 10, Jalan Bukit, Taman Impian, 50050 Kuala Lumpur, Malaysia"
+            placeholder={t("fullAddressPlaceholder")}
             {...register("address_1")}
             className="min-h-24 lg:min-h-30 resize-none text-sm lg:text-base"
           />
@@ -427,7 +430,7 @@ export function AddAddressDialog({
               )}
             />
             <Label htmlFor="default-address" className="text-sm lg:text-base font-medium cursor-pointer">
-              Set as default address
+              {t("setDefault")}
             </Label>
           </div>
           <Button
@@ -438,7 +441,7 @@ export function AddAddressDialog({
             onClick={handleSubmit(onSubmit)}
             disabled={isSubmitting}
           >
-            {isSubmitting ? "Saving..." : (editAddress ? "Update address" : "Confirm and save")}
+            {isSubmitting ? t("saving") : (editAddress ? t("updateButton") : t("confirmButton"))}
           </Button>
         </div>
       </div>
@@ -451,7 +454,7 @@ export function AddAddressDialog({
         <DialogTrigger asChild>
           {children || (
             <button className="text-lb-cold font-medium hover:text-lb-cold flex items-center gap-1 text-sm lg:text-base">
-              <span className="text-xl">+</span> New address
+              <span className="text-xl">+</span> {t("newAddress")}
             </button>
           )}
         </DialogTrigger>

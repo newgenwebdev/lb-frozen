@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useCartContext } from "@/lib/CartContext";
 import { useAuthContext } from "@/lib/AuthContext";
@@ -18,6 +19,8 @@ interface RemoveItemData {
 }
 
 export default function CartPage() {
+  const t = useTranslations("Cart");
+  const tSummary = useTranslations("OrderSummary");
   const router = useRouter();
   const { cart, loading, updateItem, removeItem, refreshCart } = useCartContext();
   const { customer, isAuthenticated } = useAuthContext();
@@ -38,7 +41,7 @@ export default function CartPage() {
   useEffect(() => {
     if (cart?.metadata?.applied_membership_promo_id) {
       setAppliedPromo({
-        code: cart.metadata.applied_membership_promo_name || 'MEMBER PROMO',
+        code: cart.metadata.applied_membership_promo_name || t("memberPromoFallback"),
         type: cart.metadata.applied_membership_promo_type || 'percentage',
         value: cart.metadata.applied_membership_promo_value || 0,
         discount: cart.metadata.applied_membership_promo_discount || 0,
@@ -54,7 +57,7 @@ export default function CartPage() {
       await updateItem(itemId, newQuantity);
     } catch (error) {
       console.error("Failed to update quantity:", error);
-      showToast("Failed to update quantity", "error");
+      showToast(t("toast.updateQuantityFailed"), "error");
     }
   };
 
@@ -65,7 +68,7 @@ export default function CartPage() {
       setItemToRemove(null);
     } catch (error) {
       console.error("Failed to remove item:", error);
-      showToast("Failed to remove item", "error");
+      showToast(t("toast.removeItemFailed"), "error");
     }
   };
 
@@ -82,10 +85,10 @@ export default function CartPage() {
         await removeItem(item.id);
       }
       setClearAllDialogOpen(false);
-      showToast("Cart cleared successfully", "success");
+      showToast(t("toast.clearSuccess"), "success");
     } catch (error) {
       console.error("Failed to clear cart:", error);
-      showToast("Failed to clear cart", "error");
+      showToast(t("toast.clearFailed"), "error");
     } finally {
       setClearingAll(false);
     }
@@ -93,7 +96,7 @@ export default function CartPage() {
 
   const applyPromo = async () => {
     if (!cart?.id) {
-      setPromoError('Cart not found');
+      setPromoError(t("promo.cartNotFound"));
       return;
     }
     
@@ -129,24 +132,24 @@ export default function CartPage() {
       const data = await response.json();
       
       if (!response.ok || !data.success) {
-        setPromoError(data.message || 'Failed to apply promo');
+        setPromoError(data.message || t("promo.applyFailed"));
         return;
       }
       
       const promo = data.cart?.metadata;
       setAppliedPromo({
-        code: promo?.applied_membership_promo_name || 'MEMBER PROMO',
+        code: promo?.applied_membership_promo_name || t("memberPromoFallback"),
         type: promo?.applied_membership_promo_type || 'percentage',
         value: promo?.applied_membership_promo_value || 0,
         discount: promo?.applied_membership_promo_discount || 0,
       });
-      showToast('Membership promo applied successfully!', 'success');
+      showToast(t("promo.applySuccess"), 'success');
       
       // Refresh cart to get updated totals
       await refreshCart();
     } catch (error) {
       console.error('Apply promo error:', error);
-      setPromoError('Failed to apply promo');
+      setPromoError(t("promo.applyFailed"));
     } finally {
       setApplyingPromo(false);
     }
@@ -185,16 +188,16 @@ export default function CartPage() {
       
       if (response.ok && data.success) {
         setAppliedPromo(null);
-        showToast('Promo code removed', 'info');
+        showToast(t("promo.removed"), 'info');
         
         // Refresh cart to get updated totals
         await refreshCart();
       } else {
-        showToast(data.message || 'Failed to remove promo', 'error');
+        showToast(data.message || t("promo.removeFailed"), 'error');
       }
     } catch (error) {
       console.error('Remove promo error:', error);
-      showToast('Failed to remove promo', 'error');
+      showToast(t("promo.removeFailed"), 'error');
     }
   };
 
@@ -205,7 +208,7 @@ export default function CartPage() {
       <div className="flex items-center justify-center min-h-100">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-lb-panel mx-auto mb-4"></div>
-          <p className="text-lb-muted">Loading cart...</p>
+          <p className="text-lb-muted">{t("loading")}</p>
         </div>
       </div>
     );
@@ -235,14 +238,14 @@ export default function CartPage() {
       <div className="relative mx-auto px-4 lg:px-0 lg:pr-6 pt-4 pb-12 lg:pb-16">
         <div className="flex items-center align-middle justify-between mb-6 lg:mb-8 lg:ml-10 lg:mr-8">
           <h1 className="text-xl lg:text-3xl font-bold text-lb-navy">
-            Your cart ({cartItems.length} items)
+            {t("title", { count: cartItems.length })}
           </h1>
           {cartItems.length > 0 && (
             <button 
               className="text-sm lg:text-base text-red-600 font-medium hover:text-red-700 transition-colors"
               onClick={() => setClearAllDialogOpen(true)}
             >
-              Clear all
+              {t("clearAll")}
             </button>
           )}
           <div className=""></div>
@@ -254,18 +257,18 @@ export default function CartPage() {
             <div className="lg:col-span-2 lg:border lg:border-lb-line flex flex-col items-center justify-center py-16 lg:py-24">
               <Image
                 src="/illustration-cart-empty.png"
-                alt="Empty cart"
+                alt={t("empty.imageAlt")}
                 width={200}
                 height={200}
                 className="mb-6"
               />
-              <h2 className="text-xl lg:text-2xl font-bold text-lb-navy mb-2">No products yet</h2>
-              <p className="text-lb-muted mb-6">Added products will appear here</p>
+              <h2 className="text-xl lg:text-2xl font-bold text-lb-navy mb-2">{t("empty.title")}</h2>
+              <p className="text-lb-muted mb-6">{t("empty.description")}</p>
               <button
                 onClick={() => router.push("/")}
                 className="border border-lb-line text-lb-muted px-6 py-2.5 rounded-xs hover:bg-lb-paper transition-colors font-medium"
               >
-                Explore products
+                {t("empty.exploreProducts")}
               </button>
             </div>
 
@@ -282,7 +285,7 @@ export default function CartPage() {
                       </svg>
                     </div>
                     <div className="flex-1">
-                      <p className="font-medium text-lb-navy">Shipping to</p>
+                      <p className="font-medium text-lb-navy">{t("shippingTo")}</p>
                       <p className="text-sm text-lb-muted">
                         {(() => {
                           const defaultAddress = customer.addresses.find(a => a.is_default_shipping) || customer.addresses[0];
@@ -291,7 +294,7 @@ export default function CartPage() {
                             defaultAddress.province,
                             defaultAddress.address_1
                           ].filter(Boolean);
-                          return parts.join(", ") || "Select delivery address";
+                          return parts.join(", ") || t("selectDeliveryAddress");
                         })()}
                       </p>
                     </div>
@@ -305,16 +308,16 @@ export default function CartPage() {
 
                 {/* Order Summary */}
                 <div className={isAuthenticated && customer?.addresses && customer.addresses.length > 0 ? "" : "pt-0"}>
-                  <h3 className="font-semibold text-lb-navy mb-4">Order summary</h3>
+                  <h3 className="font-semibold text-lb-navy mb-4">{tSummary("title")}</h3>
                   
                   <div className="space-y-3 text-sm">
                     <div className="flex justify-between">
-                      <span className="text-lb-muted">Subtotal (0 items)</span>
+                      <span className="text-lb-muted">{tSummary("subtotalItems", { count: 0 })}</span>
                       <span className="font-medium">RM0.00</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-lb-muted flex items-center gap-1">
-                        Savings
+                        {tSummary("savings")}
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <circle cx="12" cy="12" r="10" strokeWidth={1.5} />
                           <path strokeLinecap="round" strokeWidth={1.5} d="M12 16v-4m0-4h.01" />
@@ -325,14 +328,14 @@ export default function CartPage() {
                     {/* HIDDEN_SHIPPING: see other HIDDEN_SHIPPING blocks in this file. */}
                     {false && (
                       <div className="flex justify-between border-t border-lb-line pt-3">
-                        <span className="text-lb-muted">Shipping</span>
+                        <span className="text-lb-muted">{tSummary("shipping")}</span>
                         <span className="font-medium text-green-600">RM0</span>
                       </div>
                     )}
                   </div>
 
                   <div className="flex justify-between items-center mt-4 pt-4 border-t border-lb-line">
-                    <span className="font-semibold text-lb-navy">Estimated total</span>
+                    <span className="font-semibold text-lb-navy">{tSummary("estimatedTotal")}</span>
                     <span className="text-xl font-bold text-lb-panel">RM0.00</span>
                   </div>
 
@@ -340,7 +343,7 @@ export default function CartPage() {
                     disabled
                     className="w-full mt-4 py-3.5 rounded-xs font-medium text-white bg-lb-red opacity-50 cursor-not-allowed"
                   >
-                    Proceed to Checkout
+                    {t("proceedToCheckout")}
                   </button>
 
                   <p className="text-xs text-lb-muted text-center mt-3 flex items-center justify-center gap-1">
@@ -348,7 +351,7 @@ export default function CartPage() {
                       <circle cx="12" cy="12" r="10" strokeWidth={1.5} />
                       <path strokeLinecap="round" strokeWidth={1.5} d="M12 16v-4m0-4h.01" />
                     </svg>
-                    You can apply promo code and coin on the next step
+                    {tSummary("promoCoinHint")}
                   </p>
                 </div>
 
@@ -360,12 +363,12 @@ export default function CartPage() {
                     </svg>
                   </div>
                   <span className="inline-block bg-yellow-400 text-yellow-900 text-xs font-semibold px-3 py-1 rounded-xs mb-2">
-                    Premium member
+                    {t("premium.badge")}
                   </span>
-                  <h4 className="font-semibold mb-1">Save more with LB Frozen Premium</h4>
-                  <p className="text-sm text-white/80 mb-3">More discount, more benefits, just for you</p>
+                  <h4 className="font-semibold mb-1">{t("premium.title")}</h4>
+                  <p className="text-sm text-white/80 mb-3">{t("premium.description")}</p>
                   <button className="bg-white text-lb-navy px-4 py-2 rounded-xs text-sm font-medium hover:bg-lb-paper transition-colors">
-                    Learn more
+                    {t("premium.learnMore")}
                   </button>
                 </div>
               </div>
@@ -404,7 +407,7 @@ export default function CartPage() {
                             className="object-contain"
                           />
                         ) : (
-                          <div className="text-lb-steel text-xs lg:text-sm">No Image</div>
+                          <div className="text-lb-steel text-xs lg:text-sm">{t("noImage")}</div>
                         )}
                       </div>
 
@@ -437,7 +440,7 @@ export default function CartPage() {
                             )}
                             {isBulkPrice && (
                               <div className="text-[10px] lg:text-xs text-green-700 font-medium">
-                                Wholesale price
+                                {t("wholesalePrice")}
                               </div>
                             )}
                           </div>
@@ -518,7 +521,7 @@ export default function CartPage() {
                     <div className="flex-1">
                       <div className="flex items-center justify-between">
                         <h3 className="font-semibold text-lb-navy">
-                          Shipping to
+                          {t("shippingTo")}
                         </h3>
                         <svg
                           className={`w-5 h-5 text-lb-steel transition-transform ${
@@ -544,7 +547,7 @@ export default function CartPage() {
                             defaultAddress.province,
                             defaultAddress.address_1
                           ].filter(Boolean);
-                          return parts.join(", ") || "No address selected";
+                          return parts.join(", ") || t("noAddressSelected");
                         })()}
                       </p>
                     </div>
@@ -555,16 +558,16 @@ export default function CartPage() {
               {/* Promo Code Section - Members Only */}
               {isAuthenticated ? (
                 <div className="bg-lb-paper rounded-xs p-4 mb-4">
-                  <h3 className="font-semibold text-lb-navy mb-3">Member Exclusive Promo</h3>
+                  <h3 className="font-semibold text-lb-navy mb-3">{t("promo.title")}</h3>
                   <p className="text-sm text-lb-muted mb-3">
-                    Click below to automatically apply the best available membership promo to your cart
+                    {t("promo.description")}
                   </p>
                   <button
                     onClick={applyPromo}
                     disabled={applyingPromo || appliedPromo}
                     className="w-full px-6 py-2.5 bg-lb-panel text-white rounded-xs font-medium hover:bg-lb-navy-deep disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                   >
-                    {applyingPromo ? 'Applying...' : appliedPromo ? 'Promo Applied ✓' : 'Apply Member Promo'}
+                    {applyingPromo ? t("promo.applying") : appliedPromo ? t("promo.applied") : t("promo.applyButton")}
                   </button>
                   {promoError && (
                     <p className="text-red-500 text-sm mt-2">{promoError}</p>
@@ -576,8 +579,8 @@ export default function CartPage() {
                           <p className="text-green-800 font-medium">{appliedPromo.code}</p>
                           <p className="text-green-600 text-sm">
                             {appliedPromo.type === 'percentage'
-                              ? `${appliedPromo.value}% off`
-                              : `RM${(appliedPromo.value / 100).toFixed(2)} off`
+                              ? t("promo.percentOff", { value: appliedPromo.value })
+                              : t("promo.amountOff", { amount: (appliedPromo.value / 100).toFixed(2) })
                             }
                           </p>
                         </div>
@@ -585,7 +588,7 @@ export default function CartPage() {
                           onClick={removePromo}
                           className="text-red-500 hover:text-red-700 text-sm font-medium"
                         >
-                          Remove
+                          {t("remove")}
                         </button>
                       </div>
                     </div>
@@ -600,15 +603,15 @@ export default function CartPage() {
                       </svg>
                     </div>
                     <div className="flex-1">
-                      <h3 className="font-semibold text-lb-panel mb-1">Exclusive Member Perks</h3>
+                      <h3 className="font-semibold text-lb-panel mb-1">{t("memberPerks.title")}</h3>
                       <p className="text-lb-cold text-sm mb-3">
-                        Join our membership to unlock promo codes and special discounts on your favorite products.
+                        {t("memberPerks.description")}
                       </p>
                       <button
                         onClick={() => router.push('/login?redirect=/cart')}
                         className="inline-flex items-center gap-2 bg-lb-panel text-white px-4 py-2 rounded-xs text-sm font-medium hover:bg-lb-navy-deep transition-colors"
                       >
-                        Join Membership
+                        {t("memberPerks.joinButton")}
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                         </svg>
@@ -627,19 +630,19 @@ export default function CartPage() {
               {/* Order Summary */}
               <div className="bg-white rounded-xs p-6">
                 <h3 className="font-bold text-lb-navy text-lg mb-6">
-                  Order summary
+                  {tSummary("title")}
                 </h3>
 
                 <div className="space-y-4 mb-4">
                   <div className="flex justify-between text-lb-muted">
-                    <span>Subtotal ({cartItems.length} items)</span>
+                    <span>{tSummary("subtotalItems", { count: cartItems.length })}</span>
                     <span className="font-medium">RM{(subtotal / 100).toFixed(2)}</span>
                   </div>
 
                   {appliedPromo && discountAmount > 0 && (
                     <div className="flex justify-between text-green-600">
                       <span>
-                        Discount ({appliedPromo.code})
+                        {t("discount", { code: appliedPromo.code })}
                       </span>
                       <span className="font-medium">-RM{(discountAmount / 100).toFixed(2)}</span>
                     </div>
@@ -651,9 +654,9 @@ export default function CartPage() {
                       so no shipping cost is shown. Restore by flipping the flag. */}
                   {false && (
                     <div className="flex justify-between text-lb-muted">
-                      <span>Shipping</span>
+                      <span>{tSummary("shipping")}</span>
                       <span className="font-medium text-green-600">
-                        Free
+                        {t("freeShipping")}
                       </span>
                     </div>
                   )}
@@ -662,7 +665,7 @@ export default function CartPage() {
                 <div className="border-t border-dotted border-lb-line pt-4 mb-6">
                   <div className="flex justify-between items-center">
                     <span className="text-lb-muted font-semibold">
-                      Estimated total
+                      {tSummary("estimatedTotal")}
                     </span>
                     <span className="text-2xl font-bold text-lb-panel">
                       RM{(total / 100).toFixed(2)}
@@ -680,7 +683,7 @@ export default function CartPage() {
                     background: "#E8453C",
                   }}
                 >
-                  Proceed to Checkout
+                  {t("proceedToCheckout")}
                 </button>
 
                 <div className="flex items-start gap-2 text-xs text-lb-muted">
@@ -696,7 +699,7 @@ export default function CartPage() {
                     />
                   </svg>
                   <span>
-                    You can apply promo code and coin on the next step
+                    {tSummary("promoCoinHint")}
                   </span>
                 </div>
               </div>
@@ -712,16 +715,16 @@ export default function CartPage() {
             >
               <div className="relative z-10">
                 <div className="inline-block bg-yellow-400 text-lb-navy text-xs font-bold px-3 py-1 rounded-xs mb-3">
-                  Premium member
+                  {t("premium.badge")}
                 </div>
                 <h4 className="text-white font-bold text-lg mb-1">
-                  Save more with LB Frozen Premium
+                  {t("premium.title")}
                 </h4>
                 <p className="text-white/80 text-sm mb-4">
-                  More discount, more benefits, just for you
+                  {t("premium.description")}
                 </p>
                 <button className="bg-white text-lb-navy px-6 py-2 rounded-xs text-sm font-semibold hover:bg-lb-paper transition-colors">
-                  Learn more
+                  {t("premium.learnMore")}
                 </button>
               </div>
 
@@ -737,7 +740,7 @@ export default function CartPage() {
       {/* Remove Item Dialog */}
       <Dialog open={removeDialogOpen} onOpenChange={setRemoveDialogOpen}>
         <DialogContent className="sm:max-w-md p-6 rounded-xs">
-          <DialogTitle className="sr-only">Remove item from cart</DialogTitle>
+          <DialogTitle className="sr-only">{t("removeDialog.srTitle")}</DialogTitle>
           <div className="flex flex-col items-center text-center">
             {/* Close Button */}
             <button
@@ -753,7 +756,7 @@ export default function CartPage() {
             <div className="mb-6">
               <Image
                 src="/illustration-remove-cart.png"
-                alt="Remove from cart"
+                alt={t("removeDialog.imageAlt")}
                 width={200}
                 height={160}
                 className="mx-auto"
@@ -761,9 +764,9 @@ export default function CartPage() {
             </div>
 
             {/* Title */}
-            <h2 className="text-2xl font-bold text-lb-navy mb-2">Remove item from cart?</h2>
+            <h2 className="text-2xl font-bold text-lb-navy mb-2">{t("removeDialog.title")}</h2>
             <p className="text-lb-muted mb-6">
-              Remove this item? You can add it again later if you change your mind.
+              {t("removeDialog.description")}
             </p>
 
             {/* Product Info */}
@@ -779,7 +782,7 @@ export default function CartPage() {
                       className="object-contain"
                     />
                   ) : (
-                    <div className="text-lb-steel text-xs">No Image</div>
+                    <div className="text-lb-steel text-xs">{t("noImage")}</div>
                   )}
                 </div>
                 <div className="text-left">
@@ -795,13 +798,13 @@ export default function CartPage() {
                 onClick={() => itemToRemove && handleRemoveItem(itemToRemove.id)}
                 className="w-full py-3.5 rounded-xs font-medium text-white bg-lb-red hover:bg-lb-red-dark transition-colors"
               >
-                Remove
+                {t("remove")}
               </button>
               <button
                 onClick={() => setRemoveDialogOpen(false)}
                 className="w-full py-3.5 rounded-xs font-medium text-lb-muted border border-lb-line hover:bg-lb-paper transition-colors"
               >
-                No, keep this
+                {t("removeDialog.cancel")}
               </button>
             </div>
           </div>
@@ -811,7 +814,7 @@ export default function CartPage() {
       {/* Clear All Confirmation Dialog */}
       <Dialog open={clearAllDialogOpen} onOpenChange={setClearAllDialogOpen}>
         <DialogContent className="sm:max-w-md p-0 rounded-xs overflow-hidden">
-          <DialogTitle className="sr-only">Clear cart confirmation</DialogTitle>
+          <DialogTitle className="sr-only">{t("clearDialog.srTitle")}</DialogTitle>
           <button
             onClick={() => setClearAllDialogOpen(false)}
             className="absolute right-4 top-4 text-lb-steel hover:text-lb-muted z-10"
@@ -829,9 +832,9 @@ export default function CartPage() {
               </svg>
             </div>
 
-            <h2 className="text-xl font-bold text-lb-navy mb-2">Clear your cart?</h2>
+            <h2 className="text-xl font-bold text-lb-navy mb-2">{t("clearDialog.title")}</h2>
             <p className="text-lb-muted mb-6">
-              Are you sure you want to remove all {cartItems.length} items from your cart? This action cannot be undone.
+              {t("clearDialog.description", { count: cartItems.length })}
             </p>
 
             <div className="space-y-3">
@@ -843,10 +846,10 @@ export default function CartPage() {
                 {clearingAll ? (
                   <>
                     <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
-                    Clearing...
+                    {t("clearDialog.clearing")}
                   </>
                 ) : (
-                  "Yes, clear all"
+                  t("clearDialog.confirm")
                 )}
               </button>
               <button
@@ -854,7 +857,7 @@ export default function CartPage() {
                 disabled={clearingAll}
                 className="w-full py-3.5 rounded-xs font-medium text-lb-muted border border-lb-line hover:bg-lb-paper transition-colors disabled:opacity-50"
               >
-                Cancel
+                {t("clearDialog.cancel")}
               </button>
             </div>
           </div>

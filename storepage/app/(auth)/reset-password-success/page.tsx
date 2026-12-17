@@ -2,10 +2,12 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import Button from "@/components/shared/Button";
 import Navbar from "@/components/layout/Navbar";
 
 export default function ResetPasswordSuccessPage() {
+  const t = useTranslations("Auth.resetPasswordSuccess");
   const router = useRouter();
 
   const handleLogin = () => {
@@ -22,7 +24,7 @@ export default function ResetPasswordSuccessPage() {
           <div className="mb-8 flex justify-center">
             <Image
               src="/illustration-1-resetpassword-success.png"
-              alt="Success Illustration"
+              alt={t("illustrationAlt")}
               width={250}
               height={250}
               priority
@@ -31,18 +33,16 @@ export default function ResetPasswordSuccessPage() {
 
           {/* Title */}
           <h1 className="text-3xl font-semibold text-lb-navy mb-4">
-            Successfully changed
+            {t("title")}
           </h1>
 
           {/* Description */}
           <p className="text-base text-lb-muted mb-8">
-            Now you can log in again with your
-            <br />
-            new password.
+            {t.rich("description", { br: () => <br /> })}
           </p>
 
           {/* Login Button */}
-          <Button onClick={handleLogin}>Log in again</Button>
+          <Button onClick={handleLogin}>{t("cta")}</Button>
         </div>
       </div>
     </div>

@@ -2,6 +2,7 @@
 
 import { useState, useRef, useImperativeHandle, forwardRef } from "react";
 import { X, Upload, Image as ImageIcon, Loader2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { uploadFiles } from "@/lib/api/uploads";
 
 interface MediaFile {
@@ -24,6 +25,7 @@ interface MediaUploaderProps {
 
 const MediaUploader = forwardRef<MediaUploaderRef, MediaUploaderProps>(
   ({ onMediaChange, maxFiles = 5, maxSizeMB = 10 }, ref) => {
+    const t = useTranslations("Uploader");
     const [mediaFiles, setMediaFiles] = useState<MediaFile[]>([]);
     const [uploading, setUploading] = useState(false);
     const fileInputRef = useRef<HTMLInputElement>(null);
@@ -56,7 +58,7 @@ const MediaUploader = forwardRef<MediaUploaderRef, MediaUploaderProps>(
 
       // Check total files limit
       if (mediaFiles.length + files.length > maxFiles) {
-        alert(`Maximum ${maxFiles} photos allowed`);
+        alert(t("maxFilesAlert", { maxFiles }));
         return;
       }
 
@@ -65,14 +67,14 @@ const MediaUploader = forwardRef<MediaUploaderRef, MediaUploaderProps>(
       for (const file of files) {
         // Check file type - only images
         if (!file.type.startsWith("image/")) {
-          alert(`File ${file.name} is not a valid image`);
+          alert(t("invalidImageAlert", { fileName: file.name }));
           continue;
         }
 
         // Check file size
         const fileSizeMB = file.size / (1024 * 1024);
         if (fileSizeMB > maxSizeMB) {
-          alert(`File ${file.name} is too large. Max size: ${maxSizeMB}MB`);
+          alert(t("fileTooLargeAlert", { fileName: file.name, maxSizeMB }));
           continue;
         }
 
@@ -118,10 +120,10 @@ const MediaUploader = forwardRef<MediaUploaderRef, MediaUploaderProps>(
             className="flex items-center gap-2 px-4 py-2 text-sm border border-lb-line rounded-xs hover:bg-lb-paper disabled:opacity-50 disabled:cursor-not-allowed transition"
           >
             <Upload className="w-4 h-4" />
-            Add Photos ({mediaFiles.length}/{maxFiles})
+            {t("addPhotos", { current: mediaFiles.length, max: maxFiles })}
           </button>
           <p className="text-xs text-lb-muted mt-1">
-            Max {maxFiles} photos, {maxSizeMB}MB each. Photos will be uploaded when you submit.
+            {t("hint", { maxFiles, maxSizeMB })}
           </p>
         </div>
 
@@ -136,7 +138,7 @@ const MediaUploader = forwardRef<MediaUploaderRef, MediaUploaderProps>(
                 {/* Preview */}
                 <img
                   src={media.preview}
-                  alt="Preview"
+                  alt={t("previewAlt")}
                   className="w-full h-full object-cover"
                 />
 
@@ -171,7 +173,7 @@ const MediaUploader = forwardRef<MediaUploaderRef, MediaUploaderProps>(
         {uploading && (
           <p className="text-sm text-lb-muted flex items-center gap-2">
             <Loader2 className="w-4 h-4 animate-spin" />
-            Uploading {mediaFiles.length} photo{mediaFiles.length > 1 ? "s" : ""}...
+            {t("uploading", { count: mediaFiles.length })}
           </p>
         )}
       </div>

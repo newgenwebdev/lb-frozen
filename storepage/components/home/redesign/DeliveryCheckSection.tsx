@@ -74,7 +74,7 @@ function ZonePrice({
   zone: ZoneKey;
   livePrices: Partial<Record<ZoneKey, number>>;
   isLoading: boolean;
-  t: ReturnType<typeof useTranslations>;
+  t: ReturnType<typeof useTranslations<"HomeRedesign.deliveryCheck">>;
   className?: string;
 }) {
   const { amountCents, state } = resolveZonePrice(zone, livePrices, isLoading);

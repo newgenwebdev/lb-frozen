@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useAuthContext } from '@/lib/AuthContext';
 import { CUSTOMER_ROLES } from '@/lib/api/types';
 
@@ -40,6 +41,7 @@ export default function PriceDisplay({
   size = 'md',
 }: PriceDisplayProps) {
   const { role, canSeeBulkPrices, canSeeVIPPrices, isAuthenticated } = useAuthContext();
+  const t = useTranslations('Price');
 
   // Determine which price to show based on role
   const getDisplayPrice = (): number => {
@@ -102,7 +104,7 @@ export default function PriceDisplay({
 
         {discountPercent > 0 && (
           <span className={`${classes.badge} bg-lb-red text-white rounded-full font-semibold`}>
-            {discountPercent}% OFF
+            {t('percentOff', { percent: discountPercent })}
           </span>
         )}
       </div>
@@ -117,9 +119,9 @@ export default function PriceDisplay({
                 ? 'bg-lb-sky/40 text-lb-panel'
                 : 'bg-lb-paper text-lb-navy'
           }`}>
-            {role === CUSTOMER_ROLES.VIP && '⭐ VIP Price'}
-            {role === CUSTOMER_ROLES.BULK && '📦 Bulk Price'}
-            {role === CUSTOMER_ROLES.SUPPLIER && '🏭 Supplier Price'}
+            {role === CUSTOMER_ROLES.VIP && t('vipPriceBadge')}
+            {role === CUSTOMER_ROLES.BULK && t('bulkPriceBadge')}
+            {role === CUSTOMER_ROLES.SUPPLIER && t('supplierPriceBadge')}
           </span>
         </div>
       )}
@@ -128,12 +130,12 @@ export default function PriceDisplay({
       {showAllPrices && isAuthenticated && (
         <div className="mt-2 text-xs text-lb-muted space-y-0.5">
           <div className="flex justify-between">
-            <span>Retail:</span>
+            <span>{t('retailLabel')}</span>
             <span>{formatPrice(retailPrice)}</span>
           </div>
           {canSeeBulkPrices && bulkPrice && (
             <div className="flex justify-between">
-              <span>Bulk:</span>
+              <span>{t('bulkLabel')}</span>
               <span className={role === CUSTOMER_ROLES.BULK ? 'font-semibold text-lb-cold' : ''}>
                 {formatPrice(bulkPrice)}
               </span>
@@ -141,7 +143,7 @@ export default function PriceDisplay({
           )}
           {canSeeVIPPrices && vipPrice && (
             <div className="flex justify-between">
-              <span>VIP:</span>
+              <span>{t('vipLabel')}</span>
               <span className={role === CUSTOMER_ROLES.VIP ? 'font-semibold text-amber-600' : ''}>
                 {formatPrice(vipPrice)}
               </span>

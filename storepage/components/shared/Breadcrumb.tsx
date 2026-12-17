@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 
 export type BreadcrumbItem = {
   label: string;
@@ -11,8 +12,11 @@ type BreadcrumbProps = {
 };
 
 export default function Breadcrumb({ items, className }: BreadcrumbProps) {
+  const t = useTranslations("Breadcrumb");
+
   return (
-    <div
+    <nav
+      aria-label={t("ariaLabel")}
       className={
         className ??
         "flex items-center gap-2 text-xs sm:text-sm text-lb-muted mb-4 sm:mb-8"
@@ -35,6 +39,6 @@ export default function Breadcrumb({ items, className }: BreadcrumbProps) {
           </span>
         );
       })}
-    </div>
+    </nav>
   );
 }

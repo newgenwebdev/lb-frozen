@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { Fish, UtensilsCrossed, ShoppingCart, Store } from "lucide-react";
 import ProtectedNavbar from "@/components/layout/ProtectedNavbar";
 import SiteFooter from "@/components/shared/SiteFooter";
@@ -10,63 +11,48 @@ import Breadcrumb from "@/components/shared/Breadcrumb";
 
 const storyFrames = [
   {
+    id: "f1" as const,
     image: "/food5.jpg",
     backdrop: "single" as const,
-    paragraph: (
-      <>
-        LB Frozen Food Marketing Sdn. Bhd. was{" "}
-        <span className="font-semibold text-lb-navy">
-          established in 1996,
-        </span>{" "}
-        originating from a humble family-run business. It began with the{" "}
-        <span className="font-semibold text-lb-navy">handmade production</span>{" "}
-        of homemade pork meatballs, gradually building a strong foundation step
-        by step.{" "}
-        <span className="font-semibold text-lb-navy">In its early days,</span>{" "}
-        the company mainly supplied local hawkers, helping them deliver
-        consistent and delicious food to their customers.
-      </>
-    ),
   },
   {
+    id: "f2" as const,
     image: "/food6.jpg",
     backdrop: "stacked" as const,
-    paragraph: (
-      <>
-        With a{" "}
-        <span className="font-semibold text-lb-navy">strong commitment</span>{" "}
-        to freshness and strict quality control, LB Frozen Food steadily built
-        a solid reputation in the market. As customer demand grew, the company
-        continuously expanded its product range,{" "}
-        <span className="font-semibold text-lb-navy">
-          introducing a variety of in-house products
-        </span>{" "}
-        such as beancurd sheets, dim sum, and traditional local delicacies.
-        This expansion not only provided customers with more choices but also{" "}
-        <span className="font-semibold text-lb-navy">
-          strengthened the company&apos;s overall competitiveness.
-        </span>
-      </>
-    ),
   },
   {
+    id: "f3" as const,
     image: "/food7.jpg",
     backdrop: "stacked" as const,
-    paragraph: (
-      <>
-        Over the years, LB Frozen Food has evolved from a small home-based
-        operation into a comprehensive frozen food supplier, serving both
-        wholesale and retail markets. Today, its customer base extends beyond
-        hawkers to include{" "}
-        <span className="font-semibold text-lb-navy">
-          restaurants, grocery stores, and mini marts.
-        </span>
-      </>
-    ),
+  },
+];
+
+const whoWeServedItems = [
+  {
+    id: "hawkers" as const,
+    Icon: Fish,
+    iconColor: "text-lb-panel",
+  },
+  {
+    id: "restaurants" as const,
+    Icon: UtensilsCrossed,
+    iconColor: "text-lb-red",
+  },
+  {
+    id: "groceryStores" as const,
+    Icon: ShoppingCart,
+    iconColor: "text-lb-panel",
+  },
+  {
+    id: "miniMarts" as const,
+    Icon: Store,
+    iconColor: "text-lb-red",
   },
 ];
 
 export default function AboutUsPage() {
+  const t = useTranslations("AboutPage");
+  const tBreadcrumb = useTranslations("Breadcrumb");
   const storyRef = useRef<HTMLDivElement>(null);
   const [storyFrame, setStoryFrame] = useState(0);
 
@@ -107,8 +93,8 @@ export default function AboutUsPage() {
         <Breadcrumb
           className="flex items-center gap-2 text-xs sm:text-sm text-lb-muted"
           items={[
-            { label: "Home", href: "/" },
-            { label: "About Us" },
+            { label: tBreadcrumb("home"), href: "/" },
+            { label: t("breadcrumb") },
           ]}
         />
       </div>
@@ -134,7 +120,7 @@ export default function AboutUsPage() {
                 </div>
               ))}
             </div>
-            <span className="text-sm font-medium text-lb-muted">120+ Review</span>
+            <span className="text-sm font-medium text-lb-muted">{t("hero.reviewCount")}</span>
             <div className="flex items-center gap-0.5 text-amber-400">
               {[0, 1, 2, 3, 4].map((i) => (
                 <svg key={i} className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
@@ -147,16 +133,12 @@ export default function AboutUsPage() {
 
           {/* Heading */}
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-lb-navy mb-6 leading-[1.1] tracking-tight">
-            Fresh Taste, Frozen for
-            <br />
-            Your Convenience
+            {t.rich("hero.title", { br: () => <br /> })}
           </h1>
 
           {/* Subtitle */}
           <p className="text-lb-muted text-sm lg:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
-            From a humble family kitchen to a trusted frozen food supplier
-            across Malaysia — discover the story behind nearly three decades of
-            consistent quality, fair pricing, and reliable supply.
+            {t("hero.subtitle")}
           </p>
 
           {/* CTA Buttons */}
@@ -165,7 +147,7 @@ export default function AboutUsPage() {
               href="/products"
               className="inline-flex items-center justify-center gap-2 bg-lb-red text-white px-6 py-3 rounded-xs font-semibold hover:bg-lb-red-dark transition-colors text-sm lg:text-base"
             >
-              Explore Menu
+              {t("hero.exploreMenu")}
               <svg
                 className="w-4 h-4"
                 fill="none"
@@ -184,7 +166,7 @@ export default function AboutUsPage() {
               href="/contact-us"
               className="inline-flex items-center justify-center gap-2 bg-white border border-lb-line text-lb-navy px-6 py-3 rounded-xs font-semibold hover:bg-lb-paper transition-colors text-sm lg:text-base"
             >
-              Book Order
+              {t("hero.bookOrder")}
               <svg
                 className="w-4 h-4"
                 fill="none"
@@ -217,7 +199,7 @@ export default function AboutUsPage() {
                 </div>
                 <div className="absolute -right-6 lg:-right-8 top-6 lg:top-8 bg-white shadow-md rounded-xs px-3 py-1.5 flex items-center gap-1.5 whitespace-nowrap">
                   <span className="text-xs font-medium text-lb-navy">
-                    Love this!
+                    {t("hero.bubbles.left")}
                   </span>
                   <span className="text-sm">🦐</span>
                 </div>
@@ -238,7 +220,7 @@ export default function AboutUsPage() {
                 </div>
                 <div className="absolute -right-2 top-8 lg:top-10 bg-white shadow-md rounded-xs px-3 py-1.5 flex items-center gap-1.5 whitespace-nowrap">
                   <span className="text-xs font-medium text-lb-navy">
-                    So delicious
+                    {t("hero.bubbles.center")}
                   </span>
                   <span className="text-sm">🦀</span>
                 </div>
@@ -259,7 +241,7 @@ export default function AboutUsPage() {
                 </div>
                 <div className="absolute -left-6 lg:-left-8 top-6 lg:top-8 bg-white shadow-md rounded-xs px-3 py-1.5 flex items-center gap-1.5 whitespace-nowrap">
                   <span className="text-xs font-medium text-lb-navy">
-                    Yummyyy
+                    {t("hero.bubbles.right")}
                   </span>
                   <span className="text-sm">🐟</span>
                 </div>
@@ -274,11 +256,10 @@ export default function AboutUsPage() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-8 lg:mb-12">
             <span className="inline-block text-lb-red text-xs lg:text-sm font-bold tracking-wider uppercase mb-3">
-              Why Choose Us
+              {t("whyChooseUs.eyebrow")}
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-lb-navy max-w-3xl mx-auto leading-tight tracking-tight">
-              Quick facts that highlight our quality, freshness, and trusted
-              frozen supply
+              {t("whyChooseUs.title")}
             </h2>
           </div>
 
@@ -336,13 +317,10 @@ export default function AboutUsPage() {
 
               <div className="relative z-10">
                 <h3 className="text-xl lg:text-2xl font-bold text-white mb-3 leading-tight">
-                  Wide Frozen Seafood
-                  <br />
-                  Selection
+                  {t.rich("whyChooseUs.cards.selection.title", { br: () => <br /> })}
                 </h3>
                 <p className="text-white/85 text-sm max-w-[16rem] leading-relaxed">
-                  From fish balls, seafood tofu, crab sticks, and more — ready
-                  for every kitchen need.
+                  {t("whyChooseUs.cards.selection.description")}
                 </p>
               </div>
 
@@ -392,7 +370,7 @@ export default function AboutUsPage() {
             {/* Card 2: 25+ variety (blue) */}
             <div className="bg-lb-panel rounded-xs p-6 lg:p-8 min-h-[150px] lg:min-h-[230px] flex items-start">
               <h3 className="text-xl lg:text-2xl font-bold text-white leading-tight tracking-tight">
-                25+ A variety of fresh and quality seafood
+                {t("whyChooseUs.cards.variety.title")}
               </h3>
             </div>
 
@@ -407,11 +385,10 @@ export default function AboutUsPage() {
               <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/30 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-6 lg:p-8 z-10">
                 <h3 className="text-xl lg:text-2xl font-bold text-white mb-2 leading-tight">
-                  Affordable Quality for Every Home
+                  {t("whyChooseUs.cards.homeQuality.title")}
                 </h3>
                 <p className="text-white/90 text-sm leading-relaxed">
-                  Providing fair pricing so families and businesses can enjoy
-                  seafood anytime.
+                  {t("whyChooseUs.cards.homeQuality.description")}
                 </p>
               </div>
             </div>
@@ -419,7 +396,7 @@ export default function AboutUsPage() {
             {/* Card 4: Affordable (gray) */}
             <div className="bg-lb-paper rounded-xs p-6 lg:p-8 min-h-[150px] lg:min-h-[230px] flex items-start lg:col-start-2 lg:row-start-2">
               <h3 className="text-xl lg:text-2xl font-bold text-lb-navy leading-tight tracking-tight">
-                Affordable Seafood, Trusted Quality
+                {t("whyChooseUs.cards.affordable.title")}
               </h3>
             </div>
           </div>
@@ -430,11 +407,10 @@ export default function AboutUsPage() {
       <div className="lg:hidden bg-white py-12 px-4">
         <div className="max-w-md mx-auto">
           <span className="inline-block text-lb-red text-xs font-bold tracking-wider uppercase mb-3">
-            Our Story
+            {t("story.eyebrow")}
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold text-lb-navy mb-8 leading-[1.15] tracking-tight">
-            From a family kitchen to Malaysia&apos;s trusted frozen food
-            partner
+            {t("story.title")}
           </h2>
 
           <div className="space-y-12">
@@ -472,7 +448,11 @@ export default function AboutUsPage() {
                   </div>
                 </div>
                 <p className="text-sm text-lb-muted leading-relaxed">
-                  {frame.paragraph}
+                  {t.rich(`story.frames.${frame.id}`, {
+                    highlight: (chunks) => (
+                      <span className="font-semibold text-lb-navy">{chunks}</span>
+                    ),
+                  })}
                 </p>
               </div>
             ))}
@@ -482,25 +462,25 @@ export default function AboutUsPage() {
           <div className="mt-12">
             <dl className="divide-y divide-lb-line">
               <div className="flex items-center justify-between py-4">
-                <dt className="text-sm text-lb-muted">Founded</dt>
+                <dt className="text-sm text-lb-muted">{t("story.stats.foundedLabel")}</dt>
                 <dd className="text-sm font-bold text-lb-navy">1996</dd>
               </div>
               <div className="flex items-center justify-between py-4">
-                <dt className="text-sm text-lb-muted">Founder</dt>
+                <dt className="text-sm text-lb-muted">{t("story.stats.founderLabel")}</dt>
                 <dd className="text-sm font-bold text-lb-navy">
                   Liaw Meng Lay
                 </dd>
               </div>
               <div className="flex items-center justify-between py-4">
-                <dt className="text-sm text-lb-muted">Headquarters</dt>
+                <dt className="text-sm text-lb-muted">{t("story.stats.headquartersLabel")}</dt>
                 <dd className="text-sm font-bold text-lb-navy">
-                  Sri Damansara, Kuala Lumpur
+                  {t("story.stats.headquartersValue")}
                 </dd>
               </div>
               <div className="flex items-center justify-between py-4">
-                <dt className="text-sm text-lb-muted">Business Type</dt>
+                <dt className="text-sm text-lb-muted">{t("story.stats.businessTypeLabel")}</dt>
                 <dd className="text-sm font-bold text-lb-navy">
-                  Wholesale & Retail
+                  {t("story.stats.businessTypeValue")}
                 </dd>
               </div>
             </dl>
@@ -550,23 +530,26 @@ export default function AboutUsPage() {
               {/* Left column: heading (static) + animated paragraph */}
               <div>
                 <span className="inline-block text-lb-red text-xs lg:text-sm font-bold tracking-wider uppercase mb-3">
-                  Our Story
+                  {t("story.eyebrow")}
                 </span>
                 <h2 className="text-2xl sm:text-3xl lg:text-[2.25rem] font-bold text-lb-navy mb-5 leading-[1.15] tracking-tight">
-                  From a family kitchen to Malaysia&apos;s trusted frozen food
-                  partner
+                  {t("story.title")}
                 </h2>
                 <div className="relative min-h-[200px] lg:min-h-[180px]">
                   {storyFrames.map((frame, i) => (
                     <p
-                      key={i}
+                      key={frame.id}
                       className={`absolute inset-0 text-sm text-lb-muted leading-relaxed transition-opacity duration-500 ${
                         storyFrame === i
                           ? "opacity-100"
                           : "opacity-0 pointer-events-none"
                       }`}
                     >
-                      {frame.paragraph}
+                      {t.rich(`story.frames.${frame.id}`, {
+                        highlight: (chunks) => (
+                          <span className="font-semibold text-lb-navy">{chunks}</span>
+                        ),
+                      })}
                     </p>
                   ))}
                 </div>
@@ -632,25 +615,25 @@ export default function AboutUsPage() {
               <div>
                 <dl className="divide-y divide-lb-line">
                   <div className="flex items-center justify-between py-4">
-                    <dt className="text-sm text-lb-muted">Founded</dt>
+                    <dt className="text-sm text-lb-muted">{t("story.stats.foundedLabel")}</dt>
                     <dd className="text-sm font-bold text-lb-navy">1996</dd>
                   </div>
                   <div className="flex items-center justify-between py-4">
-                    <dt className="text-sm text-lb-muted">Founder</dt>
+                    <dt className="text-sm text-lb-muted">{t("story.stats.founderLabel")}</dt>
                     <dd className="text-sm font-bold text-lb-navy">
                       Liaw Meng Lay
                     </dd>
                   </div>
                   <div className="flex items-center justify-between py-4">
-                    <dt className="text-sm text-lb-muted">Headquarters</dt>
+                    <dt className="text-sm text-lb-muted">{t("story.stats.headquartersLabel")}</dt>
                     <dd className="text-sm font-bold text-lb-navy">
-                      Sri Damansara, Kuala Lumpur
+                      {t("story.stats.headquartersValue")}
                     </dd>
                   </div>
                   <div className="flex items-center justify-between py-4">
-                    <dt className="text-sm text-lb-muted">Business Type</dt>
+                    <dt className="text-sm text-lb-muted">{t("story.stats.businessTypeLabel")}</dt>
                     <dd className="text-sm font-bold text-lb-navy">
-                      Wholesale & Retail
+                      {t("story.stats.businessTypeValue")}
                     </dd>
                   </div>
                 </dl>
@@ -696,46 +679,17 @@ export default function AboutUsPage() {
         <div className="max-w-7xl mx-auto px-4 lg:px-6">
           <div className="text-center mb-8 lg:mb-12">
             <span className="inline-block text-lb-red text-xs lg:text-sm font-bold tracking-wider uppercase mb-3">
-              Who We Served
+              {t("whoWeServed.eyebrow")}
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-lb-navy max-w-3xl mx-auto leading-tight tracking-tight">
-              From hawker stalls to homes, our frozen food serves Malaysia.
+              {t("whoWeServed.title")}
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
-            {[
-              {
-                label: "Hawkers",
-                description:
-                  "Ready-to-cook products that help hawkers serve faster, reduce prep time, and maintain consistent taste.",
-                Icon: Fish,
-                iconColor: "text-lb-panel",
-              },
-              {
-                label: "Restaurants",
-                description:
-                  "Quality frozen seafood and food products made to support daily operations, menu variety, and smooth kitchen flow.",
-                Icon: UtensilsCrossed,
-                iconColor: "text-lb-red",
-              },
-              {
-                label: "Grocery Stores",
-                description:
-                  "A wide selection of frozen food products that are easy to stock, easy to sell, and suitable for family needs.",
-                Icon: ShoppingCart,
-                iconColor: "text-lb-panel",
-              },
-              {
-                label: "Mini Marts",
-                description:
-                  "Compact, fast-moving frozen food options perfect for customers looking for quick, affordable, and tasty meals.",
-                Icon: Store,
-                iconColor: "text-lb-red",
-              },
-            ].map(({ label, description, Icon, iconColor }) => (
+            {whoWeServedItems.map(({ id, Icon, iconColor }) => (
               <div
-                key={label}
+                key={id}
                 className="bg-lb-paper rounded-xs lg:rounded-xs p-6 lg:p-8 hover:shadow-md transition-shadow"
               >
                 <Icon
@@ -743,10 +697,10 @@ export default function AboutUsPage() {
                   strokeWidth={1.75}
                 />
                 <h3 className="text-base lg:text-lg font-bold text-lb-navy mb-2">
-                  {label}
+                  {t(`whoWeServed.items.${id}.label`)}
                 </h3>
                 <p className="text-xs lg:text-sm text-lb-muted leading-relaxed">
-                  {description}
+                  {t(`whoWeServed.items.${id}.description`)}
                 </p>
               </div>
             ))}
@@ -759,19 +713,17 @@ export default function AboutUsPage() {
         <div className="max-w-7xl mx-auto px-4 lg:px-6">
           <div className="bg-lb-panel rounded-xs lg:rounded-xs p-8 lg:p-16 text-center text-white">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-3 leading-tight tracking-tight">
-              Ready to taste the difference?
+              {t("cta.title")}
             </h2>
             <p className="text-white/90 text-sm lg:text-base mb-7 max-w-xl mx-auto leading-relaxed">
-              Browse our full selection of frozen meatballs, dim sum, beancurd
-              sheets, and local delicacies — delivered fresh and frozen, just
-              the way you like it.
+              {t("cta.description")}
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
                 href="/products"
                 className="inline-flex items-center justify-center gap-2 bg-white text-lb-navy px-6 lg:px-8 py-3 rounded-xs font-semibold hover:bg-lb-paper transition-colors text-sm lg:text-base"
               >
-                Explore Menu
+                {t("hero.exploreMenu")}
                 <svg
                   className="w-4 h-4"
                   fill="none"
@@ -790,7 +742,7 @@ export default function AboutUsPage() {
                 href="/contact-us"
                 className="inline-flex items-center justify-center gap-2 bg-white/15 backdrop-blur-sm border border-white/30 text-white px-6 lg:px-8 py-3 rounded-xs font-semibold hover:bg-white/25 transition-colors text-sm lg:text-base"
               >
-                Book Order
+                {t("hero.bookOrder")}
                 <svg
                   className="w-4 h-4"
                   fill="none"

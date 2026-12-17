@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useCallback, useState, useRef } from "react";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
@@ -45,6 +46,7 @@ function StripePaymentForm({
   setIsProcessing: (processing: boolean) => void;
   saveCard: boolean;
 }) {
+  const t = useTranslations("Payment");
   const stripe = useStripe();
   const elements = useElements();
 
@@ -69,7 +71,7 @@ function StripePaymentForm({
       });
 
       if (stripeError) {
-        onError(stripeError.message || "Payment failed");
+        onError(stripeError.message || t("errors.paymentFailed"));
         setIsProcessing(false);
         return;
       }
@@ -86,11 +88,11 @@ function StripePaymentForm({
         }
       } else {
         console.error("Unexpected payment status:", paymentIntent?.status);
-        onError("Payment was not completed. Please try again.");
+        onError(t("errors.paymentNotCompleted"));
       }
     } catch (err: any) {
       console.error("Payment error:", err);
-      onError(err.message || "Payment failed. Please try again.");
+      onError(err.message || t("errors.paymentFailedRetry"));
     } finally {
       setIsProcessing(false);
     }
@@ -119,10 +121,10 @@ function StripePaymentForm({
               <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
               <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
             </svg>
-            Processing Payment...
+            {t("processingPayment")}
           </span>
         ) : (
-          "Pay Now"
+          t("payNow")
         )}
       </button>
     </form>
@@ -130,6 +132,10 @@ function StripePaymentForm({
 }
 
 export default function PaymentPage() {
+  const t = useTranslations("Payment");
+  const tCheckout = useTranslations("Checkout");
+  const tNavbar = useTranslations("Navbar");
+  const tHome = useTranslations("Home");
   const router = useRouter();
   const queryClient = useQueryClient();
   const { customer, loading: authLoading } = useAuthContext();
@@ -257,7 +263,7 @@ export default function PaymentPage() {
       setPaymentCollectionId(pcId);
     } catch (error: any) {
       console.error("Failed to initialize payment:", error);
-      setPaymentError(error.message || "Failed to initialize payment");
+      setPaymentError(error.message || t("errors.initFailed"));
     } finally {
       setInitializingStripe(false);
     }
@@ -303,8 +309,8 @@ export default function PaymentPage() {
 
   // Get customer name for display
   const customerName = customer
-    ? [customer.first_name, customer.last_name].filter(Boolean).join(" ") || "User"
-    : "Guest";
+    ? [customer.first_name, customer.last_name].filter(Boolean).join(" ") || tNavbar("user")
+    : tNavbar("guest");
 
   // Get customer addresses for billing
   const addresses = customer?.addresses || customer?.shipping_addresses || [];
@@ -451,7 +457,7 @@ export default function PaymentPage() {
               display_id: orderResult.order.display_id || 0,
               email: customer?.email || '',
               items: cart?.items.map(item => ({
-                title: item.title || (item as any).product_title || 'Product',
+                title: item.title || (item as any).product_title || t("productFallback"),
                 thumbnail: item.thumbnail || null,
                 quantity: item.quantity,
                 total: item.total,
@@ -468,13 +474,13 @@ export default function PaymentPage() {
           }
         } else if (result.requiresAction && result.clientSecret) {
           // 3D Secure required - need to handle this
-          setPaymentError("This card requires additional authentication. Please use 'Use a different card' option.");
+          setPaymentError(t("errors.requires3ds"));
         } else {
-          setPaymentError(result.error || "Payment was not completed. Please try again.");
+          setPaymentError(result.error || t("errors.paymentNotCompleted"));
         }
       } catch (error: any) {
         console.error("Payment failed:", error);
-        setPaymentError(error.message || "Payment failed. Please try again.");
+        setPaymentError(error.message || t("errors.paymentFailedRetry"));
       } finally {
         setIsProcessingPayment(false);
       }
@@ -499,7 +505,7 @@ export default function PaymentPage() {
   const handleApplyPromo = async () => {
     const code = (promoCode || "").trim();
     if (!code) {
-      setPromoStatus({ type: "error", message: "Please enter a promo code" });
+      setPromoStatus({ type: "error", message: t("promo.enterRequired") });
       return;
     }
     setApplyingPromo(true);
@@ -508,10 +514,10 @@ export default function PaymentPage() {
       await applyCoupon(code);
       await queryClient.invalidateQueries({ queryKey: ["cart"] });
       resetStripeSessionForNewTotal();
-      setPromoStatus({ type: "success", message: `Promo code ${code.toUpperCase()} applied` });
+      setPromoStatus({ type: "success", message: t("promo.appliedMessage", { code: code.toUpperCase() }) });
       setPromoCode("");
     } catch (error: any) {
-      setPromoStatus({ type: "error", message: error?.message || "Invalid promo code" });
+      setPromoStatus({ type: "error", message: error?.message || t("promo.invalid") });
     } finally {
       setApplyingPromo(false);
     }
@@ -525,7 +531,7 @@ export default function PaymentPage() {
       await queryClient.invalidateQueries({ queryKey: ["cart"] });
       resetStripeSessionForNewTotal();
     } catch (error: any) {
-      setPromoStatus({ type: "error", message: error?.message || "Failed to remove promo code" });
+      setPromoStatus({ type: "error", message: error?.message || t("promo.removeFailed") });
     } finally {
       setApplyingPromo(false);
     }
@@ -536,7 +542,7 @@ export default function PaymentPage() {
       <div className="flex items-center justify-center min-h-100">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-lb-panel mx-auto mb-4"></div>
-          <p className="text-lb-muted">Preparing your order…</p>
+          <p className="text-lb-muted">{t("preparingOrder")}</p>
         </div>
       </div>
     );
@@ -550,9 +556,9 @@ export default function PaymentPage() {
 
     const getCountryName = (code: string) => {
       const countries: Record<string, string> = {
-        my: 'Malaysia',
-        sg: 'Singapore',
-        id: 'Indonesia',
+        my: t("countries.my"),
+        sg: t("countries.sg"),
+        id: t("countries.id"),
       };
       return countries[code.toLowerCase()] || code.toUpperCase();
     };
@@ -566,7 +572,7 @@ export default function PaymentPage() {
               <div className="w-32 h-32 bg-green-100 rounded-full flex items-center justify-center overflow-hidden">
                 <Image
                   src="/Payment-icon.png"
-                  alt="Payment Success"
+                  alt={t("success.iconAlt")}
                   width={120}
                   height={120}
                   className="object-contain"
@@ -576,10 +582,10 @@ export default function PaymentPage() {
 
             {/* Success Message */}
             <h1 className="text-2xl font-bold text-center text-lb-navy mb-2">
-              Payment successful!
+              {t("success.title")}
             </h1>
             <p className="text-center text-lb-muted mb-8">
-              Thank you for your purchase. Your order has been placed successfully.
+              {t("success.subtitle")}
             </p>
 
             {/* Order Info Card */}
@@ -606,18 +612,18 @@ export default function PaymentPage() {
                         />
                       ) : (
                         <div className="w-full h-full bg-lb-line flex items-center justify-center">
-                          <span className="text-lb-steel text-xs">No image</span>
+                          <span className="text-lb-steel text-xs">{t("success.noImage")}</span>
                         </div>
                       )}
                     </div>
                     <div className="flex-1">
-                      <p className="text-xs text-lb-muted">ID : #ORD-{completedOrder.display_id || completedOrder.id.slice(-8).toUpperCase()}</p>
+                      <p className="text-xs text-lb-muted">{t("success.orderId", { id: completedOrder.display_id || completedOrder.id.slice(-8).toUpperCase() })}</p>
                       <p className="font-medium text-lb-navy">{item.title}</p>
                       <p className="text-lb-cold font-semibold">
-                        Total : {formatPrice(completedOrder.total ?? 0)}
+                        {t("success.total", { amount: formatPrice(completedOrder.total ?? 0) })}
                       </p>
                       {membershipPromoDiscount > 0 && (
-                        <p className="text-xs text-green-600">🎉 Saved {formatPrice(membershipPromoDiscount)}!</p>
+                        <p className="text-xs text-green-600">{t("success.saved", { amount: formatPrice(membershipPromoDiscount) })}</p>
                       )}
                     </div>
                   </div>
@@ -630,7 +636,7 @@ export default function PaymentPage() {
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
                     </svg>
-                    <span>Payment method</span>
+                    <span>{t("paymentMethod")}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="text-xs bg-lb-sky/40 text-lb-panel px-2 py-0.5 rounded">VISA</span>
@@ -645,7 +651,7 @@ export default function PaymentPage() {
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                       </svg>
-                      <span>Shipping to</span>
+                      <span>{t("success.shippingTo")}</span>
                     </div>
                     <span className="text-lb-navy">
                       {[
@@ -661,7 +667,10 @@ export default function PaymentPage() {
 
             {/* Email notification */}
             <p className="text-center text-sm text-lb-muted mb-6">
-              Order confirmation has been sent to <span className="font-medium text-lb-muted">{completedOrder.email}</span>
+              {t.rich("success.confirmationSent", {
+                email: completedOrder.email ?? "",
+                emailTag: (chunks) => <span className="font-medium text-lb-muted">{chunks}</span>,
+              })}
             </p>
 
             {/* Action Buttons */}
@@ -670,7 +679,7 @@ export default function PaymentPage() {
                 onClick={() => router.push('/')}
                 className="flex-1 px-6 py-3 border border-lb-line rounded-xs font-semibold text-lb-muted hover:bg-lb-paper transition-colors"
               >
-                Back to home
+                {t("success.backToHome")}
               </button>
               {customer && (
                 <button
@@ -680,7 +689,7 @@ export default function PaymentPage() {
                     background: "#E8453C",
                   }}
                 >
-                  Track order
+                  {t("success.trackOrder")}
                 </button>
               )}
             </div>
@@ -703,19 +712,19 @@ export default function PaymentPage() {
             {/* Guest Email Section */}
             {!customer && (
               <div className="mb-6 lg:mb-8">
-                <h2 className="text-lg lg:text-xl font-bold text-lb-navy mb-3 lg:mb-4">Contact Information</h2>
+                <h2 className="text-lg lg:text-xl font-bold text-lb-navy mb-3 lg:mb-4">{t("contactInfo")}</h2>
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-sm font-medium text-lb-muted mb-1">Email Address *</label>
+                    <label className="block text-sm font-medium text-lb-muted mb-1">{t("emailAddress")}</label>
                     <input
                       type="email"
-                      placeholder="your@email.com"
+                      placeholder={t("emailPlaceholder")}
                       className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold"
                       value={guestEmail}
                       onChange={(e) => setGuestEmail(e.target.value)}
                       required
                     />
-                    <p className="text-xs text-lb-muted mt-1">We&apos;ll send your order confirmation to this email</p>
+                    <p className="text-xs text-lb-muted mt-1">{t("emailHint")}</p>
                   </div>
                 </div>
               </div>
@@ -724,7 +733,7 @@ export default function PaymentPage() {
             {/* Payment Method Selection */}
             <div className="mb-6 lg:mb-8">
               <div className="flex items-center justify-between mb-3 lg:mb-4">
-                <h2 className="text-lg lg:text-xl font-bold text-lb-navy">Payment method</h2>
+                <h2 className="text-lg lg:text-xl font-bold text-lb-navy">{t("paymentMethod")}</h2>
                 {customer && (
                   <button
                     onClick={() => setAddCardDialogOpen(true)}
@@ -733,7 +742,7 @@ export default function PaymentPage() {
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
                     </svg>
-                    Add new card
+                    {t("addNewCard")}
                   </button>
                 )}
               </div>
@@ -749,8 +758,8 @@ export default function PaymentPage() {
               {!customer ? (
                 <div className="text-sm text-lb-muted mb-2">
                   {stripeClientSecret 
-                    ? "Enter your card details below to complete your purchase."
-                    : "Fill in your billing information below, then proceed to enter card details."
+                    ? t("guestEnterCard")
+                    : t("guestFillBilling")
                   }
                 </div>
               ) : loadingCards ? (
@@ -802,10 +811,10 @@ export default function PaymentPage() {
                           </div>
                           <div className="flex-1">
                             <div className="font-medium text-lb-navy text-sm lg:text-base">
-                              {getCardBrandName(card.card?.brand || 'Card')} •••• {card.card?.last4}
+                              {card.card?.brand ? getCardBrandName(card.card.brand) : t("cardFallback")} •••• {card.card?.last4}
                             </div>
                             <div className="text-lb-muted text-xs lg:text-sm">
-                              Expires {String(card.card?.exp_month).padStart(2, '0')}/{String(card.card?.exp_year).slice(-2)}
+                              {t("expires", { month: String(card.card?.exp_month).padStart(2, '0'), year: String(card.card?.exp_year).slice(-2) })}
                             </div>
                           </div>
                         </div>
@@ -835,7 +844,7 @@ export default function PaymentPage() {
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
                           </svg>
                         </div>
-                        <span className="font-medium text-lb-muted">Use a different card</span>
+                        <span className="font-medium text-lb-muted">{t("useDifferentCard")}</span>
                       </div>
                     </div>
                   </div>
@@ -845,12 +854,12 @@ export default function PaymentPage() {
                   <svg className="w-12 h-12 mx-auto mb-3 text-lb-steel" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
                   </svg>
-                  <p className="text-lb-muted mb-4">No saved payment methods</p>
+                  <p className="text-lb-muted mb-4">{t("noSavedMethods")}</p>
                   <button
                     onClick={() => setAddCardDialogOpen(true)}
                     className="px-4 py-2 bg-lb-panel text-white rounded-xs text-sm font-medium hover:bg-lb-navy-deep"
                   >
-                    Add a Card
+                    {t("addACard")}
                   </button>
                 </div>
               )}
@@ -859,7 +868,7 @@ export default function PaymentPage() {
             {/* New Card Form - Only show if "new" is selected AND (logged in OR stripe initialized for guest) */}
             {selectedPaymentMethod === "new" && (customer || stripeClientSecret || initializingStripe) && (
               <div className="mb-6 lg:mb-8">
-                <h2 className="text-lg lg:text-xl font-bold text-lb-navy mb-3 lg:mb-4">Card details</h2>
+                <h2 className="text-lg lg:text-xl font-bold text-lb-navy mb-3 lg:mb-4">{t("cardDetails")}</h2>
                 
                 {stripeClientSecret ? (
                   <Elements
@@ -892,7 +901,7 @@ export default function PaymentPage() {
                           display_id: displayId || 0,
                           email: customer?.email || guestEmail,
                           items: cart?.items.map(item => ({
-                            title: item.title || (item as any).product_title || 'Product',
+                            title: item.title || (item as any).product_title || t("productFallback"),
                             thumbnail: item.thumbnail || null,
                             quantity: item.quantity,
                             total: item.total,
@@ -916,7 +925,7 @@ export default function PaymentPage() {
                 ) : initializingStripe ? (
                   <div className="flex items-center justify-center py-8">
                     <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-lb-cold"></div>
-                    <span className="ml-3 text-lb-muted">Initializing secure payment...</span>
+                    <span className="ml-3 text-lb-muted">{t("initializingPayment")}</span>
                   </div>
                 ) : paymentError ? (
                   <div className="space-y-3">
@@ -931,14 +940,14 @@ export default function PaymentPage() {
                       }}
                       className="px-4 py-2 bg-lb-panel text-white rounded-xs text-sm font-medium hover:bg-lb-navy-deep"
                     >
-                      Try Again
+                      {t("tryAgain")}
                     </button>
                   </div>
                 ) : customer ? (
                   // For logged in users, show loading while initializing
                   <div className="flex items-center justify-center py-8">
                     <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-lb-cold"></div>
-                    <span className="ml-3 text-lb-muted">Initializing secure payment...</span>
+                    <span className="ml-3 text-lb-muted">{t("initializingPayment")}</span>
                   </div>
                 ) : null}
 
@@ -953,7 +962,7 @@ export default function PaymentPage() {
                         className="w-4 h-4 rounded border-lb-line"
                       />
                       <Label htmlFor="saveCard" className="text-xs lg:text-sm text-lb-muted cursor-pointer">
-                        Save for future payments
+                        {t("saveForFuture")}
                       </Label>
                     </div>
                   )}
@@ -961,7 +970,7 @@ export default function PaymentPage() {
                     <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
                     </svg>
-                    <span>Secure payment</span>
+                    <span>{t("securePayment")}</span>
                   </div>
                 </div>
               </div>
@@ -970,7 +979,7 @@ export default function PaymentPage() {
             {/* Billing Address */}
             <div className="mb-6 lg:mb-8">
               <div className="flex items-center justify-between mb-3 lg:mb-4">
-                <h2 className="text-lg lg:text-xl font-bold text-lb-navy">Billing address</h2>
+                <h2 className="text-lg lg:text-xl font-bold text-lb-navy">{t("billingAddress")}</h2>
                 {customer && <AddAddressDialog />}
               </div>
 
@@ -1010,7 +1019,7 @@ export default function PaymentPage() {
                   </div>
                 ) : (
                   <div className="border border-dashed border-lb-line rounded-xs p-8 text-center">
-                    <p className="text-lb-muted mb-4">No billing addresses found</p>
+                    <p className="text-lb-muted mb-4">{t("noBillingAddresses")}</p>
                     <AddAddressDialog />
                   </div>
                 )
@@ -1019,7 +1028,7 @@ export default function PaymentPage() {
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-lb-muted mb-1">First Name *</label>
+                      <label className="block text-sm font-medium text-lb-muted mb-1">{tCheckout("guestForm.firstName")}</label>
                       <input
                         type="text"
                         className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold"
@@ -1029,7 +1038,7 @@ export default function PaymentPage() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-lb-muted mb-1">Last Name *</label>
+                      <label className="block text-sm font-medium text-lb-muted mb-1">{tCheckout("guestForm.lastName")}</label>
                       <input
                         type="text"
                         className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold"
@@ -1040,7 +1049,7 @@ export default function PaymentPage() {
                     </div>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-lb-muted mb-1">Address Line 1 *</label>
+                    <label className="block text-sm font-medium text-lb-muted mb-1">{tCheckout("guestForm.address1")}</label>
                     <input
                       type="text"
                       className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold"
@@ -1050,7 +1059,7 @@ export default function PaymentPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-lb-muted mb-1">Address Line 2</label>
+                    <label className="block text-sm font-medium text-lb-muted mb-1">{tCheckout("guestForm.address2")}</label>
                     <input
                       type="text"
                       className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold"
@@ -1060,7 +1069,7 @@ export default function PaymentPage() {
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-lb-muted mb-1">City *</label>
+                      <label className="block text-sm font-medium text-lb-muted mb-1">{tCheckout("guestForm.city")}</label>
                       <input
                         type="text"
                         className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold"
@@ -1070,7 +1079,7 @@ export default function PaymentPage() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-lb-muted mb-1">Province/State</label>
+                      <label className="block text-sm font-medium text-lb-muted mb-1">{tCheckout("guestForm.province")}</label>
                       <input
                         type="text"
                         className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold"
@@ -1081,7 +1090,7 @@ export default function PaymentPage() {
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-lb-muted mb-1">Postal Code *</label>
+                      <label className="block text-sm font-medium text-lb-muted mb-1">{tCheckout("guestForm.postalCode")}</label>
                       <input
                         type="text"
                         className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold"
@@ -1091,19 +1100,19 @@ export default function PaymentPage() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-lb-muted mb-1">Country *</label>
+                      <label className="block text-sm font-medium text-lb-muted mb-1">{tCheckout("guestForm.country")}</label>
                       <select
                         className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold bg-white"
                         value={guestBillingAddress.country_code}
                         onChange={(e) => setGuestBillingAddress({ ...guestBillingAddress, country_code: e.target.value })}
                         required
                       >
-                        <option value="my">Malaysia</option>
+                        <option value="my">{tCheckout("guestForm.malaysia")}</option>
                       </select>
                     </div>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-lb-muted mb-1">Phone</label>
+                    <label className="block text-sm font-medium text-lb-muted mb-1">{tCheckout("guestForm.phone")}</label>
                     <input
                       type="text"
                       className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold"
@@ -1119,11 +1128,11 @@ export default function PaymentPage() {
                       type="button"
                       onClick={() => {
                         if (!guestEmail) {
-                          setGuestAddressError("Please enter your email address");
+                          setGuestAddressError(t("errors.emailRequired"));
                           return;
                         }
                         if (!guestBillingAddress.first_name || !guestBillingAddress.last_name || !guestBillingAddress.address_1 || !guestBillingAddress.city || !guestBillingAddress.postal_code) {
-                          setGuestAddressError("Please fill in all required billing address fields");
+                          setGuestAddressError(t("errors.billingRequired"));
                           return;
                         }
                         setGuestAddressError("");
@@ -1131,7 +1140,7 @@ export default function PaymentPage() {
                       }}
                       className="w-full py-3 px-4 rounded-xs bg-lb-panel text-white font-bold hover:bg-lb-navy-deep transition-colors"
                     >
-                      Continue to Payment
+                      {t("continueToPayment")}
                     </button>
                   )}
                 </div>
@@ -1141,7 +1150,7 @@ export default function PaymentPage() {
             {/* Order Items Preview */}
             <div className="mb-6 lg:mb-8">
               <h2 className="text-lg lg:text-xl font-bold text-lb-navy mb-3 lg:mb-4">
-                Order items ({cartItems.length})
+                {t("orderItemsTitle", { count: cartItems.length })}
               </h2>
               <div className="space-y-3">
                 {cartItems.map((item) => (
@@ -1156,12 +1165,12 @@ export default function PaymentPage() {
                           className="object-contain"
                         />
                       ) : (
-                        <div className="text-lb-steel text-xs">No Image</div>
+                        <div className="text-lb-steel text-xs">{tHome("noImage")}</div>
                       )}
                     </div>
                     <div className="flex-1">
                       <h3 className="font-medium text-lb-navy text-sm">{item.title}</h3>
-                      <p className="text-lb-muted text-xs">Qty: {item.quantity}</p>
+                      <p className="text-lb-muted text-xs">{tCheckout("qty", { quantity: item.quantity })}</p>
                     </div>
                     <div className="text-right">
                       <div className="font-bold text-lb-navy text-sm">
@@ -1184,16 +1193,16 @@ export default function PaymentPage() {
               itemCount={cartItems.length}
               onProceedToPayment={selectedPaymentMethod === "saved" ? handlePayment : undefined}
               isProcessing={isProcessingPayment || processing}
-              buttonText={selectedPaymentMethod === "saved" ? `Pay RM${total.toFixed(2)}` : undefined}
+              buttonText={selectedPaymentMethod === "saved" ? t("payAmount", { amount: total.toFixed(2) }) : undefined}
               hideButton={selectedPaymentMethod === "new"}
             />
 
             {/* Promo Code - Members Only */}
             {customer && (
               <div className="bg-white border border-lb-line rounded-xs p-6">
-                <h3 className="font-bold text-lb-navy text-lg mb-2">Promo code</h3>
+                <h3 className="font-bold text-lb-navy text-lg mb-2">{t("promo.title")}</h3>
                 <p className="text-sm text-lb-muted mb-4">
-                  If you have a promo code, you can enter it here.
+                  {t("promo.description")}
                 </p>
                 
                 <div className="flex gap-2">
@@ -1212,7 +1221,7 @@ export default function PaymentPage() {
                       />
                     </svg>
                     <Input
-                      placeholder="Enter promo code"
+                      placeholder={t("promo.placeholder")}
                       value={promoCode}
                       onChange={(e) => setPromoCode(e.target.value)}
                       className="h-12 pl-10 pr-3 py-2"
@@ -1226,19 +1235,24 @@ export default function PaymentPage() {
                       background: "#E8453C",
                     }}
                   >
-                    {applyingPromo ? "Applying..." : "Apply"}
+                    {applyingPromo ? t("promo.applying") : t("promo.apply")}
                   </button>
                 </div>
                 {appliedCouponCode && (
                   <div className="mt-3 flex items-center justify-between text-sm bg-green-50 text-green-700 rounded-xs px-3 py-2">
-                    <span>Applied: <strong>{appliedCouponCode}</strong></span>
+                    <span>
+                      {t.rich("promo.applied", {
+                        code: appliedCouponCode,
+                        codeTag: (chunks) => <strong>{chunks}</strong>,
+                      })}
+                    </span>
                     <button
                       type="button"
                       onClick={handleRemovePromo}
                       disabled={applyingPromo}
                       className="text-red-600 hover:underline disabled:opacity-50"
                     >
-                      Remove
+                      {t("promo.remove")}
                     </button>
                   </div>
                 )}

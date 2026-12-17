@@ -2,10 +2,12 @@
 
 import { useState, useRef, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 import Navbar from "@/components/layout/Navbar";
 import Button from "@/components/shared/Button";
 
 function OTPContent() {
+  const t = useTranslations("Auth.otp");
   const searchParams = useSearchParams();
   const [otp, setOtp] = useState(["", "", "", "", ""]);
   // Get email from URL params or use empty string
@@ -51,12 +53,10 @@ function OTPContent() {
           {/* Title */}
           <div className="mb-8 text-center">
             <h1 className="text-3xl font-semibold text-lb-navy mb-4">
-              Enter the OTP Code
+              {t("title")}
             </h1>
             <p className="text-base text-lb-muted">
-              We will send an OTP code to your
-              <br />
-              email to reset your password.
+              {t.rich("description", { br: () => <br /> })}
             </p>
           </div>
 
@@ -115,7 +115,7 @@ function OTPContent() {
 
             {/* Login Button */}
             <Button type="submit" disabled={otp.some((digit) => !digit)}>
-              Login
+              {t("submit")}
             </Button>
 
             {/* Resend Code */}
@@ -124,7 +124,7 @@ function OTPContent() {
               variant="secondary"
               onClick={handleResendCode}
             >
-              Resend code
+              {t("resend")}
             </Button>
           </form>
         </div>
@@ -134,12 +134,13 @@ function OTPContent() {
 }
 
 export default function OTPPage() {
+  const t = useTranslations("Auth");
   return (
     <Suspense fallback={
       <div className="min-h-screen bg-lb-paper">
         <Navbar />
         <div className="flex items-center justify-center px-8 py-20">
-          <div className="text-center">Loading...</div>
+          <div className="text-center">{t("loading")}</div>
         </div>
       </div>
     }>

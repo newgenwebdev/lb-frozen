@@ -34,6 +34,7 @@ interface PhotoReviewCardProps {
 
 export default function PhotoReviewCard({ review }: PhotoReviewCardProps) {
   const t = useTranslations("PhotoReview");
+  const tCard = useTranslations("ReviewCard");
   const { addToWishlist, removeFromWishlist, isInWishlist } = useWishlist();
   const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
 
@@ -154,7 +155,7 @@ export default function PhotoReviewCard({ review }: PhotoReviewCardProps) {
         {/* Verified badge */}
         {review.is_verified_purchase && (
           <div className="absolute bottom-3 left-3 bg-green-500 text-white text-xs px-2 py-1 rounded-xs">
-            ✓ Verified Purchase
+            {tCard("verifiedPurchase")}
           </div>
         )}
       </div>
@@ -166,7 +167,7 @@ export default function PhotoReviewCard({ review }: PhotoReviewCardProps) {
       >
         {/* Product title */}
         <h4 className="font-semibold text-lb-navy mb-2 line-clamp-1">
-          {review.product?.title || review.title || "Product Review"}
+          {review.product?.title || review.title || tCard("fallbackTitle")}
         </h4>
 
         {/* Star rating */}

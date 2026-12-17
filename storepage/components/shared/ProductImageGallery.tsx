@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import {
   ChevronLeft,
   ChevronRight,
@@ -35,6 +36,7 @@ export function ProductImageGallery({
   onWishlistClick,
   onShareClick,
 }: ProductImageGalleryProps) {
+  const t = useTranslations("Gallery");
   // Build gallery images list - use images array, fallback to thumbnail
   const galleryImages =
     images.length > 0
@@ -108,7 +110,7 @@ export function ProductImageGallery({
           {/* Discount Badge */}
           {discount > 0 && (
             <span className="absolute top-2 left-2 lg:top-4 lg:left-4 bg-lb-red text-white text-xs font-medium px-2 py-1 rounded z-10">
-              {discount}% OFF
+              {t("percentOff", { percent: discount })}
             </span>
           )}
 
@@ -118,7 +120,7 @@ export function ProductImageGallery({
             <button
               onClick={onShareClick}
               className="w-8 h-8 lg:w-10 lg:h-10 bg-white rounded-full flex items-center justify-center hover:bg-lb-paper shadow-sm"
-              aria-label="Share product"
+              aria-label={t("shareProduct")}
             >
               <Share2 className="w-4 h-4 lg:w-5 lg:h-5 text-lb-muted" />
             </button>
@@ -127,7 +129,7 @@ export function ProductImageGallery({
               onClick={onWishlistClick}
               className="w-8 h-8 lg:w-10 lg:h-10 bg-white rounded-full flex items-center justify-center hover:bg-lb-paper shadow-sm"
               aria-label={
-                isInWishlist ? "Remove from wishlist" : "Add to wishlist"
+                isInWishlist ? t("removeFromWishlist") : t("addToWishlist")
               }
             >
               <Heart
@@ -144,14 +146,14 @@ export function ProductImageGallery({
               <button
                 onClick={goToPrevious}
                 className="absolute left-2 lg:left-4 top-1/2 -translate-y-1/2 w-8 h-8 lg:w-10 lg:h-10 bg-white/90 hover:bg-white rounded-full flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity z-10"
-                aria-label="Previous image"
+                aria-label={t("previousImage")}
               >
                 <ChevronLeft className="w-5 h-5 text-lb-muted" />
               </button>
               <button
                 onClick={goToNext}
                 className="absolute right-2 lg:right-4 top-1/2 -translate-y-1/2 w-8 h-8 lg:w-10 lg:h-10 bg-white/90 hover:bg-white rounded-full flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity z-10"
-                aria-label="Next image"
+                aria-label={t("nextImage")}
               >
                 <ChevronRight className="w-5 h-5 text-lb-muted" />
               </button>
@@ -162,7 +164,7 @@ export function ProductImageGallery({
           <button
             onClick={() => setIsZoomed(true)}
             className="absolute bottom-2 right-2 lg:bottom-4 lg:right-4 w-8 h-8 lg:w-10 lg:h-10 bg-white rounded-full flex items-center justify-center hover:bg-lb-paper shadow-sm z-10"
-            aria-label="Zoom image"
+            aria-label={t("zoomImage")}
           >
             <ZoomIn className="w-4 h-4 lg:w-5 lg:h-5 text-lb-muted" />
           </button>
@@ -170,7 +172,7 @@ export function ProductImageGallery({
           {/* Main Image */}
           <Image
             src={galleryImages[activeIndex]}
-            alt={`${productTitle} - Image ${activeIndex + 1}`}
+            alt={t("imageAlt", { title: productTitle, index: activeIndex + 1 })}
             width={800}
             height={800}
             className="w-full h-full object-cover cursor-pointer transition-transform duration-200"
@@ -190,7 +192,7 @@ export function ProductImageGallery({
                       ? "bg-lb-panel w-4"
                       : "bg-gray-400 hover:bg-gray-600"
                   }`}
-                  aria-label={`Go to image ${index + 1}`}
+                  aria-label={t("goToImage", { index: index + 1 })}
                 />
               ))}
             </div>
@@ -208,7 +210,7 @@ export function ProductImageGallery({
           <button
             onClick={() => setIsZoomed(false)}
             className="absolute top-4 right-4 w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors z-10"
-            aria-label="Close"
+            aria-label={t("close")}
           >
             <X className="w-6 h-6 text-white" />
           </button>
@@ -222,7 +224,7 @@ export function ProductImageGallery({
                   goToPrevious();
                 }}
                 className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors z-10"
-                aria-label="Previous image"
+                aria-label={t("previousImage")}
               >
                 <ChevronLeft className="w-6 h-6 text-white" />
               </button>
@@ -232,7 +234,7 @@ export function ProductImageGallery({
                   goToNext();
                 }}
                 className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors z-10"
-                aria-label="Next image"
+                aria-label={t("nextImage")}
               >
                 <ChevronRight className="w-6 h-6 text-white" />
               </button>
@@ -246,7 +248,7 @@ export function ProductImageGallery({
           >
             <Image
               src={galleryImages[activeIndex]}
-              alt={`${productTitle} - Image ${activeIndex + 1}`}
+              alt={t("imageAlt", { title: productTitle, index: activeIndex + 1 })}
               fill
               className="object-contain"
             />
@@ -267,7 +269,7 @@ export function ProductImageGallery({
                       ? "bg-white w-5"
                       : "bg-white/40 hover:bg-white/70"
                   }`}
-                  aria-label={`Go to image ${index + 1}`}
+                  aria-label={t("goToImage", { index: index + 1 })}
                 />
               ))}
             </div>

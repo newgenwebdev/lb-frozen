@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { AddAddressDialog } from "@/components/AddAddressDialog";
@@ -18,6 +19,10 @@ import { DELIVERY_AREAS, findDeliveryArea, ZONE_OPTION_CODE } from "@/lib/data/d
 import type { DeliveryArea } from "@/lib/data/deliveryZones";
 
 export default function CheckoutPage() {
+  const t = useTranslations("Checkout");
+  const tDeliveryArea = useTranslations("DeliveryArea");
+  const tNavbar = useTranslations("Navbar");
+  const tHome = useTranslations("Home");
   const router = useRouter();
   const { customer, loading: authLoading } = useAuthContext();
   
@@ -64,8 +69,8 @@ export default function CheckoutPage() {
 
   // Get customer name for display
   const customerName = customer 
-    ? [customer.first_name, customer.last_name].filter(Boolean).join(" ") || "User"
-    : "Guest";
+    ? [customer.first_name, customer.last_name].filter(Boolean).join(" ") || tNavbar("user")
+    : tNavbar("guest");
 
   // Get customer addresses
   const addresses = customer?.addresses || customer?.shipping_addresses || [];
@@ -135,17 +140,17 @@ export default function CheckoutPage() {
       setSelectedArea(area.name);
       setShippingTypeError("");
       if (!matchedOptionId) {
-        setShippingTypeError("Shipping option not available for this zone. Please contact support.");
+        setShippingTypeError(t("errors.zoneUnavailable"));
         return;
       }
       try {
         await selectShippingMethod(matchedOptionId);
         setSelectedShippingOptionId(matchedOptionId);
       } catch {
-        setShippingTypeError("Failed to apply shipping. Please try again.");
+        setShippingTypeError(t("errors.applyShippingFailed"));
       }
     },
-    [selectShippingMethod, setSelectedShippingOptionId, setSelectedArea]
+    [selectShippingMethod, setSelectedShippingOptionId, setSelectedArea, t]
   );
 
   // Handle address selection — auto-detect zone from metadata.area if present
@@ -177,7 +182,7 @@ export default function CheckoutPage() {
 
   const handleProceedToPayment = async () => {
     if (!selectedArea || !selectedShippingOptionId) {
-      setShippingTypeError("Please add or update your delivery address with a Klang Valley delivery area.");
+      setShippingTypeError(t("errors.missingDeliveryArea"));
       return;
     }
     setShippingTypeError("");
@@ -185,7 +190,7 @@ export default function CheckoutPage() {
     if (!customer) {
       // Validate guest address
       if (!guestAddress.first_name || !guestAddress.last_name || !guestAddress.address_1 || !guestAddress.city || !guestAddress.postal_code || !guestAddress.country_code) {
-        setGuestAddressError("Please fill in all required fields.");
+        setGuestAddressError(t("errors.requiredFields"));
         return;
       }
       setGuestAddressError("");
@@ -198,7 +203,7 @@ export default function CheckoutPage() {
         await updateShippingAddress(addressToSubmit);
         router.push("/payment");
       } catch (error) {
-        setGuestAddressError("Failed to set shipping address. Please try again.");
+        setGuestAddressError(t("errors.setAddressFailed"));
       }
     } else {
       // Make sure address is set before proceeding
@@ -229,7 +234,7 @@ export default function CheckoutPage() {
       <div className="flex items-center justify-center min-h-100">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-lb-panel mx-auto mb-4"></div>
-          <p className="text-lb-muted">Loading checkout...</p>
+          <p className="text-lb-muted">{t("loading")}</p>
         </div>
       </div>
     );
@@ -253,7 +258,7 @@ export default function CheckoutPage() {
             <div className="mb-6 lg:mb-8">
               <div className="flex items-center justify-between mb-3 lg:mb-4">
                 <h2 className="text-lg lg:text-xl font-bold text-lb-navy">
-                  Shipping address
+                  {t("shippingAddress")}
                 </h2>
                 {customer && <AddAddressDialog />}
               </div>
@@ -278,7 +283,7 @@ export default function CheckoutPage() {
                               </span>
                               {index === 0 && (
                                 <span className="text-xs bg-lb-panel text-white px-2 py-0.5 rounded">
-                                  Default
+                                  {t("defaultBadge")}
                                 </span>
                               )}
                             </div>
@@ -287,7 +292,7 @@ export default function CheckoutPage() {
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                             </svg>
-                            <span className="text-sm">Edit</span>
+                            <span className="text-sm">{t("edit")}</span>
                           </button>
                         </div>
                         <div className="text-lb-muted mb-3">
@@ -295,7 +300,7 @@ export default function CheckoutPage() {
                           {address.address_2 && <div>{address.address_2}</div>}
                           <div>{address.city}, {address.postal_code}</div>
                           {address.metadata?.area && (
-                            <div className="text-xs text-lb-muted mt-0.5">Area: {address.metadata.area as string}</div>
+                            <div className="text-xs text-lb-muted mt-0.5">{t("areaLabel", { area: address.metadata.area as string })}</div>
                           )}
                           <div>{address.country_code?.toUpperCase()}</div>
                         </div>
@@ -312,7 +317,7 @@ export default function CheckoutPage() {
                   </div>
                 ) : (
                   <div className="border border-dashed border-lb-line rounded-xs p-8 text-center">
-                    <p className="text-lb-muted mb-4">No shipping addresses found</p>
+                    <p className="text-lb-muted mb-4">{t("noAddresses")}</p>
                     <AddAddressDialog />
                   </div>
                 )
@@ -320,34 +325,34 @@ export default function CheckoutPage() {
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-lb-muted mb-1">First Name *</label>
+                      <label className="block text-sm font-medium text-lb-muted mb-1">{t("guestForm.firstName")}</label>
                       <input type="text" className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold" value={guestAddress.first_name} onChange={e => setGuestAddress({ first_name: e.target.value })} required />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-lb-muted mb-1">Last Name *</label>
+                      <label className="block text-sm font-medium text-lb-muted mb-1">{t("guestForm.lastName")}</label>
                       <input type="text" className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold" value={guestAddress.last_name} onChange={e => setGuestAddress({ last_name: e.target.value })} required />
                     </div>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-lb-muted mb-1">Address Line 1 *</label>
+                    <label className="block text-sm font-medium text-lb-muted mb-1">{t("guestForm.address1")}</label>
                     <input type="text" className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold" value={guestAddress.address_1} onChange={e => setGuestAddress({ address_1: e.target.value })} required />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-lb-muted mb-1">Address Line 2</label>
+                    <label className="block text-sm font-medium text-lb-muted mb-1">{t("guestForm.address2")}</label>
                     <input type="text" className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold" value={guestAddress.address_2} onChange={e => setGuestAddress({ address_2: e.target.value })} />
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-lb-muted mb-1">City *</label>
+                      <label className="block text-sm font-medium text-lb-muted mb-1">{t("guestForm.city")}</label>
                       <input type="text" className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold" value={guestAddress.city} onChange={e => setGuestAddress({ city: e.target.value })} required />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-lb-muted mb-1">Province/State</label>
+                      <label className="block text-sm font-medium text-lb-muted mb-1">{t("guestForm.province")}</label>
                       <input type="text" className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold" value={guestAddress.province} onChange={e => setGuestAddress({ province: e.target.value })} />
                     </div>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-lb-muted mb-1">Delivery Area *</label>
+                    <label className="block text-sm font-medium text-lb-muted mb-1">{t("guestForm.deliveryArea")}</label>
                     <select
                       className="w-full px-4 py-3 rounded-xs border border-lb-line focus:outline-none focus:ring-2 focus:ring-lb-cold focus:border-lb-cold bg-white text-lb-navy cursor-pointer"
                       value={guestAddress.area || ""}
@@ -359,18 +364,18 @@ export default function CheckoutPage() {
                         handleAreaChange(areaData, matched?.id ?? null);
                       }}
                     >
-                      <option value="" disabled>Select delivery area...</option>
-                      <optgroup label="Zone A — RM18.00">
+                      <option value="" disabled>{t("guestForm.selectDeliveryArea")}</option>
+                      <optgroup label={tDeliveryArea("zoneLabel", { zone: "A", price: "RM18.00" })}>
                         {DELIVERY_AREAS.filter((a) => a.zone === "A").map((a) => (
                           <option key={a.name} value={a.name}>{a.name}</option>
                         ))}
                       </optgroup>
-                      <optgroup label="Zone B — RM20.00">
+                      <optgroup label={tDeliveryArea("zoneLabel", { zone: "B", price: "RM20.00" })}>
                         {DELIVERY_AREAS.filter((a) => a.zone === "B").map((a) => (
                           <option key={a.name} value={a.name}>{a.name}</option>
                         ))}
                       </optgroup>
-                      <optgroup label="Zone C — RM23.00">
+                      <optgroup label={tDeliveryArea("zoneLabel", { zone: "C", price: "RM23.00" })}>
                         {DELIVERY_AREAS.filter((a) => a.zone === "C").map((a) => (
                           <option key={a.name} value={a.name}>{a.name}</option>
                         ))}
@@ -380,23 +385,23 @@ export default function CheckoutPage() {
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-lb-muted mb-1">Postal Code *</label>
+                      <label className="block text-sm font-medium text-lb-muted mb-1">{t("guestForm.postalCode")}</label>
                       <input type="text" className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold" value={guestAddress.postal_code} onChange={e => setGuestAddress({ postal_code: e.target.value })} required />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-lb-muted mb-1">Country *</label>
+                      <label className="block text-sm font-medium text-lb-muted mb-1">{t("guestForm.country")}</label>
                       <select 
                         className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold bg-white" 
                         value={guestAddress.country_code} 
                         onChange={e => setGuestAddress({ country_code: e.target.value })} 
                         required
                       >
-                        <option value="my">Malaysia</option>
+                        <option value="my">{t("guestForm.malaysia")}</option>
                       </select>
                     </div>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-lb-muted mb-1">Phone</label>
+                    <label className="block text-sm font-medium text-lb-muted mb-1">{t("guestForm.phone")}</label>
                     <input type="text" className="w-full px-4 py-3 rounded-xs border border-lb-line focus:ring-2 focus:ring-lb-cold focus:border-lb-cold" value={guestAddress.phone} onChange={e => setGuestAddress({ phone: e.target.value })} />
                   </div>
                   {guestAddressError && <div className="text-red-600 text-sm">{guestAddressError}</div>}
@@ -407,7 +412,7 @@ export default function CheckoutPage() {
             {/* Cart Items Preview */}
             <div className="mb-6 lg:mb-8">
               <h2 className="text-lg lg:text-xl font-bold text-lb-navy mb-3 lg:mb-4">
-                Items in your cart ({cartItems.length})
+                {t("cartItemsTitle", { count: cartItems.length })}
               </h2>
               <div className="space-y-3">
                 {cartItems.map((item) => (
@@ -422,12 +427,12 @@ export default function CheckoutPage() {
                           className="object-contain"
                         />
                       ) : (
-                        <div className="text-lb-steel text-xs">No Image</div>
+                        <div className="text-lb-steel text-xs">{tHome("noImage")}</div>
                       )}
                     </div>
                     <div className="flex-1">
                       <h3 className="font-medium text-lb-navy text-sm">{item.title}</h3>
-                      <p className="text-lb-muted text-xs">Qty: {item.quantity}</p>
+                      <p className="text-lb-muted text-xs">{t("qty", { quantity: item.quantity })}</p>
                     </div>
                     <div className="text-right">
                       <div className="font-bold text-lb-navy">

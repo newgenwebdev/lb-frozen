@@ -2,6 +2,7 @@
 
 import { useState, useRef } from "react";
 import { Star, Loader2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -23,6 +24,7 @@ export function GuestReviewForm({
   onSuccess,
   onCancel,
 }: GuestReviewFormProps) {
+  const t = useTranslations("GuestReview");
   const { showToast } = useToast();
   const mediaUploaderRef = useRef<MediaUploaderRef>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -41,20 +43,20 @@ export function GuestReviewForm({
     const newErrors: Record<string, string> = {};
 
     if (rating === 0) {
-      newErrors.rating = "Please select a rating";
+      newErrors.rating = t("errors.ratingRequired");
     }
     if (!formData.guest_name.trim()) {
-      newErrors.guest_name = "Name is required";
+      newErrors.guest_name = t("errors.nameRequired");
     }
     if (!formData.guest_email.trim()) {
-      newErrors.guest_email = "Email is required";
+      newErrors.guest_email = t("errors.emailRequired");
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.guest_email)) {
-      newErrors.guest_email = "Please enter a valid email";
+      newErrors.guest_email = t("errors.emailInvalid");
     }
     if (!formData.content.trim()) {
-      newErrors.content = "Review content is required";
+      newErrors.content = t("errors.contentRequired");
     } else if (formData.content.trim().length < 10) {
-      newErrors.content = "Review must be at least 10 characters";
+      newErrors.content = t("errors.contentMinLength");
     }
 
     setErrors(newErrors);
@@ -77,7 +79,7 @@ export function GuestReviewForm({
         try {
           imageUrls = await mediaUploaderRef.current.uploadAll();
         } catch (uploadError) {
-          showToast("Failed to upload images. Please try again.", "error");
+          showToast(t("errors.uploadFailed"), "error");
           setIsSubmitting(false);
           return;
         }
@@ -94,16 +96,13 @@ export function GuestReviewForm({
         images: imageUrls.length > 0 ? imageUrls : undefined,
       });
 
-      showToast(
-        "Thank you for your review! It will be visible after moderation.",
-        "success"
-      );
+      showToast(t("submitSuccess"), "success");
       onSuccess?.();
     } catch (error: unknown) {
       const errorMessage =
         error instanceof Error
           ? error.message
-          : "Failed to submit review. Please try again.";
+          : t("errors.submitFailed");
       showToast(errorMessage, "error");
     } finally {
       setIsSubmitting(false);
@@ -125,7 +124,7 @@ export function GuestReviewForm({
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="text-center mb-6">
         <h3 className="text-lg font-semibold text-lb-navy">
-          Write a Review for
+          {t("title")}
         </h3>
         <p className="text-lb-muted">{productName}</p>
       </div>
@@ -133,7 +132,7 @@ export function GuestReviewForm({
       {/* Star Rating */}
       <div className="space-y-2">
         <Label className="text-sm font-medium">
-          Rating <span className="text-red-500">*</span>
+          {t("ratingLabel")} <span className="text-red-500">*</span>
         </Label>
         <div className="flex gap-1">
           {[1, 2, 3, 4, 5].map((star) => (
@@ -169,12 +168,12 @@ export function GuestReviewForm({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="space-y-2">
           <Label htmlFor="guest_name" className="text-sm font-medium">
-            Your Name <span className="text-red-500">*</span>
+            {t("nameLabel")} <span className="text-red-500">*</span>
           </Label>
           <Input
             id="guest_name"
             name="guest_name"
-            placeholder="John Doe"
+            placeholder={t("namePlaceholder")}
             value={formData.guest_name}
             onChange={handleInputChange}
             className={errors.guest_name ? "border-red-500" : ""}
@@ -186,13 +185,13 @@ export function GuestReviewForm({
 
         <div className="space-y-2">
           <Label htmlFor="guest_email" className="text-sm font-medium">
-            Email <span className="text-red-500">*</span>
+            {t("emailLabel")} <span className="text-red-500">*</span>
           </Label>
           <Input
             id="guest_email"
             name="guest_email"
             type="email"
-            placeholder="john@example.com"
+            placeholder={t("emailPlaceholder")}
             value={formData.guest_email}
             onChange={handleInputChange}
             className={errors.guest_email ? "border-red-500" : ""}
@@ -205,12 +204,12 @@ export function GuestReviewForm({
 
       <div className="space-y-2">
         <Label htmlFor="guest_phone" className="text-sm font-medium">
-          Phone Number (Optional)
+          {t("phoneLabel")}
         </Label>
         <Input
           id="guest_phone"
           name="guest_phone"
-          placeholder="+60 12-345 6789"
+          placeholder={t("phonePlaceholder")}
           value={formData.guest_phone}
           onChange={handleInputChange}
         />
@@ -219,12 +218,12 @@ export function GuestReviewForm({
       {/* Review Title */}
       <div className="space-y-2">
         <Label htmlFor="title" className="text-sm font-medium">
-          Review Title (Optional)
+          {t("reviewTitleLabel")}
         </Label>
         <Input
           id="title"
           name="title"
-          placeholder="Summarize your experience"
+          placeholder={t("reviewTitlePlaceholder")}
           value={formData.title}
           onChange={handleInputChange}
           maxLength={200}
@@ -234,12 +233,12 @@ export function GuestReviewForm({
       {/* Review Content */}
       <div className="space-y-2">
         <Label htmlFor="content" className="text-sm font-medium">
-          Your Review <span className="text-red-500">*</span>
+          {t("contentLabel")} <span className="text-red-500">*</span>
         </Label>
         <Textarea
           id="content"
           name="content"
-          placeholder="Tell us about your experience with this product..."
+          placeholder={t("contentPlaceholder")}
           value={formData.content}
           onChange={handleInputChange}
           rows={4}
@@ -250,7 +249,7 @@ export function GuestReviewForm({
           {errors.content ? (
             <p className="text-red-500">{errors.content}</p>
           ) : (
-            <span>Minimum 10 characters</span>
+            <span>{t("minCharsHint")}</span>
           )}
           <span>{formData.content.length}/5000</span>
         </div>
@@ -258,15 +257,16 @@ export function GuestReviewForm({
 
       {/* Photo Upload */}
       <div className="space-y-2">
-        <Label className="text-sm font-medium">Photos (Optional)</Label>
+        <Label className="text-sm font-medium">{t("photosLabel")}</Label>
         <MediaUploader ref={mediaUploaderRef} maxFiles={4} maxSizeMB={5} />
       </div>
 
       {/* Notice */}
       <div className="bg-lb-paper border border-lb-sky rounded-xs p-4">
         <p className="text-sm text-lb-panel">
-          <strong>Note:</strong> Your review will be visible after our team
-          reviews it. This usually takes 1-2 business days.
+          {t.rich("moderationNotice", {
+            strong: (chunks) => <strong>{chunks}</strong>,
+          })}
         </p>
       </div>
 
@@ -279,7 +279,7 @@ export function GuestReviewForm({
             onClick={onCancel}
             className="flex-1"
           >
-            Cancel
+            {t("cancel")}
           </Button>
         )}
         <Button
@@ -290,10 +290,10 @@ export function GuestReviewForm({
           {isSubmitting ? (
             <>
               <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-              Submitting...
+              {t("submitting")}
             </>
           ) : (
-            "Submit Review"
+            t("submit")
           )}
         </Button>
       </div>

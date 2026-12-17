@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { applyPWP, checkPWP, type PWPOffer } from "@/lib/api/cart";
 
 const fmt = (cents: number) => `RM${(cents / 100).toFixed(2)}`;
@@ -17,6 +18,7 @@ export function PWPOffers({
   cartKey: string;
   onApplied: () => Promise<void> | void;
 }) {
+  const t = useTranslations("PWP");
   const [offers, setOffers] = useState<PWPOffer[]>([]);
   const [applying, setApplying] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -46,7 +48,7 @@ export function PWPOffers({
       await applyPWP(offer.rule_id, variantId);
       await onApplied();
     } catch (e: any) {
-      setError(e?.message || "Failed to add offer");
+      setError(e?.message || t("addFailed"));
     } finally {
       setApplying(null);
     }
@@ -54,8 +56,8 @@ export function PWPOffers({
 
   return (
     <div className="bg-white rounded-xs p-6 border border-amber-200">
-      <h3 className="font-bold text-lb-navy text-lg mb-1">Special offers for you</h3>
-      <p className="text-sm text-lb-muted mb-4">Purchase with purchase deals unlocked by your cart.</p>
+      <h3 className="font-bold text-lb-navy text-lg mb-1">{t("title")}</h3>
+      <p className="text-sm text-lb-muted mb-4">{t("subtitle")}</p>
       <div className="space-y-3">
         {offers.map((offer) => (
           <div key={offer.rule_id} className="flex items-center justify-between gap-3">
@@ -75,7 +77,7 @@ export function PWPOffers({
               className="shrink-0 px-4 py-2 rounded-xs text-sm font-semibold text-white disabled:opacity-50"
               style={{ background: "#E8453C" }}
             >
-              {offer.is_out_of_stock ? "Out of stock" : applying === offer.rule_id ? "Adding..." : "Add"}
+              {offer.is_out_of_stock ? t("outOfStock") : applying === offer.rule_id ? t("adding") : t("add")}
             </button>
           </div>
         ))}

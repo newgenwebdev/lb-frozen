@@ -3,6 +3,7 @@
 import { useState, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 import { useToast } from "@/components/ui/toast";
 import {
   getProductReviews,
@@ -24,9 +25,9 @@ interface ProductReviewsProps {
 }
 
 // Helper to format date
-function formatDate(dateString: string): string {
+function formatDate(dateString: string, locale: string): string {
   const date = new Date(dateString);
-  return date.toLocaleDateString("en-US", {
+  return date.toLocaleDateString(locale === "zh" ? "zh-CN" : "en-US", {
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -103,18 +104,20 @@ function ReviewCard({
   onHelpful?: () => void;
   showToast: (message: string, type?: "success" | "error" | "info" | "warning") => void;
 }) {
+  const t = useTranslations("Reviews");
+  const locale = useLocale();
   const [deleting, setDeleting] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
 
   const handleDelete = async () => {
-    if (!confirm("Are you sure you want to delete this review?")) return;
+    if (!confirm(t("deleteConfirm"))) return;
     setDeleting(true);
     try {
       await deleteReview(review.id);
       onDelete?.();
     } catch (err) {
-      showToast("Failed to delete review", "error");
+      showToast(t("deleteFailed"), "error");
     } finally {
       setDeleting(false);
     }
@@ -126,7 +129,7 @@ function ReviewCard({
   };
 
   // Get display name for reviewer
-  const displayName = review.customer_name || "Customer";
+  const displayName = review.customer_name || t("customerFallback");
 
   // Handle both formats: { items: [...] } and legacy { items: { items: [...] } }
   const getMediaUrls = (): string[] => {
@@ -173,12 +176,12 @@ function ReviewCard({
               {displayName}
               {review.is_verified_purchase && (
                 <span className="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-xs">
-                  Verified Purchase
+                  {t("verifiedPurchase")}
                 </span>
               )}
               {isOwn && (
                 <span className="text-xs bg-lb-sky/40 text-lb-cold px-2 py-0.5 rounded-xs">
-                  Your Review
+                  {t("yourReview")}
                 </span>
               )}
             </div>
@@ -190,7 +193,7 @@ function ReviewCard({
             </div>
           </div>
           <span className="text-xs lg:text-sm text-lb-muted">
-            {formatDate(review.created_at)}
+            {formatDate(review.created_at, locale)}
           </span>
         </div>
 
@@ -228,7 +231,7 @@ function ReviewCard({
                 ) : (
                   <img
                     src={url}
-                    alt={`Review photo ${idx + 1}`}
+                    alt={t("reviewPhotoAlt", { index: idx + 1 })}
                     className="w-full h-full object-cover"
                   />
                 )}
@@ -266,7 +269,7 @@ function ReviewCard({
                   d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"
                 />
               </svg>
-              Helpful ({review.helpful_count})
+              {t("helpful", { count: review.helpful_count })}
             </button>
           )}
           {isOwn && (
@@ -275,7 +278,7 @@ function ReviewCard({
               disabled={deleting}
               className="text-red-600 hover:text-red-700"
             >
-              {deleting ? "Deleting..." : "Delete"}
+              {deleting ? t("deleting") : t("delete")}
             </button>
           )}
         </div>
@@ -290,6 +293,7 @@ export function ProductReviews({
   isAuthenticated,
   customerName,
 }: ProductReviewsProps) {
+  const t = useTranslations("Reviews");
   const { showToast } = useToast();
   
   // React Query for reviews
@@ -308,7 +312,7 @@ export function ProductReviews({
   // Handle helpful click
   const handleHelpful = async (reviewId: string) => {
     if (!isAuthenticated) {
-      showToast("Please log in to mark reviews as helpful", "info");
+      showToast(t("loginToMarkHelpful"), "info");
       return;
     }
     try {
@@ -363,7 +367,7 @@ export function ProductReviews({
       {/* Reviews Overview */}
       <div>
         <h3 className="text-lg lg:text-xl font-semibold mb-4 lg:mb-6">
-          Reviews overview
+          {t("overviewTitle")}
         </h3>
         <div className="flex flex-col lg:flex-row gap-6 lg:gap-12">
           {/* Rating Summary */}
@@ -377,10 +381,10 @@ export function ProductReviews({
               </svg>
             </div>
             <div className="text-2xl lg:text-3xl font-bold text-lb-navy">
-              {(stats?.average_rating || 0).toFixed(1)} of 5.0
+              {t("ratingOutOf", { rating: (stats?.average_rating || 0).toFixed(1) })}
             </div>
             <div className="text-xs lg:text-sm text-lb-muted mt-1">
-              {(stats?.total_reviews || 0).toLocaleString()} reviews
+              {t("totalReviews", { count: (stats?.total_reviews || 0).toLocaleString() })}
             </div>
           </div>
 
@@ -414,23 +418,21 @@ export function ProductReviews({
       {isAuthenticated ? (
         <div className="bg-lb-paper border border-lb-sky rounded-xs p-4">
           <p className="text-sm text-lb-panel">
-            {myReview ? (
-              <>
-                You have already reviewed this product.{" "}
-                <Link href="/orders" className="font-medium underline hover:text-lb-panel">
-                  View your orders
-                </Link>{" "}
-                to manage your reviews.
-              </>
-            ) : (
-              <>
-                To write a review, you need to have purchased this product.{" "}
-                <Link href="/orders" className="font-medium underline hover:text-lb-panel">
-                  Go to My Orders
-                </Link>{" "}
-                to review products from your completed orders.
-              </>
-            )}
+            {myReview
+              ? t.rich("alreadyReviewed", {
+                  link: (chunks) => (
+                    <Link href="/orders" className="font-medium underline hover:text-lb-panel">
+                      {chunks}
+                    </Link>
+                  ),
+                })
+              : t.rich("purchaseRequired", {
+                  link: (chunks) => (
+                    <Link href="/orders" className="font-medium underline hover:text-lb-panel">
+                      {chunks}
+                    </Link>
+                  ),
+                })}
           </p>
         </div>
       ) : showGuestForm ? (
@@ -451,26 +453,27 @@ export function ProductReviews({
             <div className="flex-1">
               <h4 className="font-semibold text-lb-navy mb-2 flex items-center gap-2">
                 <MessageSquare className="w-5 h-5 text-lb-cold" />
-                Share Your Experience
+                {t("shareExperienceTitle")}
               </h4>
               <p className="text-sm text-lb-muted">
-                Have you used this product? Share your thoughts and help others make informed decisions.
-                Your review will be visible after moderation.
+                {t("shareExperienceDesc")}
               </p>
             </div>
             <button
               onClick={() => setShowGuestForm(true)}
               className="w-full lg:w-auto px-6 py-2.5 bg-lb-panel text-white rounded-xs hover:bg-lb-navy-deep transition-colors text-sm font-medium whitespace-nowrap"
             >
-              Write a Review
+              {t("writeReview")}
             </button>
           </div>
           <p className="text-xs text-lb-muted mt-3">
-            Already have an account?{" "}
-            <Link href="/otp" className="text-lb-cold hover:underline font-medium">
-              Log in
-            </Link>{" "}
-            to write reviews for your purchased products.
+            {t.rich("alreadyHaveAccount", {
+              link: (chunks) => (
+                <Link href="/otp" className="text-lb-cold hover:underline font-medium">
+                  {chunks}
+                </Link>
+              ),
+            })}
           </p>
         </div>
       )}
@@ -479,13 +482,13 @@ export function ProductReviews({
       <div>
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 lg:gap-0 mb-4 lg:mb-6">
           <h3 className="text-lg lg:text-xl font-semibold">
-            All reviews ({displayedReviews.length})
+            {t("allReviews", { count: displayedReviews.length })}
             {filterRating && (
               <button
                 onClick={() => setFilterRating(null)}
                 className="ml-2 text-sm text-lb-cold font-normal"
               >
-                Clear filter
+                {t("clearFilter")}
               </button>
             )}
           </h3>
@@ -495,22 +498,22 @@ export function ProductReviews({
               onChange={(e) => setFilterRating(e.target.value ? Number(e.target.value) : null)}
               className="px-3 lg:px-4 py-2 border border-lb-line rounded-xs text-xs lg:text-sm"
             >
-              <option value="">All ratings</option>
-              <option value="5">5 stars</option>
-              <option value="4">4 stars</option>
-              <option value="3">3 stars</option>
-              <option value="2">2 stars</option>
-              <option value="1">1 star</option>
+              <option value="">{t("filterAll")}</option>
+              <option value="5">{t("filterStars", { count: 5 })}</option>
+              <option value="4">{t("filterStars", { count: 4 })}</option>
+              <option value="3">{t("filterStars", { count: 3 })}</option>
+              <option value="2">{t("filterStars", { count: 2 })}</option>
+              <option value="1">{t("filterStars", { count: 1 })}</option>
             </select>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
               className="px-3 lg:px-4 py-2 border border-lb-line rounded-xs text-xs lg:text-sm"
             >
-              <option value="recent">Most recent</option>
-              <option value="helpful">Most helpful</option>
-              <option value="high">Highest rating</option>
-              <option value="low">Lowest rating</option>
+              <option value="recent">{t("sortRecent")}</option>
+              <option value="helpful">{t("sortHelpful")}</option>
+              <option value="high">{t("sortHigh")}</option>
+              <option value="low">{t("sortLow")}</option>
             </select>
           </div>
         </div>
@@ -520,8 +523,8 @@ export function ProductReviews({
           {displayedReviews.length === 0 ? (
             <p className="text-lb-muted text-center py-8">
               {filterRating
-                ? `No ${filterRating}-star reviews yet`
-                : "No reviews yet. Be the first to review this product!"}
+                ? t("noReviewsForRating", { stars: filterRating })
+                : t("noReviewsYet")}
             </p>
           ) : (
             displayedReviews.map((review) => (

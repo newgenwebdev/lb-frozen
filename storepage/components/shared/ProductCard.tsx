@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { Product } from "@/lib/api/types";
 import { getDisplayPrice } from "@/lib/pricing";
 import { useWishlist } from "@/lib/WishlistContext";
@@ -17,6 +18,10 @@ interface ProductCardProps {
 export default function ProductCard({ product, onAddToCart, onClick, showDiscount = true, isAuthenticated = false }: ProductCardProps) {
   const { addToWishlist, removeFromWishlist, isInWishlist } = useWishlist();
   const { showToast } = useToast();
+  const t = useTranslations("ProductCard");
+  const noImagePlaceholder = `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><rect width='200' height='200' fill='#e5e7eb'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='#9ca3af'>${t("noImage")}</text></svg>`
+  )}`;
   const variant = product.variants?.[0];
   const { price, originalPrice, discountPercent: discountPercentage } = getDisplayPrice(
     variant as any,
@@ -28,7 +33,7 @@ export default function ProductCard({ product, onAddToCart, onClick, showDiscoun
     e.stopPropagation();
     if (isFavorite) {
       removeFromWishlist(product.id);
-      showToast("Removed from wishlist", "info");
+      showToast(t("removedFromWishlist"), "info");
     } else if (variant?.id) {
       addToWishlist({
         product_id: product.id,
@@ -41,7 +46,7 @@ export default function ProductCard({ product, onAddToCart, onClick, showDiscoun
         variant_id: variant.id,
         variant_title: variant?.title,
       });
-      showToast("Added to wishlist", "success");
+      showToast(t("addedToWishlist"), "success");
     }
   };
   
@@ -59,7 +64,7 @@ export default function ProductCard({ product, onAddToCart, onClick, showDiscoun
       >
         {showDiscount && discountPercentage > 0 && (
           <div className="absolute top-3 left-3 bg-lb-red text-white text-xs font-semibold px-3 py-1 rounded-xs z-10">
-            {discountPercentage}% OFF
+            {t("percentOff", { percent: discountPercentage })}
           </div>
         )}
         <button 
@@ -91,7 +96,7 @@ export default function ProductCard({ product, onAddToCart, onClick, showDiscoun
         </button>
         <div className="bg-lb-paper aspect-square flex items-center justify-center p-6">
           <Image
-            src={product.thumbnail || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect width='200' height='200' fill='%23e5e7eb'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%239ca3af'%3ENo Image%3C/text%3E%3C/svg%3E"}
+            src={product.thumbnail || noImagePlaceholder}
             alt={product.title}
             width={200}
             height={200}
@@ -126,13 +131,13 @@ export default function ProductCard({ product, onAddToCart, onClick, showDiscoun
               </span>
             )}
             {soldCount > 0 && (
-              <span className="text-xs text-lb-muted ml-1">• {soldCount} sold</span>
+              <span className="text-xs text-lb-muted ml-1">• {t("soldCount", { count: soldCount })}</span>
             )}
           </div>
         )}
         {(!rating || rating === 0) && soldCount > 0 && (
           <div className="flex items-center gap-1 mb-2">
-            <span className="text-xs text-lb-muted">{soldCount} sold</span>
+            <span className="text-xs text-lb-muted">{t("soldCount", { count: soldCount })}</span>
           </div>
         )}
         <div className="flex items-baseline gap-2">

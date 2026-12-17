@@ -14,6 +14,8 @@ const FEATURES = ["coldChain", "onTime", "both", "certified"] as const;
 
 export default function LoginPage() {
   const tHero = useTranslations("HomeRedesign.hero");
+  const t = useTranslations("Auth.login");
+  const tNav = useTranslations("Navbar");
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
@@ -46,7 +48,7 @@ export default function LoginPage() {
           <Link href="/" className="mb-16 flex justify-center">
             <Image
               src="/lb-logo.png"
-              alt="LB Frozen Logo"
+              alt={tNav("logoAlt")}
               width={120}
               height={120}
               priority
@@ -56,10 +58,10 @@ export default function LoginPage() {
           {/* Welcome Text */}
           <div className="mb-10 text-center">
             <h1 className="text-3xl font-black text-lb-navy mb-3">
-              Welcome back!
+              {t("title")}
             </h1>
             <p className="text-lb-muted">
-              Log in now and buy the items you have saved in your cart.
+              {t("subtitle")}
             </p>
           </div>
 
@@ -68,7 +70,7 @@ export default function LoginPage() {
             {/* Error Message */}
             {loginMutation.error && (
               <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded">
-                {(loginMutation.error as Error).message || "Invalid email or password"}
+                {(loginMutation.error as Error).message || t("invalidCredentials")}
               </div>
             )}
 
@@ -78,13 +80,13 @@ export default function LoginPage() {
                 htmlFor="email"
                 className="block text-base font-normal text-lb-navy mb-2"
               >
-                Email
+                {t("emailLabel")}
               </label>
               <input
                 type="email"
                 id="email"
                 {...register("email")}
-                placeholder="Enter your email"
+                placeholder={t("emailPlaceholder")}
                 className={`w-full px-4 py-3.5 border ${
                   errors.email ? "border-red-500" : "border-lb-line"
                 } focus:ring-2 focus:ring-lb-cold focus:border-transparent outline-none transition bg-white text-lb-navy placeholder:text-lb-steel`}
@@ -100,14 +102,14 @@ export default function LoginPage() {
                 htmlFor="password"
                 className="block text-base font-normal text-lb-navy mb-2"
               >
-                Password
+                {t("passwordLabel")}
               </label>
               <div className="relative">
                 <input
                   type={showPassword ? "text" : "password"}
                   id="password"
                   {...register("password")}
-                  placeholder="Enter your password"
+                  placeholder={t("passwordPlaceholder")}
                   className={`w-full px-4 py-3.5 border ${
                     errors.password ? "border-red-500" : "border-lb-line"
                   } focus:ring-2 focus:ring-lb-cold focus:border-transparent outline-none transition pr-12 bg-white text-lb-navy placeholder:text-lb-steel`}
@@ -164,19 +166,19 @@ export default function LoginPage() {
                   onChange={(e) => setRememberMe(e.target.checked)}
                   className="w-5 h-5 text-lb-panel border-lb-line rounded focus:ring-lb-cold cursor-pointer"
                 />
-                <span className="ml-2 text-sm text-lb-muted">Remember me</span>
+                <span className="ml-2 text-sm text-lb-muted">{t("rememberMe")}</span>
               </label>
               <a
                 href="/reset-password"
                 className="text-sm text-lb-cold hover:text-lb-cold"
               >
-                Forgot password?
+                {t("forgotPassword")}
               </a>
             </div>
 
             {/* Login Button */}
             <Button type="submit" disabled={!isValid || loginMutation.isPending}>
-              {loginMutation.isPending ? "Logging in..." : "Login"}
+              {loginMutation.isPending ? t("loggingIn") : t("submit")}
             </Button>
           </form>
         </div>

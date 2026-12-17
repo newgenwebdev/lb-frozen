@@ -1,104 +1,54 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { ChevronDown } from "lucide-react";
 import ProtectedNavbar from "@/components/layout/ProtectedNavbar";
 import SiteFooter from "@/components/shared/SiteFooter";
 import Breadcrumb from "@/components/shared/Breadcrumb";
 
-type ParagraphAnswer = { type: "paragraph"; text: string };
-type NumberedListAnswer = { type: "numbered"; items: string[] };
-type BulletListAnswer = { type: "bullet"; items: string[] };
-type MixedAnswer = { type: "mixed"; intro?: string; items: string[]; outro?: string };
-type AnswerContent = ParagraphAnswer | NumberedListAnswer | BulletListAnswer | MixedAnswer;
+type DeliveryItemConfig =
+  | { id: string; type: "paragraph" }
+  | { id: string; type: "mixed"; hasIntro?: boolean; itemKeys: string[]; hasOutro?: boolean };
 
-type FAQItem = {
-  questionEn: string;
-  questionZh: string;
-  answer: { en: AnswerContent; zh: AnswerContent };
-};
-
-const deliveryItems: FAQItem[] = [
-  {
-    questionEn: "How long does delivery take?",
-    questionZh: "配送需要多久？",
-    answer: {
-      en: {
-        type: "mixed",
-        items: [
-          "Standard Delivery: 1–3 working days (Free delivery for Klang Valley orders above RM150)",
-          "Peak Period: 2–5 working days",
-          "Wholesale Delivery: 1–5 working days (Free delivery for orders above RM500)",
-        ],
-        outro: "If your area is outside our delivery coverage, please contact us for assistance.",
-      },
-      zh: {
-        type: "mixed",
-        items: [
-          "普通配送：1–3 个工作天（Klang Valley 满 RM80 免运费）",
-          "高峰期：2–5 个工作天",
-          "批发配送：1–5 个工作天（满 RM300 免运费）",
-        ],
-        outro: "若不在配送范围，可联系客服安排。",
-      },
-    },
-  },
-  {
-    questionEn: "What if I'm not available during delivery?",
-    questionZh: "送货时我不在怎么办？",
-    answer: {
-      en: {
-        type: "paragraph",
-        text: "Please ensure someone is available during the selected delivery time. Our delivery team will attempt to contact you 3 times. If unsuccessful, the items will be returned to the warehouse. Re-delivery charges may apply.",
-      },
-      zh: {
-        type: "paragraph",
-        text: "建议您在选择的时间内在场。配送员会尝试联系您 3 次，若无人接听，货物将退回仓库。重新配送需额外收费。",
-      },
-    },
-  },
+const DELIVERY_ITEMS: DeliveryItemConfig[] = [
+  { id: "duration", type: "mixed", itemKeys: ["i1", "i2", "i3"], hasOutro: true },
+  { id: "unavailable", type: "paragraph" },
 ];
 
-function renderAnswer(content: AnswerContent): React.JSX.Element {
-  switch (content.type) {
-    case "paragraph":
-      return <p className="text-sm text-lb-muted leading-relaxed">{content.text}</p>;
-    case "numbered":
-      return (
-        <ol className="space-y-1.5 text-sm text-lb-muted leading-relaxed list-decimal list-inside">
-          {content.items.map((item, i) => (
-            <li key={i}>{item}</li>
-          ))}
-        </ol>
-      );
-    case "bullet":
-      return (
-        <ul className="space-y-1.5 text-sm text-lb-muted leading-relaxed list-disc list-inside">
-          {content.items.map((item, i) => (
-            <li key={i}>{item}</li>
-          ))}
-        </ul>
-      );
-    case "mixed":
-      return (
-        <div className="space-y-2 text-sm text-lb-muted leading-relaxed">
-          {content.intro && <p>{content.intro}</p>}
-          <ul className="space-y-1.5 list-disc list-inside">
-            {content.items.map((item, i) => (
-              <li key={i}>{item}</li>
-            ))}
-          </ul>
-          {content.outro && <p>{content.outro}</p>}
-        </div>
-      );
-  }
-}
-
 export default function DeliveryDetailsPage(): React.JSX.Element {
+  const t = useTranslations("DeliveryPage");
+  const tBreadcrumb = useTranslations("Breadcrumb");
   const [openKey, setOpenKey] = useState<string | null>(null);
 
   const toggle = (key: string): void => {
     setOpenKey((prev) => (prev === key ? null : key));
+  };
+
+  const td = (key: string) => t(key as Parameters<typeof t>[0]);
+
+  const renderAnswer = (item: DeliveryItemConfig): React.JSX.Element => {
+    const base = `items.${item.id}`;
+    switch (item.type) {
+      case "paragraph":
+        return (
+          <p className="text-sm text-lb-muted leading-relaxed">
+            {td(`${base}.a`)}
+          </p>
+        );
+      case "mixed":
+        return (
+          <div className="space-y-2 text-sm text-lb-muted leading-relaxed">
+            {item.hasIntro && <p>{td(`${base}.intro`)}</p>}
+            <ul className="space-y-1.5 list-disc list-inside">
+              {item.itemKeys.map((k) => (
+                <li key={k}>{td(`${base}.items.${k}`)}</li>
+              ))}
+            </ul>
+            {item.hasOutro && <p>{td(`${base}.outro`)}</p>}
+          </div>
+        );
+    }
   };
 
   return (
@@ -107,27 +57,29 @@ export default function DeliveryDetailsPage(): React.JSX.Element {
 
       <div className="bg-white px-4 lg:px-6 pt-4">
         <Breadcrumb
-          items={[{ label: "Home", href: "/" }, { label: "Delivery Details" }]}
+          items={[
+            { label: tBreadcrumb("home"), href: "/" },
+            { label: t("breadcrumb") },
+          ]}
         />
       </div>
 
       <div className="bg-white px-4 lg:px-6 py-10 lg:py-16">
         <div className="max-w-3xl mx-auto text-center">
           <p className="text-lb-red text-sm font-semibold tracking-wider uppercase mb-3">
-            Shipping
+            {t("eyebrow")}
           </p>
           <h1 className="text-3xl sm:text-4xl font-bold text-lb-navy tracking-tight mb-4">
-            Delivery Details
+            {t("title")}
           </h1>
-          <p className="text-sm text-lb-muted">配送详情</p>
         </div>
       </div>
 
       <div className="px-4 lg:px-6 py-10 lg:py-16">
         <div className="max-w-3xl mx-auto">
           <div className="divide-y divide-lb-line">
-            {deliveryItems.map((item, idx) => {
-              const key = `${idx}`;
+            {DELIVERY_ITEMS.map((item) => {
+              const key = item.id;
               const isOpen = openKey === key;
 
               return (
@@ -140,10 +92,7 @@ export default function DeliveryDetailsPage(): React.JSX.Element {
                   >
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-semibold text-lb-navy">
-                        {item.questionEn}
-                      </p>
-                      <p className="text-sm text-lb-muted mt-0.5">
-                        {item.questionZh}
+                        {td(`items.${item.id}.q`)}
                       </p>
                     </div>
                     <ChevronDown
@@ -159,11 +108,7 @@ export default function DeliveryDetailsPage(): React.JSX.Element {
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <div className="pb-5">
-                        <div lang="en">{renderAnswer(item.answer.en)}</div>
-                        <div className="border-t border-lb-line my-3" />
-                        <div lang="zh-CN">{renderAnswer(item.answer.zh)}</div>
-                      </div>
+                      <div className="pb-5">{renderAnswer(item)}</div>
                     </div>
                   </div>
                 </div>

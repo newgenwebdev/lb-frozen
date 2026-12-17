@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Heart, Trash2, ShoppingCart, ArrowLeft } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import ProtectedNavbar from "@/components/layout/ProtectedNavbar";
@@ -13,6 +14,7 @@ import { useAuthContext } from "@/lib/AuthContext";
 import { useRouter } from "next/navigation";
 
 export default function WishlistPage() {
+  const t = useTranslations("WishlistPage");
   const router = useRouter();
   const { customer } = useAuthContext();
   const { items, loading, removeFromWishlist, clearWishlist } = useWishlist();
@@ -66,16 +68,16 @@ export default function WishlistPage() {
         <div className=" mx-auto px-4 py-16 text-center">
           <Heart className="w-16 h-16 text-lb-steel mx-auto mb-4" />
           <h1 className="text-2xl font-bold text-lb-navy mb-2">
-            Your wishlist is empty
+            {t("emptyTitle")}
           </h1>
           <p className="text-lb-muted mb-6">
-            Start adding your favorite items to keep track of them.
+            {t("emptySubtitle")}
           </p>
           <Link
             href="/products"
             className="inline-flex items-center gap-2 bg-lb-panel text-white px-6 py-3 rounded-xs font-semibold hover:bg-lb-navy-deep transition-colors"
           >
-            Browse Products
+            {t("browseProducts")}
           </Link>
         </div>
         <SiteFooter />
@@ -99,10 +101,10 @@ export default function WishlistPage() {
             </button>
             <div>
               <h1 className="text-2xl lg:text-3xl font-bold text-lb-navy">
-                My Wishlist
+                {t("title")}
               </h1>
               <p className="text-lb-muted">
-                {items.length} {items.length === 1 ? "item" : "items"}
+                {t("itemCount", { count: items.length })}
               </p>
             </div>
           </div>
@@ -113,7 +115,7 @@ export default function WishlistPage() {
               className="text-red-600 hover:text-red-700 text-sm font-medium flex items-center gap-1"
             >
               <Trash2 className="w-4 h-4" />
-              Clear all
+              {t("clearAll")}
             </button>
           )}
         </div>
@@ -142,17 +144,16 @@ export default function WishlistPage() {
               <Heart className="w-12 h-12 text-lb-steel" />
             </div>
             <h2 className="text-xl font-semibold text-lb-navy mb-2">
-              Your wishlist is empty
+              {t("emptyTitle")}
             </h2>
             <p className="text-lb-muted mb-6 max-w-md mx-auto">
-              Start adding items you love by clicking the heart icon on any
-              product.
+              {t("emptySubtitleHint")}
             </p>
             <Link
               href="/products"
               className="inline-flex items-center gap-2 bg-lb-panel text-white px-6 py-3 rounded-xs font-semibold hover:bg-lb-navy-deep transition-colors"
             >
-              Browse Products
+              {t("browseProducts")}
             </Link>
           </div>
         ) : (
@@ -181,7 +182,7 @@ export default function WishlistPage() {
                     <div className="relative aspect-square bg-lb-paper">
                       {discount > 0 && (
                         <div className="absolute top-3 left-3 bg-lb-red text-white text-xs font-semibold px-3 py-1 rounded-xs z-10">
-                          {discount}% OFF
+                          {t("percentOff", { discount })}
                         </div>
                       )}
 
@@ -210,7 +211,7 @@ export default function WishlistPage() {
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center text-lb-steel">
-                          No Image
+                          {t("noImage")}
                         </div>
                       )}
                     </div>
@@ -257,7 +258,7 @@ export default function WishlistPage() {
                       ) : (
                         <>
                           <ShoppingCart className="w-4 h-4" />
-                          Add to Cart
+                          {t("addToCart")}
                         </>
                       )}
                     </button>
@@ -276,7 +277,7 @@ export default function WishlistPage() {
               className="inline-flex items-center gap-2 text-lb-panel font-medium hover:underline"
             >
               <ArrowLeft className="w-4 h-4" />
-              Continue Shopping
+              {t("continueShopping")}
             </Link>
           </div>
         )}
@@ -287,7 +288,7 @@ export default function WishlistPage() {
       {/* Clear All Confirmation Dialog */}
       <Dialog open={clearAllDialogOpen} onOpenChange={setClearAllDialogOpen}>
         <DialogContent className="sm:max-w-md p-0 rounded-xs overflow-hidden">
-          <DialogTitle className="sr-only">Clear wishlist confirmation</DialogTitle>
+          <DialogTitle className="sr-only">{t("clearDialog.srTitle")}</DialogTitle>
           <button
             onClick={() => setClearAllDialogOpen(false)}
             className="absolute right-4 top-4 text-lb-steel hover:text-lb-muted z-10"
@@ -303,9 +304,9 @@ export default function WishlistPage() {
               <Heart className="w-10 h-10 text-red-500" />
             </div>
 
-            <h2 className="text-xl font-bold text-lb-navy mb-2">Clear your wishlist?</h2>
+            <h2 className="text-xl font-bold text-lb-navy mb-2">{t("clearDialog.title")}</h2>
             <p className="text-lb-muted mb-6">
-              Are you sure you want to remove all {items.length} items from your wishlist? This action cannot be undone.
+              {t("clearDialog.description", { count: items.length })}
             </p>
 
             <div className="space-y-3">
@@ -317,10 +318,10 @@ export default function WishlistPage() {
                 {clearing ? (
                   <>
                     <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
-                    Clearing...
+                    {t("clearDialog.clearing")}
                   </>
                 ) : (
-                  "Yes, clear all"
+                  t("clearDialog.confirm")
                 )}
               </button>
               <button
@@ -328,7 +329,7 @@ export default function WishlistPage() {
                 disabled={clearing}
                 className="w-full py-3.5 rounded-xs font-medium text-lb-muted border border-lb-line hover:bg-lb-paper transition-colors disabled:opacity-50"
               >
-                Cancel
+                {t("clearDialog.cancel")}
               </button>
             </div>
           </div>

@@ -1,17 +1,21 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import ProfileSidebar from "@/components/layout/ProfileSidebar";
 import Breadcrumb from "@/components/shared/Breadcrumb";
 
 export default function HelpSupportPage() {
+  const t = useTranslations("HelpPage");
+  const tBreadcrumb = useTranslations("Breadcrumb");
+
   return (
     <div className="mx-auto px-4 sm:px-6 py-4 sm:py-8">
       <Breadcrumb
         items={[
-          { label: "Home", href: "/" },
-          { label: "Profile & settings" },
+          { label: tBreadcrumb("home"), href: "/" },
+          { label: t("breadcrumb") },
         ]}
       />
 
@@ -25,10 +29,10 @@ export default function HelpSupportPage() {
           {/* Header */}
           <div className="border rounded-t-xs border-lb-line p-6 mb-0">
             <h2 className="text-2xl font-bold text-lb-navy mb-2">
-              Help and support
+              {t("title")}
             </h2>
             <p className="text-sm text-lb-muted">
-              Get help with orders or matters related to LB Frozen Food
+              {t("subtitle")}
             </p>
           </div>
 
@@ -64,10 +68,10 @@ export default function HelpSupportPage() {
                 </div>
                 <div className="flex-1">
                   <h3 className="font-semibold text-lb-navy mb-2">
-                    Need help? Send us an email
+                    {t("emailCard.title")}
                   </h3>
                   <p className="text-sm text-lb-muted mb-4">
-                    Got a question? Message us, we&apos;ll reply within 24 hours.
+                    {t("emailCard.description")}
                   </p>
                   <Button
                     className="text-white border-0 bg-lb-red hover:bg-lb-red-dark"
@@ -85,7 +89,7 @@ export default function HelpSupportPage() {
                         d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
                       />
                     </svg>
-                    Send email
+                    {t("emailCard.cta")}
                   </Button>
                 </div>
               </div>
@@ -118,10 +122,10 @@ export default function HelpSupportPage() {
                 </div>
                 <div className="flex-1">
                   <h3 className="font-semibold text-lb-navy mb-2">
-                    Prefer to talk? Give us a call
+                    {t("callCard.title")}
                   </h3>
                   <p className="text-sm text-lb-muted mb-4">
-                    Our customer service line is open from Mon–Fri, 9AM–6PM (GMT+7).
+                    {t("callCard.description")}
                   </p>
                   <Button
                     className="text-white border-0 bg-lb-red hover:bg-lb-red-dark"
@@ -139,7 +143,7 @@ export default function HelpSupportPage() {
                         d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
                       />
                     </svg>
-                    Call now
+                    {t("callCard.cta")}
                   </Button>
                 </div>
               </div>
@@ -151,16 +155,16 @@ export default function HelpSupportPage() {
             <div className="flex items-center justify-between mb-6">
               <div>
                 <h3 className="text-lg font-bold text-lb-navy mb-1">
-                  What is your category of difficulty?
+                  {t("faq.title")}
                 </h3>
                 <p className="text-sm text-lb-muted">
-                  Find answers to frequently asked questions that may help you.
+                  {t("faq.subtitle")}
                 </p>
               </div>
               <div className="relative w-64">
                 <Input
                   type="text"
-                  placeholder="Search FAQ Category"
+                  placeholder={t("faq.searchPlaceholder")}
                   className="pr-10"
                 />
                 <svg
@@ -202,12 +206,12 @@ export default function HelpSupportPage() {
                     />
                   </svg>
                 </div>
-                <h4 className="font-semibold text-lb-navy mb-2">Account</h4>
+                <h4 className="font-semibold text-lb-navy mb-2">{t("faq.categories.account.title")}</h4>
                 <p className="text-sm text-lb-muted mb-4">
-                  Billing, security, access control, and more account management features.
+                  {t("faq.categories.account.description")}
                 </p>
                 <Button variant="outline" className="w-full text-lb-muted border-lb-line hover:bg-lb-paper">
-                  View all
+                  {t("faq.viewAll")}
                 </Button>
               </div>
 
@@ -233,12 +237,12 @@ export default function HelpSupportPage() {
                     />
                   </svg>
                 </div>
-                <h4 className="font-semibold text-lb-navy mb-2">Orders</h4>
+                <h4 className="font-semibold text-lb-navy mb-2">{t("faq.categories.orders.title")}</h4>
                 <p className="text-sm text-lb-muted mb-4">
-                  Order placement, tracking, cancellation, and order history management.
+                  {t("faq.categories.orders.description")}
                 </p>
                 <Button variant="outline" className="w-full text-lb-muted border-lb-line hover:bg-lb-paper">
-                  View all
+                  {t("faq.viewAll")}
                 </Button>
               </div>
 
@@ -264,12 +268,12 @@ export default function HelpSupportPage() {
                     />
                   </svg>
                 </div>
-                <h4 className="font-semibold text-lb-navy mb-2">Shipping & Delivery</h4>
+                <h4 className="font-semibold text-lb-navy mb-2">{t("faq.categories.shipping.title")}</h4>
                 <p className="text-sm text-lb-muted mb-4">
-                  Shipping options, estimated delivery time, and tracking details.
+                  {t("faq.categories.shipping.description")}
                 </p>
                 <Button variant="outline" className="w-full text-lb-muted border-lb-line hover:bg-lb-paper">
-                  View all
+                  {t("faq.viewAll")}
                 </Button>
               </div>
 
@@ -295,12 +299,12 @@ export default function HelpSupportPage() {
                     />
                   </svg>
                 </div>
-                <h4 className="font-semibold text-lb-navy mb-2">Payment & Billing</h4>
+                <h4 className="font-semibold text-lb-navy mb-2">{t("faq.categories.payment.title")}</h4>
                 <p className="text-sm text-lb-muted mb-4">
-                  Accepted payment methods, failed payments, and refund process.
+                  {t("faq.categories.payment.description")}
                 </p>
                 <Button variant="outline" className="w-full text-lb-muted border-lb-line hover:bg-lb-paper">
-                  View all
+                  {t("faq.viewAll")}
                 </Button>
               </div>
 
@@ -326,12 +330,12 @@ export default function HelpSupportPage() {
                     />
                   </svg>
                 </div>
-                <h4 className="font-semibold text-lb-navy mb-2">Returns</h4>
+                <h4 className="font-semibold text-lb-navy mb-2">{t("faq.categories.returns.title")}</h4>
                 <p className="text-sm text-lb-muted mb-4">
-                  All about the return policy, process, and refund timeline. Can help for future.
+                  {t("faq.categories.returns.description")}
                 </p>
                 <Button variant="outline" className="w-full text-lb-muted border-lb-line hover:bg-lb-paper">
-                  View all
+                  {t("faq.viewAll")}
                 </Button>
               </div>
 
@@ -363,12 +367,12 @@ export default function HelpSupportPage() {
                     />
                   </svg>
                 </div>
-                <h4 className="font-semibold text-lb-navy mb-2">Technical Support</h4>
+                <h4 className="font-semibold text-lb-navy mb-2">{t("faq.categories.technical.title")}</h4>
                 <p className="text-sm text-lb-muted mb-4">
-                  The FAQ for our app, website, and login troubleshooting.
+                  {t("faq.categories.technical.description")}
                 </p>
                 <Button variant="outline" className="w-full text-lb-muted border-lb-line hover:bg-lb-paper">
-                  View all
+                  {t("faq.viewAll")}
                 </Button>
               </div>
             </div>

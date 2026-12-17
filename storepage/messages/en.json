@@ -330,5 +330,874 @@
     "siteName": "LB Frozen Food",
     "title": "LB Frozen Food Marketing Sdn Bhd | Frozen Food Wholesale & Delivery, Klang Valley",
     "description": "Frozen food wholesaler in Sri Damansara, Kuala Lumpur: fish balls and steamboat items, dim sum, fried snacks, seafood and meat. HALAL-certified goods, refrigerated delivery across the Klang Valley, and retail orders online or by self-pickup."
+  },
+  "Listing": {
+    "filters": "Filters",
+    "filter": "Filter",
+    "findCategories": "Find categories",
+    "noCategoriesFound": "No categories found",
+    "ratings": "Ratings",
+    "applyFilters": "Apply Filters",
+    "resultsAll": "Products",
+    "resultsForQuery": "Products for \"{query}\"",
+    "resultsInCategory": "Products in {category}",
+    "resultsForQueryInCategory": "Products for \"{query}\" in {category}",
+    "flashSale": "Flash sale",
+    "trends": "Trends",
+    "onBrand": "On brand",
+    "badgeFlashSale": "Flash Sale",
+    "badgeTrending": "Trending",
+    "badgeOnBrand": "On Brand",
+    "starsAndUp": "{rating}+ Stars",
+    "searchBadge": "Search: {query}",
+    "clearAll": "Clear all",
+    "sortBy": "Sort by: {label}",
+    "sort": {
+      "recommended": "Recommended",
+      "newest": "Newest",
+      "oldest": "Oldest",
+      "nameAsc": "Name A-Z",
+      "nameDesc": "Name Z-A"
+    },
+    "delivery": {
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "few_days": "Few days",
+      "anytime": "Anytime"
+    },
+    "variantNotAvailable": "Product variant not available",
+    "ratingWithReviews": "{rating} ({count, plural, one {# review} other {# reviews}})",
+    "noVariants": "No variants",
+    "addToCartFailed": "Failed to add to cart",
+    "empty": {
+      "title": "No products found",
+      "noResultsFor": "No results for \"{query}\"",
+      "description": "Try checking the spelling or using different keywords.",
+      "backToHome": "Back to home",
+      "showAllProducts": "Show all products"
+    },
+    "pagination": {
+      "prev": "Prev",
+      "next": "Next"
+    },
+    "loadingProducts": "Loading products...",
+    "loadingResults": "Loading results...",
+    "search": {
+      "title": "Find what you want...",
+      "placeholder": "Search your seafood here",
+      "allCategories": "All categories",
+      "loading": "Loading...",
+      "button": "Search",
+      "popularSearches": "Popular searches",
+      "recentSearches": "Recent searches",
+      "noRecentSearches": "No recent searches yet",
+      "noRecentSearchesHint": "Start searching for your favorite seafood!"
+    }
+  },
+  "ProductCard": {
+    "addedToWishlist": "Added to wishlist",
+    "removedFromWishlist": "Removed from wishlist",
+    "percentOff": "{percent}% OFF",
+    "noImage": "No Image",
+    "soldCount": "{count} sold"
+  },
+  "Price": {
+    "percentOff": "{percent}% OFF",
+    "vipPriceBadge": "⭐ VIP Price",
+    "bulkPriceBadge": "📦 Bulk Price",
+    "supplierPriceBadge": "🏭 Supplier Price",
+    "retailLabel": "Retail:",
+    "bulkLabel": "Bulk:",
+    "vipLabel": "VIP:"
+  },
+  "ProductDetail": {
+    "failedToLoad": "Failed to load product",
+    "popularChoiceDefault": "Shoppers love this product",
+    "optionFallback": "Option",
+    "failedToAddToCart": "Failed to add to cart",
+    "failedToCheckout": "Failed to proceed to checkout",
+    "notFoundTitle": "Product Not Found",
+    "notFoundDescription": "The product you're looking for doesn't exist.",
+    "browseProducts": "Browse Products",
+    "removedFromWishlist": "Removed from wishlist",
+    "addedToWishlist": "Added to wishlist",
+    "tabAbout": "About",
+    "tabReviews": "Reviews",
+    "aboutTitle": "About this product",
+    "noDescription": "No description available.",
+    "onSale": "On Sale",
+    "dealsRank": "No-{rank} on Today Deals",
+    "reviewCount": "{count, plural, one {# review} other {# reviews}}",
+    "soldCount": "{count} sold",
+    "itemsInStock": "{count} items in stock",
+    "outOfStock": "Out of Stock",
+    "adding": "Adding...",
+    "buyNow": "Buy it now",
+    "addToCart": "Add to cart",
+    "popularChoice": "Popular choice",
+    "trending": "Trending",
+    "trendingGrowth": "↑ {percent}% from last week",
+    "soldThisWeek": "sold this week",
+    "paymentOptions": "Payment options"
+  },
+  "SimilarItems": {
+    "title": "Similar items",
+    "failedToAddToCart": "Failed to add to cart",
+    "removedFromWishlist": "Removed from wishlist",
+    "addedToWishlist": "Added to wishlist",
+    "percentOff": "{percent}% OFF",
+    "trends": "📈 Trends",
+    "soldCount": "{count} sold"
+  },
+  "Reviews": {
+    "deleteConfirm": "Are you sure you want to delete this review?",
+    "deleteFailed": "Failed to delete review",
+    "customerFallback": "Customer",
+    "verifiedPurchase": "Verified Purchase",
+    "yourReview": "Your Review",
+    "reviewPhotoAlt": "Review photo {index}",
+    "helpful": "Helpful ({count})",
+    "deleting": "Deleting...",
+    "delete": "Delete",
+    "loginToMarkHelpful": "Please log in to mark reviews as helpful",
+    "overviewTitle": "Reviews overview",
+    "ratingOutOf": "{rating} of 5.0",
+    "totalReviews": "{count} reviews",
+    "alreadyReviewed": "You have already reviewed this product. <link>View your orders</link> to manage your reviews.",
+    "purchaseRequired": "To write a review, you need to have purchased this product. <link>Go to My Orders</link> to review products from your completed orders.",
+    "shareExperienceTitle": "Share Your Experience",
+    "shareExperienceDesc": "Have you used this product? Share your thoughts and help others make informed decisions. Your review will be visible after moderation.",
+    "writeReview": "Write a Review",
+    "alreadyHaveAccount": "Already have an account? <link>Log in</link> to write reviews for your purchased products.",
+    "allReviews": "All reviews ({count})",
+    "clearFilter": "Clear filter",
+    "filterAll": "All ratings",
+    "filterStars": "{count, plural, one {# star} other {# stars}}",
+    "sortRecent": "Most recent",
+    "sortHelpful": "Most helpful",
+    "sortHigh": "Highest rating",
+    "sortLow": "Lowest rating",
+    "noReviewsForRating": "No {stars}-star reviews yet",
+    "noReviewsYet": "No reviews yet. Be the first to review this product!"
+  },
+  "ReviewCard": {
+    "verifiedPurchase": "✓ Verified Purchase",
+    "fallbackTitle": "Product Review"
+  },
+  "GuestReview": {
+    "errors": {
+      "ratingRequired": "Please select a rating",
+      "nameRequired": "Name is required",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Please enter a valid email",
+      "contentRequired": "Review content is required",
+      "contentMinLength": "Review must be at least 10 characters",
+      "uploadFailed": "Failed to upload images. Please try again.",
+      "submitFailed": "Failed to submit review. Please try again."
+    },
+    "submitSuccess": "Thank you for your review! It will be visible after moderation.",
+    "title": "Write a Review for",
+    "ratingLabel": "Rating",
+    "nameLabel": "Your Name",
+    "namePlaceholder": "John Doe",
+    "emailLabel": "Email",
+    "emailPlaceholder": "john@example.com",
+    "phoneLabel": "Phone Number (Optional)",
+    "phonePlaceholder": "+60 12-345 6789",
+    "reviewTitleLabel": "Review Title (Optional)",
+    "reviewTitlePlaceholder": "Summarize your experience",
+    "contentLabel": "Your Review",
+    "contentPlaceholder": "Tell us about your experience with this product...",
+    "minCharsHint": "Minimum 10 characters",
+    "photosLabel": "Photos (Optional)",
+    "moderationNotice": "<strong>Note:</strong> Your review will be visible after our team reviews it. This usually takes 1-2 business days.",
+    "cancel": "Cancel",
+    "submitting": "Submitting...",
+    "submit": "Submit Review"
+  },
+  "Share": {
+    "whatsappMessage": "Check out {title}: {url}",
+    "title": "Share products",
+    "productLink": "Product link",
+    "orShareTo": "Or share to"
+  },
+  "Gallery": {
+    "percentOff": "{percent}% OFF",
+    "shareProduct": "Share product",
+    "removeFromWishlist": "Remove from wishlist",
+    "addToWishlist": "Add to wishlist",
+    "previousImage": "Previous image",
+    "nextImage": "Next image",
+    "zoomImage": "Zoom image",
+    "imageAlt": "{title} - Image {index}",
+    "goToImage": "Go to image {index}",
+    "close": "Close",
+    "videoNotSupported": "Your browser does not support video playback.",
+    "reviewImageAlt": "Review image {index}",
+    "thumbnailAlt": "Thumbnail {index}"
+  },
+  "Uploader": {
+    "maxFilesAlert": "Maximum {maxFiles} photos allowed",
+    "invalidImageAlert": "File {fileName} is not a valid image",
+    "fileTooLargeAlert": "File {fileName} is too large. Max size: {maxSizeMB}MB",
+    "addPhotos": "Add Photos ({current}/{max})",
+    "hint": "Max {maxFiles} photos, {maxSizeMB}MB each. Photos will be uploaded when you submit.",
+    "previewAlt": "Preview",
+    "uploading": "Uploading {count, plural, one {# photo} other {# photos}}..."
+  },
+  "Cart": {
+    "loading": "Loading cart...",
+    "title": "Your cart ({count} items)",
+    "clearAll": "Clear all",
+    "noImage": "No Image",
+    "wholesalePrice": "Wholesale price",
+    "shippingTo": "Shipping to",
+    "selectDeliveryAddress": "Select delivery address",
+    "noAddressSelected": "No address selected",
+    "proceedToCheckout": "Proceed to Checkout",
+    "discount": "Discount ({code})",
+    "freeShipping": "Free",
+    "remove": "Remove",
+    "memberPromoFallback": "MEMBER PROMO",
+    "empty": {
+      "imageAlt": "Empty cart",
+      "title": "No products yet",
+      "description": "Added products will appear here",
+      "exploreProducts": "Explore products"
+    },
+    "promo": {
+      "title": "Member Exclusive Promo",
+      "description": "Click below to automatically apply the best available membership promo to your cart",
+      "applyButton": "Apply Member Promo",
+      "applying": "Applying...",
+      "applied": "Promo Applied ✓",
+      "percentOff": "{value}% off",
+      "amountOff": "RM{amount} off",
+      "cartNotFound": "Cart not found",
+      "applyFailed": "Failed to apply promo",
+      "applySuccess": "Membership promo applied successfully!",
+      "removed": "Promo code removed",
+      "removeFailed": "Failed to remove promo"
+    },
+    "memberPerks": {
+      "title": "Exclusive Member Perks",
+      "description": "Join our membership to unlock promo codes and special discounts on your favorite products.",
+      "joinButton": "Join Membership"
+    },
+    "premium": {
+      "badge": "Premium member",
+      "title": "Save more with LB Frozen Premium",
+      "description": "More discount, more benefits, just for you",
+      "learnMore": "Learn more"
+    },
+    "removeDialog": {
+      "srTitle": "Remove item from cart",
+      "imageAlt": "Remove from cart",
+      "title": "Remove item from cart?",
+      "description": "Remove this item? You can add it again later if you change your mind.",
+      "cancel": "No, keep this"
+    },
+    "clearDialog": {
+      "srTitle": "Clear cart confirmation",
+      "title": "Clear your cart?",
+      "description": "Are you sure you want to remove all {count} items from your cart? This action cannot be undone.",
+      "clearing": "Clearing...",
+      "confirm": "Yes, clear all",
+      "cancel": "Cancel"
+    },
+    "toast": {
+      "updateQuantityFailed": "Failed to update quantity",
+      "removeItemFailed": "Failed to remove item",
+      "clearSuccess": "Cart cleared successfully",
+      "clearFailed": "Failed to clear cart"
+    }
+  },
+  "OrderSummary": {
+    "title": "Order summary",
+    "subtotalItems": "Subtotal ({count} items)",
+    "savings": "Savings",
+    "shipping": "Shipping",
+    "selectDeliveryArea": "Select delivery area",
+    "taxes": "Taxes",
+    "shownAtCheckout": "Shown at checkout",
+    "estimatedTotal": "Estimated total",
+    "processing": "Processing...",
+    "proceedToPayment": "Proceed to payment",
+    "promoCoinHint": "You can apply promo code and coin on the next step"
+  },
+  "PWP": {
+    "title": "Special offers for you",
+    "subtitle": "Purchase with purchase deals unlocked by your cart.",
+    "outOfStock": "Out of stock",
+    "adding": "Adding...",
+    "add": "Add",
+    "addFailed": "Failed to add offer"
+  },
+  "CheckoutStepper": {
+    "checkout": "Checkout",
+    "shipping": "Shipping",
+    "payment": "Payment"
+  },
+  "DeliveryArea": {
+    "placeholder": "Select your delivery area...",
+    "zoneLabel": "Zone {zone} — {price}"
+  },
+  "AddressDialog": {
+    "editTitle": "Edit delivery address",
+    "addTitle": "Add new delivery address",
+    "firstName": "First name",
+    "firstNamePlaceholder": "Ahmad",
+    "lastName": "Last name",
+    "lastNamePlaceholder": "Fauzi",
+    "city": "City",
+    "selectCity": "Select city",
+    "cities": {
+      "Kuala Lumpur": "Kuala Lumpur",
+      "Penang": "Penang",
+      "Johor Bahru": "Johor Bahru",
+      "Ipoh": "Ipoh",
+      "Shah Alam": "Shah Alam",
+      "Petaling Jaya": "Petaling Jaya",
+      "Subang Jaya": "Subang Jaya",
+      "Kota Kinabalu": "Kota Kinabalu",
+      "Kuching": "Kuching",
+      "Melaka": "Melaka"
+    },
+    "state": "State",
+    "selectState": "Select state",
+    "states": {
+      "Kuala Lumpur": "Kuala Lumpur",
+      "Selangor": "Selangor",
+      "Penang": "Penang",
+      "Johor": "Johor",
+      "Perak": "Perak",
+      "Sabah": "Sabah",
+      "Sarawak": "Sarawak",
+      "Melaka": "Melaka",
+      "Negeri Sembilan": "Negeri Sembilan",
+      "Pahang": "Pahang",
+      "Kedah": "Kedah",
+      "Kelantan": "Kelantan",
+      "Terengganu": "Terengganu",
+      "Perlis": "Perlis",
+      "Putrajaya": "Putrajaya",
+      "Labuan": "Labuan"
+    },
+    "deliveryArea": "Delivery area",
+    "selectDeliveryArea": "Select delivery area",
+    "buildingType": "Building type",
+    "selectBuildingType": "Select type",
+    "buildingTypes": {
+      "Apartment": "Apartment",
+      "House": "House",
+      "Office": "Office",
+      "Condominium": "Condominium",
+      "Townhouse": "Townhouse",
+      "Shop": "Shop"
+    },
+    "unitNumber": "Unit/Building number",
+    "phoneNumber": "Phone number",
+    "zipCode": "Zip Code",
+    "fullAddress": "Full address",
+    "fullAddressPlaceholder": "No 10, Jalan Bukit, Taman Impian, 50050 Kuala Lumpur, Malaysia",
+    "setDefault": "Set as default address",
+    "saving": "Saving...",
+    "updateButton": "Update address",
+    "confirmButton": "Confirm and save",
+    "newAddress": "New address",
+    "toast": {
+      "updated": "Address updated successfully",
+      "added": "Address added successfully",
+      "saveFailed": "Failed to save address. Please try again."
+    }
+  },
+  "CardDialog": {
+    "title": "Add New Card",
+    "cardInformation": "Card Information",
+    "cancel": "Cancel",
+    "saving": "Saving...",
+    "saveCard": "Save Card",
+    "saveFailed": "Failed to save card"
+  },
+  "Checkout": {
+    "loading": "Loading checkout...",
+    "shippingAddress": "Shipping address",
+    "defaultBadge": "Default",
+    "edit": "Edit",
+    "areaLabel": "Area: {area}",
+    "noAddresses": "No shipping addresses found",
+    "cartItemsTitle": "Items in your cart ({count})",
+    "qty": "Qty: {quantity}",
+    "guestForm": {
+      "firstName": "First Name *",
+      "lastName": "Last Name *",
+      "address1": "Address Line 1 *",
+      "address2": "Address Line 2",
+      "city": "City *",
+      "province": "Province/State",
+      "deliveryArea": "Delivery Area *",
+      "selectDeliveryArea": "Select delivery area...",
+      "postalCode": "Postal Code *",
+      "country": "Country *",
+      "malaysia": "Malaysia",
+      "phone": "Phone"
+    },
+    "errors": {
+      "zoneUnavailable": "Shipping option not available for this zone. Please contact support.",
+      "applyShippingFailed": "Failed to apply shipping. Please try again.",
+      "missingDeliveryArea": "Please add or update your delivery address with a Klang Valley delivery area.",
+      "requiredFields": "Please fill in all required fields.",
+      "setAddressFailed": "Failed to set shipping address. Please try again."
+    }
+  },
+  "Payment": {
+    "preparingOrder": "Preparing your order…",
+    "processingPayment": "Processing Payment...",
+    "payNow": "Pay Now",
+    "contactInfo": "Contact Information",
+    "emailAddress": "Email Address *",
+    "emailPlaceholder": "your@email.com",
+    "emailHint": "We'll send your order confirmation to this email",
+    "paymentMethod": "Payment method",
+    "addNewCard": "Add new card",
+    "guestEnterCard": "Enter your card details below to complete your purchase.",
+    "guestFillBilling": "Fill in your billing information below, then proceed to enter card details.",
+    "cardFallback": "Card",
+    "expires": "Expires {month}/{year}",
+    "useDifferentCard": "Use a different card",
+    "noSavedMethods": "No saved payment methods",
+    "addACard": "Add a Card",
+    "cardDetails": "Card details",
+    "initializingPayment": "Initializing secure payment...",
+    "tryAgain": "Try Again",
+    "saveForFuture": "Save for future payments",
+    "securePayment": "Secure payment",
+    "billingAddress": "Billing address",
+    "noBillingAddresses": "No billing addresses found",
+    "continueToPayment": "Continue to Payment",
+    "orderItemsTitle": "Order items ({count})",
+    "payAmount": "Pay RM{amount}",
+    "productFallback": "Product",
+    "countries": {
+      "my": "Malaysia",
+      "sg": "Singapore",
+      "id": "Indonesia"
+    },
+    "success": {
+      "iconAlt": "Payment Success",
+      "title": "Payment successful!",
+      "subtitle": "Thank you for your purchase. Your order has been placed successfully.",
+      "noImage": "No image",
+      "orderId": "ID : #ORD-{id}",
+      "total": "Total : {amount}",
+      "saved": "🎉 Saved {amount}!",
+      "shippingTo": "Shipping to",
+      "confirmationSent": "Order confirmation has been sent to <emailTag>{email}</emailTag>",
+      "backToHome": "Back to home",
+      "trackOrder": "Track order"
+    },
+    "promo": {
+      "title": "Promo code",
+      "description": "If you have a promo code, you can enter it here.",
+      "placeholder": "Enter promo code",
+      "applying": "Applying...",
+      "apply": "Apply",
+      "applied": "Applied: <codeTag>{code}</codeTag>",
+      "remove": "Remove",
+      "enterRequired": "Please enter a promo code",
+      "appliedMessage": "Promo code {code} applied",
+      "invalid": "Invalid promo code",
+      "removeFailed": "Failed to remove promo code"
+    },
+    "errors": {
+      "paymentFailed": "Payment failed",
+      "paymentNotCompleted": "Payment was not completed. Please try again.",
+      "paymentFailedRetry": "Payment failed. Please try again.",
+      "initFailed": "Failed to initialize payment",
+      "requires3ds": "This card requires additional authentication. Please use 'Use a different card' option.",
+      "emailRequired": "Please enter your email address",
+      "billingRequired": "Please fill in all required billing address fields"
+    }
+  },
+  "Breadcrumb": {
+    "ariaLabel": "Breadcrumb",
+    "home": "Home"
+  },
+  "Auth": {
+    "loading": "Loading...",
+    "login": {
+      "title": "Welcome back!",
+      "subtitle": "Log in now and buy the items you have saved in your cart.",
+      "invalidCredentials": "Invalid email or password",
+      "emailLabel": "Email",
+      "emailPlaceholder": "Enter your email",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "rememberMe": "Remember me",
+      "forgotPassword": "Forgot password?",
+      "loggingIn": "Logging in...",
+      "submit": "Login"
+    },
+    "resetPassword": {
+      "strength": {
+        "strong": "Strong",
+        "medium": "Medium",
+        "weak": "Weak"
+      },
+      "errors": {
+        "sendFailed": "Failed to send reset email. Please try again.",
+        "resetFailed": "Failed to reset password. The link may have expired."
+      },
+      "checkEmail": {
+        "title": "Check your email",
+        "description": "We have sent a password reset link to your email address."
+      },
+      "backToLogin": "Back to Login",
+      "forgot": {
+        "title": "Forgot Password?",
+        "description": "Enter your email address and we'll send you a link to reset your password.",
+        "emailLabel": "Email Address",
+        "sending": "Sending...",
+        "submit": "Send Reset Link"
+      },
+      "confirm": {
+        "title": "Create new password",
+        "description": "Create a strong password and don't<br></br>forget it again, okay?",
+        "requirements": {
+          "symbol": "Contain 1 symbol",
+          "uppercase": "Contain 1 Uppercase",
+          "minLength": "Minimal 8 character",
+          "number": "Using 1 number"
+        },
+        "reenterLabel": "Re-enter",
+        "reenterPlaceholder": "Re-enter your password",
+        "processing": "Processing...",
+        "submit": "Confirm"
+      }
+    },
+    "resetPasswordSuccess": {
+      "illustrationAlt": "Success Illustration",
+      "title": "Successfully changed",
+      "description": "Now you can log in again with your<br></br>new password.",
+      "cta": "Log in again"
+    },
+    "otp": {
+      "title": "Enter the OTP Code",
+      "description": "We will send an OTP code to your<br></br>email to reset your password.",
+      "submit": "Login",
+      "resend": "Resend code"
+    }
+  },
+  "AboutPage": {
+    "breadcrumb": "About Us",
+    "hero": {
+      "reviewCount": "120+ Review",
+      "title": "Fresh Taste, Frozen for<br></br>Your Convenience",
+      "subtitle": "From a humble family kitchen to a trusted frozen food supplier across Malaysia — discover the story behind nearly three decades of consistent quality, fair pricing, and reliable supply.",
+      "exploreMenu": "Explore Menu",
+      "bookOrder": "Book Order",
+      "bubbles": {
+        "left": "Love this!",
+        "center": "So delicious",
+        "right": "Yummyyy"
+      }
+    },
+    "whyChooseUs": {
+      "eyebrow": "Why Choose Us",
+      "title": "Quick facts that highlight our quality, freshness, and trusted frozen supply",
+      "cards": {
+        "selection": {
+          "title": "Wide Frozen Seafood<br></br>Selection",
+          "description": "From fish balls, seafood tofu, crab sticks, and more — ready for every kitchen need."
+        },
+        "variety": {
+          "title": "25+ A variety of fresh and quality seafood"
+        },
+        "homeQuality": {
+          "title": "Affordable Quality for Every Home",
+          "description": "Providing fair pricing so families and businesses can enjoy seafood anytime."
+        },
+        "affordable": {
+          "title": "Affordable Seafood, Trusted Quality"
+        }
+      }
+    },
+    "story": {
+      "eyebrow": "Our Story",
+      "title": "From a family kitchen to Malaysia's trusted frozen food partner",
+      "frames": {
+        "f1": "LB Frozen Food Marketing Sdn. Bhd. was <highlight>established in 1996,</highlight> originating from a humble family-run business. It began with the <highlight>handmade production</highlight> of homemade pork meatballs, gradually building a strong foundation step by step. <highlight>In its early days,</highlight> the company mainly supplied local hawkers, helping them deliver consistent and delicious food to their customers.",
+        "f2": "With a <highlight>strong commitment</highlight> to freshness and strict quality control, LB Frozen Food steadily built a solid reputation in the market. As customer demand grew, the company continuously expanded its product range, <highlight>introducing a variety of in-house products</highlight> such as beancurd sheets, dim sum, and traditional local delicacies. This expansion not only provided customers with more choices but also <highlight>strengthened the company's overall competitiveness.</highlight>",
+        "f3": "Over the years, LB Frozen Food has evolved from a small home-based operation into a comprehensive frozen food supplier, serving both wholesale and retail markets. Today, its customer base extends beyond hawkers to include <highlight>restaurants, grocery stores, and mini marts.</highlight>"
+      },
+      "stats": {
+        "foundedLabel": "Founded",
+        "founderLabel": "Founder",
+        "headquartersLabel": "Headquarters",
+        "headquartersValue": "Sri Damansara, Kuala Lumpur",
+        "businessTypeLabel": "Business Type",
+        "businessTypeValue": "Wholesale & Retail"
+      }
+    },
+    "whoWeServed": {
+      "eyebrow": "Who We Served",
+      "title": "From hawker stalls to homes, our frozen food serves Malaysia.",
+      "items": {
+        "hawkers": {
+          "label": "Hawkers",
+          "description": "Ready-to-cook products that help hawkers serve faster, reduce prep time, and maintain consistent taste."
+        },
+        "restaurants": {
+          "label": "Restaurants",
+          "description": "Quality frozen seafood and food products made to support daily operations, menu variety, and smooth kitchen flow."
+        },
+        "groceryStores": {
+          "label": "Grocery Stores",
+          "description": "A wide selection of frozen food products that are easy to stock, easy to sell, and suitable for family needs."
+        },
+        "miniMarts": {
+          "label": "Mini Marts",
+          "description": "Compact, fast-moving frozen food options perfect for customers looking for quick, affordable, and tasty meals."
+        }
+      }
+    },
+    "cta": {
+      "title": "Ready to taste the difference?",
+      "description": "Browse our full selection of frozen meatballs, dim sum, beancurd sheets, and local delicacies — delivered fresh and frozen, just the way you like it."
+    }
+  },
+  "FaqPage": {
+    "breadcrumb": "FAQ",
+    "eyebrow": "FAQ",
+    "title": "Frequently Asked Questions",
+    "sections": {
+      "general": {
+        "title": "General",
+        "items": {
+          "condition": {
+            "q": "How do you ensure frozen food stays in good condition?",
+            "a": "All products are stored in temperature-controlled freezer facilities. During delivery, we use insulated bags to keep the products at the proper temperature."
+          },
+          "storage": {
+            "q": "How should I store the products?",
+            "a": "Simply keep the products in your refrigerator's chiller or freezer compartment."
+          },
+          "outOfStock": {
+            "q": "What if the product I want is out of stock?",
+            "a": "Please contact our customer service team. We will notify you once the product is available again."
+          },
+          "privacy": {
+            "q": "What is your Privacy Policy?",
+            "a": "We value your personal information and keep all data secure and encrypted to protect it from unauthorized access."
+          },
+          "checkoutError": {
+            "q": "There was an error during checkout. How can I confirm my order?",
+            "items": {
+              "i1": "Log in to your account to check your order status.",
+              "i2": "You will receive an email confirmation once your order is successful.",
+              "i3": "If payment was deducted but the order is not confirmed, please contact your bank or our customer service."
+            }
+          }
+        }
+      },
+      "payment": {
+        "title": "Payment",
+        "items": {
+          "methods": {
+            "q": "What payment methods do you accept?",
+            "intro": "We accept payments in Malaysia Ringgit (MYR) via:",
+            "items": {
+              "i1": "Visa / MasterCard",
+              "i2": "FPX Online Banking (supports all banks)",
+              "i3": "Touch 'n Go"
+            }
+          },
+          "unsuccessful": {
+            "q": "Why was my payment unsuccessful?",
+            "intro": "Possible reasons include:",
+            "items": {
+              "i1": "Expired credit card",
+              "i2": "Insufficient balance or credit limit exceeded",
+              "i3": "Incorrect payment information entered"
+            },
+            "outro": "Please check your payment details or contact your bank for assistance."
+          }
+        }
+      }
+    }
+  },
+  "ContactPage": {
+    "breadcrumb": "Contact Us",
+    "eyebrow": "Contact Us",
+    "title": "Get In Touch With Us For Further Information.",
+    "toast": {
+      "requiredFields": "Please fill in your name, email, and message.",
+      "openingEmail": "Opening your email client...",
+      "emailCopied": "Email copied to clipboard"
+    },
+    "mailto": {
+      "defaultSubject": "New enquiry from {name}",
+      "name": "Name: {value}",
+      "email": "Email: {value}",
+      "phone": "Phone: {value}",
+      "orderId": "Order ID: {value}"
+    },
+    "form": {
+      "nameLabel": "Name",
+      "namePlaceholder": "Your Full Name",
+      "emailLabel": "Email",
+      "emailPlaceholder": "you@example.com",
+      "phoneLabel": "Your Phone",
+      "phonePlaceholder": "+60",
+      "orderIdLabel": "Order ID",
+      "orderIdPlaceholder": "If your enquiry is about an order",
+      "subjectLabel": "Subject",
+      "subjectPlaceholder": "What is this about?",
+      "messageLabel": "Message",
+      "messagePlaceholder": "Tell us how we can help",
+      "sending": "Sending...",
+      "submit": "Send Message"
+    },
+    "hours": {
+      "title": "Support Hours",
+      "weekdays": "Monday – Friday",
+      "saturday": "Saturday",
+      "sunday": "Sunday",
+      "closed": "Closed"
+    },
+    "map": {
+      "iframeTitle": "LB Frozen Food location",
+      "getDirections": "Get directions"
+    },
+    "cards": {
+      "callWhatsapp": "Call & WhatsApp",
+      "call": "Call",
+      "emailUs": "Email Us",
+      "mailApp": "Mail App",
+      "copyEmail": "Copy email",
+      "address": "Address"
+    }
+  },
+  "DeliveryPage": {
+    "breadcrumb": "Delivery Details",
+    "eyebrow": "Shipping",
+    "title": "Delivery Details",
+    "items": {
+      "duration": {
+        "q": "How long does delivery take?",
+        "items": {
+          "i1": "Standard Delivery: 1–3 working days (Free delivery for Klang Valley orders above RM150)",
+          "i2": "Peak Period: 2–5 working days",
+          "i3": "Wholesale Delivery: 1–5 working days (Free delivery for orders above RM500)"
+        },
+        "outro": "If your area is outside our delivery coverage, please contact us for assistance."
+      },
+      "unavailable": {
+        "q": "What if I'm not available during delivery?",
+        "a": "Please ensure someone is available during the selected delivery time. Our delivery team will attempt to contact you 3 times. If unsuccessful, the items will be returned to the warehouse. Re-delivery charges may apply."
+      }
+    }
+  },
+  "RefundPage": {
+    "breadcrumb": "Refund Policy",
+    "eyebrow": "Returns",
+    "title": "Refund Policy",
+    "items": {
+      "cancel": {
+        "q": "Can I cancel my order?",
+        "a": "Yes, confirmed orders can be cancelled within 2 hours. Please email us with the reason for cancellation. Once approved, store credit of the same value will be credited to your account."
+      },
+      "return": {
+        "q": "Can I return the products?",
+        "a": "Returns are generally not accepted once goods are received. Please check your items upon delivery. If the products are defective or expired, kindly contact our customer service."
+      },
+      "exchange": {
+        "q": "Can I exchange items if I ordered the wrong products?",
+        "a": "Unfortunately, items sold are not exchangeable. Please review your order carefully before checkout."
+      },
+      "cashRefund": {
+        "q": "Can I get a cash refund?",
+        "a": "Orders are not eligible for cash refunds unless stated otherwise."
+      },
+      "defective": {
+        "q": "I received defective or incorrect items. What should I do?",
+        "intro": "The following are NOT considered defects:",
+        "items": {
+          "i1": "Slight color differences from website images",
+          "i2": "Minor measurement differences",
+          "i3": "Small cracks or slight shape imperfections",
+          "i4": "Damage caused by misuse"
+        },
+        "outro": "If your issue does not fall under the above, please take a photo of the item and contact our customer service. Replacement or credit voucher will be provided if the item is confirmed defective or incorrect."
+      }
+    }
+  },
+  "HelpPage": {
+    "breadcrumb": "Profile & settings",
+    "title": "Help and support",
+    "subtitle": "Get help with orders or matters related to LB Frozen Food",
+    "emailCard": {
+      "title": "Need help? Send us an email",
+      "description": "Got a question? Message us, we'll reply within 24 hours.",
+      "cta": "Send email"
+    },
+    "callCard": {
+      "title": "Prefer to talk? Give us a call",
+      "description": "Our customer service line is open from Mon–Fri, 9AM–6PM (GMT+7).",
+      "cta": "Call now"
+    },
+    "faq": {
+      "title": "What is your category of difficulty?",
+      "subtitle": "Find answers to frequently asked questions that may help you.",
+      "searchPlaceholder": "Search FAQ Category",
+      "viewAll": "View all",
+      "categories": {
+        "account": {
+          "title": "Account",
+          "description": "Billing, security, access control, and more account management features."
+        },
+        "orders": {
+          "title": "Orders",
+          "description": "Order placement, tracking, cancellation, and order history management."
+        },
+        "shipping": {
+          "title": "Shipping & Delivery",
+          "description": "Shipping options, estimated delivery time, and tracking details."
+        },
+        "payment": {
+          "title": "Payment & Billing",
+          "description": "Accepted payment methods, failed payments, and refund process."
+        },
+        "returns": {
+          "title": "Returns",
+          "description": "All about the return policy, process, and refund timeline. Can help for future."
+        },
+        "technical": {
+          "title": "Technical Support",
+          "description": "The FAQ for our app, website, and login troubleshooting."
+        }
+      }
+    }
+  },
+  "WishlistPage": {
+    "title": "My Wishlist",
+    "itemCount": "{count, plural, =1 {1 item} other {# items}}",
+    "clearAll": "Clear all",
+    "emptyTitle": "Your wishlist is empty",
+    "emptySubtitle": "Start adding your favorite items to keep track of them.",
+    "emptySubtitleHint": "Start adding items you love by clicking the heart icon on any product.",
+    "browseProducts": "Browse Products",
+    "percentOff": "{discount}% OFF",
+    "noImage": "No Image",
+    "addToCart": "Add to Cart",
+    "continueShopping": "Continue Shopping",
+    "clearDialog": {
+      "srTitle": "Clear wishlist confirmation",
+      "title": "Clear your wishlist?",
+      "description": "Are you sure you want to remove all {count} items from your wishlist? This action cannot be undone.",
+      "clearing": "Clearing...",
+      "confirm": "Yes, clear all",
+      "cancel": "Cancel"
+    }
   }
 }

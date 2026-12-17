@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { loadStripe } from "@stripe/stripe-js";
 import {
   Elements,
@@ -36,6 +37,7 @@ function CardForm({
   onSuccess: () => void;
   onCancel: () => void;
 }) {
+  const t = useTranslations("CardDialog");
   const stripe = useStripe();
   const elements = useElements();
   const [error, setError] = useState<string | null>(null);
@@ -66,7 +68,7 @@ function CardForm({
       );
 
       if (stripeError) {
-        setError(stripeError.message || "Failed to save card");
+        setError(stripeError.message || t("saveFailed"));
         return;
       }
 
@@ -74,7 +76,7 @@ function CardForm({
         onSuccess();
       }
     } catch (err: any) {
-      setError(err.message || "Failed to save card");
+      setError(err.message || t("saveFailed"));
     } finally {
       setLoading(false);
     }
@@ -84,7 +86,7 @@ function CardForm({
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="space-y-2">
         <label className="block text-sm font-medium text-lb-muted">
-          Card Information
+          {t("cardInformation")}
         </label>
         <div className="border border-lb-line rounded-xs p-4 bg-white">
           <CardElement
@@ -119,16 +121,16 @@ function CardForm({
           onClick={onCancel}
           disabled={loading}
         >
-          Cancel
+          {t("cancel")}
         </Button>
         <Button type="submit" disabled={!stripe || loading} className="bg-black hover:bg-lb-navy text-white">
           {loading ? (
             <div className="flex items-center gap-2">
               <div className="w-4 h-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-              <span>Saving...</span>
+              <span>{t("saving")}</span>
             </div>
           ) : (
-            "Save Card"
+            t("saveCard")
           )}
         </Button>
       </div>
@@ -141,6 +143,7 @@ export function AddCardDialog({
   onOpenChange,
   onSuccess,
 }: AddCardDialogProps) {
+  const t = useTranslations("CardDialog");
   const handleSuccess = () => {
     onSuccess();
     onOpenChange(false);
@@ -155,7 +158,7 @@ export function AddCardDialog({
       <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle className="text-lg font-semibold">
-            Add New Card
+            {t("title")}
           </DialogTitle>
         </DialogHeader>
 

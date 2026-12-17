@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { DELIVERY_AREAS, findDeliveryArea } from '@/lib/data/deliveryZones'
 import type { DeliveryArea } from '@/lib/data/deliveryZones'
 import type { ShippingOption } from '@/lib/api/payment'
@@ -21,6 +22,7 @@ export function DeliveryAreaSelector({
   selectedArea,
   onAreaChange,
 }: DeliveryAreaSelectorProps) {
+  const t = useTranslations('DeliveryArea')
   const zoneA = DELIVERY_AREAS.filter((a) => a.zone === 'A')
   const zoneB = DELIVERY_AREAS.filter((a) => a.zone === 'B')
   const zoneC = DELIVERY_AREAS.filter((a) => a.zone === 'C')
@@ -38,18 +40,18 @@ export function DeliveryAreaSelector({
       onChange={handleChange}
       className="w-full px-4 py-3 rounded-xs border border-lb-line focus:outline-none focus:ring-2 focus:ring-lb-cold focus:border-lb-cold bg-white text-lb-navy cursor-pointer"
     >
-      <option value="" disabled>Select your delivery area...</option>
-      <optgroup label={`Zone A — ${ZONE_LABELS.A}`}>
+      <option value="" disabled>{t('placeholder')}</option>
+      <optgroup label={t('zoneLabel', { zone: 'A', price: ZONE_LABELS.A })}>
         {zoneA.map((a) => (
           <option key={a.name} value={a.name}>{a.name}</option>
         ))}
       </optgroup>
-      <optgroup label={`Zone B — ${ZONE_LABELS.B}`}>
+      <optgroup label={t('zoneLabel', { zone: 'B', price: ZONE_LABELS.B })}>
         {zoneB.map((a) => (
           <option key={a.name} value={a.name}>{a.name}</option>
         ))}
       </optgroup>
-      <optgroup label={`Zone C — ${ZONE_LABELS.C}`}>
+      <optgroup label={t('zoneLabel', { zone: 'C', price: ZONE_LABELS.C })}>
         {zoneC.map((a) => (
           <option key={a.name} value={a.name}>{a.name}</option>
         ))}

@@ -3,6 +3,7 @@
 import { useState, useEffect, useMemo } from "react";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { AddToCartSuccessDialog } from "@/components/shared/AddToCartSuccessDialog";
@@ -60,6 +61,7 @@ function ProductSkeleton() {
 }
 
 export default function ProductDetailPage() {
+  const t = useTranslations("ProductDetail");
   const params = useParams();
   const router = useRouter();
   const productId = params.id as string;
@@ -73,7 +75,7 @@ export default function ProductDetailPage() {
     isLoading: loading, 
     error: queryError 
   } = useProductQuery(productId);
-  const error = queryError ? "Failed to load product" : null;
+  const error = queryError ? t("failedToLoad") : null;
 
   // Local UI state (kept as useState - these are component-local)
   const [selectedVariantId, setSelectedVariantId] = useState<string | null>(null);
@@ -158,7 +160,7 @@ export default function ProductDetailPage() {
       // Use soldCount for popular choice (from completed orders); null hides the card
       popularChoiceCount: soldCount > 0 ? formatCount(soldCount) : null,
       popularChoiceDescription: String(
-        m.popular_choice_description || "Shoppers love this product"
+        m.popular_choice_description || t("popularChoiceDefault")
       ),
       // Trending = product is gaining momentum (week-over-week growth or new
       // sales with no prior data). null hides the card entirely.
@@ -169,7 +171,7 @@ export default function ProductDetailPage() {
           "Ships within 24 hours after payment confirmation."
       ),
     };
-  }, [product, selectedVariant]);
+  }, [product, selectedVariant, t]);
 
   // Build variant options for display
   const variantOptions = useMemo((): VariantOption[] => {
@@ -198,13 +200,13 @@ export default function ProductDetailPage() {
 
   // Get option type name (e.g., "Weight", "Size", etc.)
   const optionTypeName = useMemo(() => {
-    if (!product?.options || product.options.length === 0) return "Option";
+    if (!product?.options || product.options.length === 0) return t("optionFallback");
     // Filter out "Default" option
     const nonDefaultOption = product.options.find(
       (o: { title: string }) => o.title !== "Default"
     );
-    return nonDefaultOption?.title || "Option";
-  }, [product]);
+    return nonDefaultOption?.title || t("optionFallback");
+  }, [product, t]);
 
   // Current price and original price
   // Flat discount derived from default/retail price, applied uniformly across
@@ -257,7 +259,7 @@ export default function ProductDetailPage() {
       });
     } catch (err) {
       console.error("Error adding to cart:", err);
-      showToast("Failed to add to cart", "error");
+      showToast(t("failedToAddToCart"), "error");
     }
   };
 
@@ -272,7 +274,7 @@ export default function ProductDetailPage() {
       router.push("/cart");
     } catch (err) {
       console.error("Error adding to cart:", err);
-      showToast("Failed to proceed to checkout", "error");
+      showToast(t("failedToCheckout"), "error");
     }
   };
 
@@ -284,13 +286,13 @@ export default function ProductDetailPage() {
     return (
       <div className="mx-auto px-4 lg:px-6 py-8 text-center">
         <h1 className="text-2xl font-bold text-lb-navy mb-4">
-          Product Not Found
+          {t("notFoundTitle")}
         </h1>
         <p className="text-lb-muted mb-6">
-          {error || "The product you're looking for doesn't exist."}
+          {error || t("notFoundDescription")}
         </p>
         <Button onClick={() => router.push("/products")}>
-          Browse Products
+          {t("browseProducts")}
         </Button>
       </div>
     );
@@ -302,7 +304,7 @@ export default function ProductDetailPage() {
   const handleWishlistClick = () => {
     if (isInWishlist(productId)) {
       removeFromWishlist(productId);
-      showToast("Removed from wishlist", "success");
+      showToast(t("removedFromWishlist"), "success");
     } else {
       // addToWishlist needs full product info, not just productId
       addToWishlist({
@@ -315,7 +317,7 @@ export default function ProductDetailPage() {
         original_price: discountAmount > 0 ? originalPrice : undefined,
         currency: "myr",
       });
-      showToast("Added to wishlist", "success");
+      showToast(t("addedToWishlist"), "success");
     }
   };
 
@@ -350,7 +352,7 @@ export default function ProductDetailPage() {
                     : "border-transparent text-lb-muted hover:text-lb-navy"
                 }`}
               >
-                About
+                {t("tabAbout")}
               </button>
               <button
                 onClick={() => setActiveTab("reviews")}
@@ -360,7 +362,7 @@ export default function ProductDetailPage() {
                     : "border-transparent text-lb-muted hover:text-lb-navy"
                 }`}
               >
-                Reviews
+                {t("tabReviews")}
               </button>
             </div>
 
@@ -368,10 +370,10 @@ export default function ProductDetailPage() {
               {activeTab === "about" && (
                 <div>
                   <h3 className="text-lg lg:text-xl font-semibold mb-3 lg:mb-4">
-                    About this product
+                    {t("aboutTitle")}
                   </h3>
                   <p className="text-sm lg:text-base text-lb-muted leading-relaxed">
-                    {product.description || "No description available."}
+                    {product.description || t("noDescription")}
                   </p>
                 </div>
               )}
@@ -404,12 +406,12 @@ export default function ProductDetailPage() {
                   <path d="M8 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM15 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" />
                   <path d="M3 4a1 1 0 00-1 1v10a1 1 0 001 1h1.05a2.5 2.5 0 014.9 0H10a1 1 0 001-1V5a1 1 0 00-1-1H3zM14 7a1 1 0 00-1 1v6.05A2.5 2.5 0 0115.95 16H17a1 1 0 001-1v-5a1 1 0 00-.293-.707l-2-2A1 1 0 0015 7h-1z" />
                 </svg>
-                On Sale
+                {t("onSale")}
               </Badge>
             )}
             {metadata.dealsRank && (
               <span className="text-xs lg:text-sm text-lb-muted">
-                No-{metadata.dealsRank} on Today Deals
+                {t("dealsRank", { rank: metadata.dealsRank })}
               </span>
             )}
           </div>
@@ -452,14 +454,14 @@ export default function ProductDetailPage() {
                     ))}
                   </div>
                   <span className="text-sm text-lb-muted">
-                    {metadata.rating.toFixed(1)} ({metadata.reviewsCount} {metadata.reviewsCount === 1 ? 'review' : 'reviews'})
+                    {metadata.rating.toFixed(1)} ({t("reviewCount", { count: metadata.reviewsCount })})
                   </span>
                 </>
               )}
               {metadata.soldCount > 0 && (
                 <span className="text-sm text-lb-muted">
                   {metadata.rating > 0 && ' · '}
-                  {metadata.soldCount.toLocaleString()} sold
+                  {t("soldCount", { count: metadata.soldCount.toLocaleString() })}
                 </span>
               )}
             </div>
@@ -517,7 +519,7 @@ export default function ProductDetailPage() {
               </button>
             </div>
             <span className="text-xs lg:text-sm text-lb-muted">
-              {displayStock} items in stock
+              {t("itemsInStock", { count: displayStock })}
             </span>
           </div>
 
@@ -531,10 +533,10 @@ export default function ProductDetailPage() {
               }`}
             >
               {displayStock === 0
-                ? "Out of Stock"
+                ? t("outOfStock")
                 : addingToCart
-                ? "Adding..."
-                : "Buy it now"}
+                ? t("adding")
+                : t("buyNow")}
             </Button>
             <Button
               variant="outline"
@@ -542,7 +544,7 @@ export default function ProductDetailPage() {
               disabled={addingToCart || displayStock === 0}
               className="w-full py-4 lg:py-6 text-base lg:text-lg disabled:opacity-50"
             >
-              {addingToCart ? "Adding..." : "Add to cart"}
+              {addingToCart ? t("adding") : t("addToCart")}
             </Button>
           </div>
 
@@ -561,7 +563,7 @@ export default function ProductDetailPage() {
                   </svg>
                   <div>
                     <div className="text-xs lg:text-sm font-semibold text-lb-navy">
-                      Popular choice
+                      {t("popularChoice")}
                     </div>
                     <div className="text-xl lg:text-2xl font-bold text-lb-navy">
                       {metadata.popularChoiceCount}
@@ -583,18 +585,18 @@ export default function ProductDetailPage() {
                   </svg>
                   <div>
                     <div className="text-sm font-semibold text-lb-navy">
-                      Trending
+                      {t("trending")}
                     </div>
                     <div className="text-2xl font-bold text-lb-navy">
                       {metadata.trendingCount}
                     </div>
                     {metadata.trendingGrowthPercent !== null ? (
                       <div className="text-xs text-emerald-600 font-semibold">
-                        ↑ {metadata.trendingGrowthPercent}% from last week
+                        {t("trendingGrowth", { percent: metadata.trendingGrowthPercent })}
                       </div>
                     ) : (
                       <div className="text-xs text-lb-muted">
-                        sold this week
+                        {t("soldThisWeek")}
                       </div>
                     )}
                   </div>
@@ -621,7 +623,7 @@ export default function ProductDetailPage() {
               </svg>
               <div className="flex-1">
                 <div className="font-semibold text-xs lg:text-sm text-lb-navy mb-2">
-                  Payment options
+                  {t("paymentOptions")}
                 </div>
                 <div className="flex gap-2">
                   <div className="w-10 h-7 lg:w-12 lg:h-8 bg-white border border-lb-line rounded flex items-center justify-center">

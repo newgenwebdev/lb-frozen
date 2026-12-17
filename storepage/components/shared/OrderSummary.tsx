@@ -1,3 +1,5 @@
+import { useTranslations } from "next-intl";
+
 interface OrderSummaryProps {
   subtotal: number;
   savings: number;
@@ -25,18 +27,20 @@ export function OrderSummary({
   disabled = false,
   disabledMessage,
 }: OrderSummaryProps) {
+  const t = useTranslations("OrderSummary");
+
   return (
     <div className="bg-white border rounded-xs p-6">
-      <h3 className="font-bold text-lb-navy text-lg mb-6">Order summary</h3>
+      <h3 className="font-bold text-lb-navy text-lg mb-6">{t("title")}</h3>
 
       <div className="space-y-4 mb-4">
         <div className="flex justify-between text-lb-muted">
-          <span>Subtotal ({itemCount} items)</span>
+          <span>{t("subtotalItems", { count: itemCount })}</span>
           <span className="font-medium">RM{subtotal.toFixed(2)}</span>
         </div>
         <div className="flex justify-between items-center text-lb-muted">
           <div className="flex items-center gap-1">
-            <span>Savings</span>
+            <span>{t("savings")}</span>
             <svg
               className="w-4 h-4 text-lb-steel"
               fill="currentColor"
@@ -57,21 +61,21 @@ export function OrderSummary({
         <div className="border-t border-dotted border-lb-line my-4"></div>
 
         <div className="flex justify-between text-lb-muted">
-          <span>Shipping</span>
+          <span>{t("shipping")}</span>
           <span className={`font-medium ${shippingCost === 0 ? 'text-lb-steel' : 'text-lb-muted'}`}>
-            {shippingCost === 0 ? 'Select delivery area' : `RM${shippingCost.toFixed(2)}`}
+            {shippingCost === 0 ? t("selectDeliveryArea") : `RM${shippingCost.toFixed(2)}`}
           </span>
         </div>
 
         <div className="flex justify-between text-lb-muted">
-          <span>Taxes</span>
-          <span className="font-medium text-lb-muted">Shown at checkout</span>
+          <span>{t("taxes")}</span>
+          <span className="font-medium text-lb-muted">{t("shownAtCheckout")}</span>
         </div>
       </div>
 
       <div className="border-t border-dotted border-lb-line pt-4 mb-6">
         <div className="flex justify-between items-center">
-          <span className="text-lb-muted font-semibold">Estimated total</span>
+          <span className="text-lb-muted font-semibold">{t("estimatedTotal")}</span>
           <span className="text-2xl font-bold text-lb-panel">
             RM{estimatedTotal.toFixed(2)}
           </span>
@@ -95,10 +99,10 @@ export function OrderSummary({
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
                 </svg>
-                Processing...
+                {t("processing")}
               </span>
             ) : (
-              buttonText || "Proceed to payment"
+              buttonText || t("proceedToPayment")
             )}
           </button>
           {disabled && disabledMessage && (
@@ -119,7 +123,7 @@ export function OrderSummary({
             clipRule="evenodd"
           />
         </svg>
-        <span>You can apply promo code and coin on the next step</span>
+        <span>{t("promoCoinHint")}</span>
       </div>
     </div>
   );
